@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4 workflow · Agentic workflows у команді: роздатка</title>
+<meta name="description" content="Нова фіча, баг та інцидент, реліз, рефакторинг або легасі: що робить агент і де рішення за людиною.">
+<meta name="author" content="Кирило Сулімовський">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html">agentic workflows <i>/</i> роздатка</a>
+<nav class="nav" aria-label="Розділи"><a href="index.html">Старт</a><a href="workflows.html" aria-current="page">4 workflow</a><a href="steps.html">Сходинки 0-4</a><a href="30-days.html">30 днів</a></nav>
+</div></header>
+<div class="wrap hero page">
+<p class="eyebrow">Матеріал 1 з 3</p>
+<h1>4 workflow: що робить агент і де вирішує людина</h1>
+<p class="lead">Workflow це записана домовленість про те, як процес іде від задачі до результату. Чотири процеси є майже в кожній команді. До кожного коротка карта, кроки і діаграма.</p>
+
+</div><div class="subnav noprint"><div class="wrap">
+<a class="chip" href="#feature">Нова фіча</a><a class="chip" href="#bug">Баг та інцидент</a>
+<a class="chip" href="#release">Реліз</a><a class="chip" href="#legacy">Рефакторинг або легасі</a>
+<a class="chip" href="#own">Записати в себе <span class="p" data-count="own"></span></a>
+<button class="btn" data-print>Друк</button></div></div><section id="feature"><div class="wrap"><article class="card wf">
+<div class="wf-head"><span class="wf-num">01</span><h2>Нова фіча</h2></div>
+<div class="board">
+<div class="b1"><div class="q">Від задачі до результату</div><p>Задача або ідея на вході. На виході PR і changelog.</p></div>
+<div class="b2"><div class="q">Що робить агент</div><p>Пише специфікацію, дизайн і список задач. Код пише через TDD і готує PR.</p></div>
+<div class="b3"><div class="q">Де рішення за людиною</div><p>«Ок» після кожної фази: специфікація, дизайн, список задач, PR.</p></div>
+</div>
+<div class="note rule"><b>Правило</b>Спершу специфікація, потім код. Агент іде за документом, який людина вже перевірила. Прочитати сторінку специфікації дешевше, ніж дві тисячі рядків коду.</div><figure class="diagram" style="--ar:832 / 430;--minw:720px">
+<iframe src="workflows/feature.html?embed=1&amp;theme=light" title="Нова фіча: від специфікації до PR" loading="lazy"></iframe>
+<div class="static"><img src="workflows/feature.svg" alt="Нова фіча: від специфікації до PR"></div>
+<figcaption><span>Archify, workflow зі смугами «Людина» і «Агент». Фіолетове робить агент, блакитне вирішує людина.</span>
+<a href="workflows/feature.html?theme=light" target="_blank" rel="noopener">Відкрити інтерактивну ↗</a></figcaption>
+</figure><h4>Крок за кроком</h4><ol class="steps"><li><span class="tag agent">агент</span><span>Пише специфікацію: що хочемо отримати. Питання ставить тут, до коду.</span></li><li><span class="tag human">людина</span><span>Читає специфікацію і каже «ок». Без «ок» агент далі не йде.</span></li><li><span class="tag agent">агент</span><span>Робить дизайн: архітектура, модель даних, API.</span></li><li><span class="tag human">людина</span><span>Читає дизайн і каже «ок».</span></li><li><span class="tag agent">агент</span><span>Розписує задачі та план тестів. Критерії приймання зі специфікації стають тестами.</span></li><li><span class="tag human">людина</span><span>Дивиться список задач і каже «ок».</span></li><li><span class="tag agent">агент</span><span>Пише код через TDD: спершу тест, що падає, потім код.</span></li><li><span class="tag agent">агент</span><span>Робить ревʼю зміни і готує PR та changelog.</span></li><li><span class="tag human">людина</span><span>Ревʼюїть PR, каже «ок» і мерджить.</span></li></ol><h4>Готові інструменти з тією самою схемою</h4><ul class="tools">
+<li><b><a href="https://github.github.com/spec-kit/" target="_blank" rel="noopener">GitHub Spec Kit</a></b> · команди specify, plan, tasks, implement</li>
+<li><b><a href="https://kiro.dev/docs/specs/" target="_blank" rel="noopener">Kiro</a></b> · requirements.md, design.md, tasks.md на кожну фічу</li>
+<li><b>BMAD Method</b> · агенти з ролями: аналітик, продакт, архітектор, розробник</li>
+<li><b>OpenSpec</b> · окрема папка на кожну зміну, зроблений під живі проєкти</li>
+<li><b>Superpowers</b> · скіли: брейншторм, план, виконання субагентами, TDD</li>
+<li><b><a href="https://github.com/genkovich/sdd" target="_blank" rel="noopener">github.com/genkovich/sdd</a></b> · мій плагін, можна взяти шаблоном і викинути зайве</li>
+</ul>
+<p class="muted small" style="margin-top:12px">Процес під інструмент не міняйте. Візьміть той, що ляже на ваш процес і на агента, з яким команда вже працює.</p>
+</article></div></section><section id="bug"><div class="wrap"><article class="card wf">
+<div class="wf-head"><span class="wf-num">02</span><h2>Баг та інцидент</h2></div>
+<div class="board">
+<div class="b1"><div class="q">Від задачі до результату</div><p>Алерт або тікет на вході. На виході змерджений фікс або відкат.</p></div>
+<div class="b2"><div class="q">Що робить агент</div><p>Шукає першопричину, відтворює баг тестом, що падає, лагодить до зеленого, готує PR.</p></div>
+<div class="b3"><div class="q">Де рішення за людиною</div><p>Що дати агенту в контекст. Мерджити фікс чи відкотити.</p></div>
+</div>
+<div class="note rule"><b>Iron Law</b>Жодних фіксів, доки не знайдено першопричину. Агент охоче лагодить симптом, і за тиждень баг вертається в іншому місці.</div>
+<div class="note info"><b>Контекст</b>Давайте агенту тільки потрібне: логи саме цього інциденту і модуль, де впало. Що довший вхід, то гірше відповідає модель, і так поводяться всі 18 моделей, які на цьому перевірили (<a href="https://research.trychroma.com/context-rot" target="_blank" rel="noopener">Chroma, Context Rot, 2025</a>).</div>
+<div class="note risk"><b>Прод лежить</b>Відкочуйте одразу. Розслідування почекає.</div><figure class="diagram" style="--ar:885 / 552;--minw:720px">
+<iframe src="workflows/bug.html?embed=1&amp;theme=light" title="Баг та інцидент: від алерту до фіксу або відкату" loading="lazy"></iframe>
+<div class="static"><img src="workflows/bug.svg" alt="Баг та інцидент: від алерту до фіксу або відкату"></div>
+<figcaption><span>Archify, workflow з окремою смугою для відкату. Фіолетове робить агент, блакитне вирішує людина.</span>
+<a href="workflows/bug.html?theme=light" target="_blank" rel="noopener">Відкрити інтерактивну ↗</a></figcaption>
+</figure><h4>Крок за кроком</h4><ol class="steps"><li><span class="tag human">людина</span><span>Якщо прод лежить, відкочує одразу.</span></li><li><span class="tag human">людина</span><span>Дає агенту логи цього інциденту і модуль, де впало.</span></li><li><span class="tag agent">агент</span><span>Шукає першопричину. До неї нічого не лагодить.</span></li><li><span class="tag agent">агент</span><span>Відтворює баг тестом, який падає. Червоний тест доводить, що зловили саме цей баг.</span></li><li><span class="tag agent">агент</span><span>Править код, доки той самий тест не стане зеленим. Готує PR.</span></li><li><span class="tag human">людина</span><span>Дивиться PR і мерджить. Якщо це прод і фікс виглядає ризиковано, вирішує відкотити.</span></li></ol>
+</article></div></section><section id="release"><div class="wrap"><article class="card wf">
+<div class="wf-head"><span class="wf-num">03</span><h2>Реліз</h2></div>
+<div class="board">
+<div class="b1"><div class="q">Від задачі до результату</div><p>Diff і задачі релізу на вході. На виході реліз у проді з текстами для людей.</p></div>
+<div class="b2"><div class="q">Що робить агент</div><p>Пише changelog, release notes і документацію. Стежить за логами, метриками і самим релізом. При збої шукає причину й готує фікс.</p></div>
+<div class="b3"><div class="q">Де рішення за людиною</div><p>Перечитати тексти. Викатувати фікс чи відкотити реліз.</p></div>
+</div>
+<figure class="diagram narrow" style="--ar:560 / 640;--minw:720px">
+<iframe src="workflows/release.html?embed=1&amp;theme=light" title="Реліз: хто кому що передає" loading="lazy"></iframe>
+<div class="static"><img src="workflows/release.svg" alt="Реліз: хто кому що передає"></div>
+<figcaption><span>Archify, sequence: команда, агент і сам реліз. Фіолетове робить агент, блакитне вирішує людина.</span>
+<a href="workflows/release.html?theme=light" target="_blank" rel="noopener">Відкрити інтерактивну ↗</a></figcaption>
+</figure><h4>Крок за кроком</h4><ol class="steps"><li><span class="tag agent">агент</span><span>Бере diff і задачі, що увійшли в реліз. Пише changelog, release notes і документацію для користувачів.</span></li><li><span class="tag human">людина</span><span>Перечитує тексти і дописує те, чого в коді не видно. Наприклад, домовленість із сусідньою командою.</span></li><li><span class="tag agent">агент</span><span>Стежить за логами, метриками і самим процесом релізу, поки той іде.</span></li><li><span class="tag agent">агент</span><span>Лагодить workflow релізу, якщо впав крок у пайплайні.</span></li><li><span class="tag agent">агент</span><span>При інциденті шукає причину і готує фікс, поки команда розбирається. Правила ті самі, що для бага: спершу причина, у контекст тільки потрібне.</span></li><li><span class="tag human">людина</span><span>Вирішує, викатувати фікс чи відкотити реліз.</span></li></ol><p class="muted small" style="margin-top:12px">Ревʼю в цій парі розібране окремо: дивіться <a href="steps.html#step-2">чекліст кроку 2</a>.</p>
+</article></div></section><section id="legacy"><div class="wrap"><article class="card wf">
+<div class="wf-head"><span class="wf-num">04</span><h2>Рефакторинг або легасі</h2></div>
+<div class="board">
+<div class="b1"><div class="q">Від задачі до результату</div><p>Старий заплутаний модуль на вході. На виході зміни за планом, який збігається з кодом.</p></div>
+<div class="b2"><div class="q">Що робить агент</div><p>Розвідує модуль спайками, до кожного висновку дає доказ, складає план, покриває критичне тестами, пише за планом.</p></div>
+<div class="b3"><div class="q">Де рішення за людиною</div><p>«Ок» плану після читання доказів. Що в цій задачі не чіпаємо.</p></div>
+</div>
+<div class="note risk"><b>Ризик</b>Одразу переписати старий код агент зробить залюбки, і ніхто потім не скаже, що саме зламалось. Тому спершу тільки розвідка.</div><figure class="diagram" style="--ar:881 / 430;--minw:720px">
+<iframe src="workflows/legacy.html?embed=1&amp;theme=light" title="Рефакторинг або легасі: від спайків до коду за планом" loading="lazy"></iframe>
+<div class="static"><img src="workflows/legacy.svg" alt="Рефакторинг або легасі: від спайків до коду за планом"></div>
+<figcaption><span>Archify, workflow зі смугами «Людина» і «Агент». Фіолетове робить агент, блакитне вирішує людина.</span>
+<a href="workflows/legacy.html?theme=light" target="_blank" rel="noopener">Відкрити інтерактивну ↗</a></figcaption>
+</figure><h4>Крок за кроком</h4><ol class="steps"><li><span class="tag agent">агент</span><span>Робить спайки: звідки приходять дані, хто викликає модуль, що станеться, якщо прибрати перевірку.</span></li><li><span class="tag agent">агент</span><span>До кожного спайка дає доказ: місце в коді, лог або тест. Без доказу висновок не приймайте.</span></li><li><span class="tag agent">агент</span><span>Складає план змін: що міняємо, в якому порядку, чого не чіпаємо взагалі.</span></li><li><span class="tag agent">агент</span><span>Показує докази, що план збігається з кодом. Знайшлось розходження: план переписує.</span></li><li><span class="tag human">людина</span><span>Читає план разом із доказами і каже «ок». Далі агент піде саме за цим текстом.</span></li><li><span class="tag agent">агент</span><span>Покриває критичне тестами на поточну поведінку. Гроші й права доступу: до першої зміни.</span></li><li><span class="tag agent">агент</span><span>Пише за планом. Старий код йому закрито, щоб не копіював старі патерни й баги.</span></li></ol>
+</article></div></section><section id="own"><div class="wrap"><div class="card"><h2>Записати в себе</h2><p class="muted">Автоматизувати можна тільки записане. На третьому кроці людини поруч з агентом уже немає, і правила з чиєїсь голови туди не потраплять.</p><ul class="cl"><li><label><input type="checkbox" data-id="wf-1"><span class="tx"><span class="t">Зберіть, як кожен у команді працює з агентом зараз: що дозволяє, що перечитує.</span><span class="m"><span><b>ознака</b>різниця в правилах видна на одній сторінці</span></span></span></label></li><li><label><input type="checkbox" data-id="wf-2"><span class="tx"><span class="t">Запишіть чотири процеси від задачі до результату.</span><span class="m"><span><b>куди</b>репозиторій: AGENTS.md і скіли</span></span></span></label></li><li><label><input type="checkbox" data-id="wf-3"><span class="tx"><span class="t">У кожному процесі назвіть місця, де без «ок» людини робота далі не йде.</span><span class="m"><span><b>ознака</b>агент зупиняється на них сам</span></span></span></label></li><li><label><input type="checkbox" data-id="wf-4"><span class="tx"><span class="t">Для бага й інциденту запишіть, хто вирішує про відкат і коли відкочуємо без розслідування.</span></span></label></li><li><label><input type="checkbox" data-id="wf-5"><span class="tx"><span class="t">Для легасі запишіть, що вважаємо доказом: місце в коді, лог або тест.</span></span></label></li><li><label><input type="checkbox" data-id="wf-6"><span class="tx"><span class="t">Перевірте записане на одній реальній задачі з кожного процесу.</span><span class="m"><span><b>ознака</b>агент пройшов процес без усних підказок</span></span></span></label></li></ul></div><div class="pager"><a href="index.html">← Старт</a><a href="steps.html">Чекліст по сходинках →</a></div></div></section><section class="src"><div class="wrap"><h4>Джерела цифр і цитат</h4><ul><li><a href="https://research.trychroma.com/context-rot" target="_blank" rel="noopener">Chroma, Context Rot, 2025</a></li><li><a href="https://github.github.com/spec-kit/" target="_blank" rel="noopener">GitHub Spec Kit</a></li><li><a href="https://kiro.dev/docs/specs/" target="_blank" rel="noopener">Kiro, Specs</a></li><li><a href="https://github.com/genkovich/sdd" target="_blank" rel="noopener">github.com/genkovich/sdd</a></li><li><a href="https://github.com/tt-a1i/archify" target="_blank" rel="noopener">Archify</a></li></ul></div></section>
+<footer><div class="wrap">
+<span>Кирило Сулімовський · ефір «Agentic workflows у компанії», 28.11.2026</span>
+<span>Діаграми зібрані в <a href="https://github.com/tt-a1i/archify" target="_blank" rel="noopener">Archify</a>. Позначки зберігаються тільки у вашому браузері.</span>
+</div></footer>
+<script src="assets/app.js"></script>
+</body>
+</html>
