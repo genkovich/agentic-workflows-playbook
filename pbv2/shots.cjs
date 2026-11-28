@@ -20,9 +20,9 @@ const PAGES = ['index', 'workflows', 'steps', '30-days', 'buy', 'templates', 'th
       if (ov.length) log.push('PL-OVERFLOW ' + pg + '-' + tag + ' ' + ov.join(' | '));
       const plw = await p.evaluate(() => Array.from(document.querySelectorAll('.pl-scroll')).filter(e => e.scrollWidth > e.clientWidth + 1).length);
       if (plw) log.push('PL-SCROLLS ' + pg + '-' + tag + ' ' + plw);
-      await p.evaluate(() => document.querySelectorAll('details').forEach(d => d.open = true));
       const m = await p.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth, h: document.documentElement.scrollHeight }));
       log.push(`${pg}-${tag} sw=${m.sw} cw=${m.cw} h=${m.h}${m.sw > m.cw ? ' OVERFLOW' : ''}`);
+      await p.evaluate(() => document.querySelectorAll('details').forEach(d => d.open = true));
       const ids = await p.evaluate(() => Array.from(document.querySelectorAll('figure.dgf')).map(f => f.id));
       for (const id of ids) {
         const el = p.locator('#' + id);
@@ -54,8 +54,8 @@ const PAGES = ['index', 'workflows', 'steps', '30-days', 'buy', 'templates', 'th
   await p3.goto(BASE + 'workflows.html'); await p3.emulateMedia({ media: 'print' });
   await p3.setViewportSize({ width: 794, height: 1123 });
   await p3.screenshot({ path: path.join(OUT, 'print-workflows-page1.png') });
-  await p3.goto(BASE + 'steps.html#s0-managed'); await p3.emulateMedia({ media: 'print' });
-  await p3.locator('#s0-managed').screenshot({ path: path.join(OUT, 'print-steps-item.png') });
+  await p3.goto(BASE + 'steps.html#s1-guard'); await p3.emulateMedia({ media: 'print' }); await p3.waitForTimeout(150);
+  await p3.locator('#s1-guard').screenshot({ path: path.join(OUT, 'print-steps-item.png') });
   await ctx3.close();
   // dark
   const ctx4 = await b.newContext({ viewport: { width: 1440, height: 900 }, colorScheme: 'dark' });

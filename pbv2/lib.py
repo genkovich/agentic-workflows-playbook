@@ -251,6 +251,27 @@ def item(i, title, how="", check="", role="", done=""):
     return "\n".join(parts)
 
 
+def citem(i, title, why="", role="", more="", extra=""):
+    """Пункт чекліста одним рядком: дія, дрібне «навіщо», згорнуті деталі. id чекбокса = якір."""
+    _uid(i)
+    w = f'<p class="why">{inl(why)}{(" " + more) if more else ""}</p>' if (why or more) else ""
+    return (f'<li class="it ck" id="{i}"><input type="checkbox" data-id="{i}" aria-label="Зроблено"><div class="b">'
+            f'<div class="t"><a class="anc" href="#{i}" aria-label="Посилання на пункт">#</a><span class="tt">{inl(title)}</span>{roles(role)}</div>{w}{extra}</div></li>')
+
+
+def tech(i, title, how, check=""):
+    """Один технічний блок усередині «Як налаштувати», з власним якорем."""
+    _uid(i)
+    body = blocks(how) if how else ""
+    if check:
+        body += f'<div class="ver"><span class="lbl">перевірка</span><div class="c">{blocks(check)}</div></div>'
+    return f'<section class="tb" id="{i}"><h4>{inl(title)}</h4>{body}</section>'
+
+
+def howto(parts):
+    return f'<details class="dt how-dt"><summary>Як налаштувати</summary><div class="dt-b">{"".join(parts)}</div></details>' if parts else ""
+
+
 def checklist(i, items):
     return f'<ol class="cl" id="{i}-list">' + "\n".join(items) + "</ol>"
 
@@ -274,6 +295,7 @@ def field(i, label="", w=7, unit=""):
 
 # ---------- page shell ----------
 def page(fn, title, lead, body, desc=""):
+    lead_html = inl(lead)
     nav = "".join(
         f'<a href="{f}"{" aria-current=\"page\"" if f == fn else ""}>{esc(t)}</a>' for f, t in PAGES
     )
@@ -300,7 +322,7 @@ def page(fn, title, lead, body, desc=""):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)} · Agentic workflows у команді</title>
-<meta name="description" content="{html.escape(desc or lead)}">
+<meta name="description" content="{html.escape(desc or re.sub(r"\[\[[a-z0-9_, ]+\]\]", "", lead))}">
 <meta name="author" content="Кирило Сулімовський">
 <meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="assets/style.css">
@@ -320,7 +342,7 @@ def page(fn, title, lead, body, desc=""):
 <main id="main">
 <div class="ph">
 <h1>{inl(title)}</h1>
-<p class="lead">{inl(lead)}</p>
+<p class="lead">{lead_html}</p>
 </div>
 {body}
 {refs}
