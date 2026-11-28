@@ -1,0 +1,311 @@
+# CodeRabbit
+
+> Guides for CodeRabbit, the trust layer for agentic software development: review, prioritize, understand, and secure changes across pull requests, your IDE, CLI, and team chat.
+
+> ## Agent Instructions
+> Search and read these docs from your coding agent with the [CodeRabbit documentation MCP server](https://docs.coderabbit.ai/mcp).
+> Give your coding agent the [CodeRabbit Agent Skill](https://docs.coderabbit.ai/.well-known/agent-skills/index.json) for configuring reviews, running CLI reviews, coding tasks and API calls.
+
+- [Review (148 pages)](https://docs.coderabbit.ai/_llms/review.txt): Start here, Pull request reviews, Fix and merge, Knowledge Base, Configuration, Tools, Reference.
+
+## Triage
+
+- [CodeRabbit Triage](https://docs.coderabbit.ai/triage/index.md): Work one cross-repository queue of open pull requests, ranked by what each change needs and what it is worth, instead of one repository list at a time.
+- [Your Triage view](https://docs.coderabbit.ai/triage/your-triage-view.md): Read a Triage card, cut the queue to just what's yours, and arrange it — with views, filters, grouping, layouts, and saved views.
+- [How Triage prioritizes](https://docs.coderabbit.ai/triage/prioritization.md): What goes into a Triage priority, why a blocked pull request is not automatically an urgent one, and how to override the ranking when you know something CodeRabbit does not.
+- [Actions on a pull request](https://docs.coderabbit.ai/triage/actions.md): Review, repair, reassign, merge, close, and follow a pull request from the Triage queue — what each action does, what it needs, and where it runs as you rather than as CodeRabbit.
+- [Triage settings](https://docs.coderabbit.ai/triage/rules.md): Configure rules to merge ready pull requests, close stale work, fix CI and review feedback, and send recurring Slack reminders.
+- [Triage in Slack](https://docs.coderabbit.ai/triage/slack.md): Get your Triage queue as a scheduled digest, send reviewer requests to the people who should act on them, and approve or close a pull request without leaving Slack.
+- [Requirements and FAQ](https://docs.coderabbit.ai/triage/faq.md): Who can open Triage, what plan and provider it needs, and which actions require a Review seat.
+- [Troubleshooting Triage](https://docs.coderabbit.ai/triage/troubleshooting.md): Why Triage will not open, why the queue is empty, why an action is refused, why a card looks out of date, and the limits you can actually hit.
+
+## Explain
+
+- [CodeRabbit Explain](https://docs.coderabbit.ai/change-stack/index.md): CodeRabbit Explain is CodeRabbit's review workspace: it turns a pull request into a structured, navigable artifact you can read, question, and act on in one place.
+- [Navigate a change](https://docs.coderabbit.ai/change-stack/navigation.md): Move between views, layers, and files, search the artifact, track what you have already read, and share a link that points where you mean.
+- [Read changes](https://docs.coderabbit.ai/change-stack/reading-diffs.md): How CodeRabbit Explain presents code, prose, and image diffs, and the controls that bring more context into view.
+- [Understand findings](https://docs.coderabbit.ai/change-stack/findings.md): Read what CodeRabbit found in a change, judge how ready it is to merge, and decide what to fix first.
+- [Review and merge](https://docs.coderabbit.ai/change-stack/reviewing.md): Write and submit a review, apply suggestions, and merge or enqueue a pull request from inside CodeRabbit Explain.
+- [Ask about the change](https://docs.coderabbit.ai/change-stack/chat.md): Ask questions about the change you are reviewing in a conversation pinned to its review snapshot.
+- [Collaborate in Slack and Discord](https://docs.coderabbit.ai/change-stack/notifications.md): Carry a CodeRabbit Explain review into a Slack or Discord thread, subscribe the pull request to events, and choose how fixes land.
+- [Snapshots and freshness](https://docs.coderabbit.ai/change-stack/snapshots.md): How CodeRabbit Explain pins what you read to one saved review snapshot while every action targets the live pull request.
+- [Provider support](https://docs.coderabbit.ai/change-stack/provider-support.md): Which CodeRabbit Explain capabilities are available on GitHub, GitLab, Bitbucket, and Azure DevOps, and where each provider differs.
+
+## Verify
+
+- [CodeRabbit Verify](https://docs.coderabbit.ai/verify/index.md): CodeRabbit Verify tests pull requests and user journeys against your running app in an isolated sandbox, and reports bugs and blockers with screenshots and recordings.
+- [Set up CodeRabbit Verify](https://docs.coderabbit.ai/verify/setup.md): Prepare an environment that starts your app, add the repository to Verify, and choose its test instructions and automatic runs.
+- [Test pull requests with CodeRabbit Verify](https://docs.coderabbit.ai/verify/pull-requests.md): Run Verify on a pull request with a comment or automatically, read the Verify comment, and understand new pushes, stopped runs, and merge behavior.
+- [Test user journeys with CodeRabbit Verify](https://docs.coderabbit.ai/verify/user-journeys.md): Build a library of user journeys for a repository, then test them on a branch on demand or on a schedule.
+- [Verify results, bugs, and blockers](https://docs.coderabbit.ai/verify/results.md): Read Verify outcomes and evidence, track bugs and blockers per repository, and hand findings to Coding Agent, Jira, or Linear.
+- [Verify access and billing](https://docs.coderabbit.ai/verify/access-and-billing.md): Which platforms support CodeRabbit Verify, which permissions it uses, and what it costs during the beta.
+- [Troubleshoot CodeRabbit Verify](https://docs.coderabbit.ai/verify/troubleshooting.md): Fix Verify runs that don't start, get skipped, wait for capacity, or end blocked, inconclusive, or without evidence.
+
+## Secure
+
+- [CodeRabbit Secure](https://docs.coderabbit.ai/security/index.md): Scan GitHub, GitLab, Azure DevOps, and Bitbucket repositories for potential security issues across the committed codebase.
+- [Deep Scan](https://docs.coderabbit.ai/security/deep-scan.md): Analyze committed source code and infrastructure configuration for exploitable vulnerabilities and exposed secrets beyond the current pull request diff.
+- [CodeRabbit Security check](https://docs.coderabbit.ai/security/pull-request-check.md): Publish Security review checks on GitHub, GitLab, Bitbucket, and Azure DevOps, and configure each provider's merge requirements.
+- [Attack surface and continuous posture](https://docs.coderabbit.ai/security/attack-surface.md): Understand how CodeRabbit maps security-relevant code, tracks verification coverage, and keeps repository posture current as pull requests merge.
+- [Delta scans](https://docs.coderabbit.ai/security/delta-scans.md): Refresh security coverage after code changes with delta Deep Scans, run on demand or started automatically by a commit, day, or coverage trigger.
+- [Security Blast Radius](https://docs.coderabbit.ai/security/blast-radius.md): Map how a pull request's changes connect to dependencies, downstream consumers, tests, and security-relevant paths in CodeRabbit Explain.
+- [Steer Deep Scans](https://docs.coderabbit.ai/security/steer-scans.md): Choose repository context, Custom Path Instructions, Security Learnings, linked repositories, and path exclusions to guide Deep Scans.
+- [Runtime verification](https://docs.coderabbit.ai/security/runtime-verification.md): Get step-by-step reproduction guides for Deep Scan findings, and run them in an isolated test environment to collect evidence.
+- [Security Architecture Review](https://docs.coderabbit.ai/security/architecture-review.md): Assess the security implications of architecture-level changes in pull requests covered by CodeRabbit Security.
+
+## Agents
+
+### Coding Agent
+
+#### Coding Agent
+
+- [Coding Agent](https://docs.coderabbit.ai/code/index.md): CodeRabbit's Coding Agent turns a user request, a review finding, a coding plan or a failing CI check into a task that CodeRabbit's agent implements in the cloud, then delivers as a direct commit or a stacked pull request for you to approve.
+- [Start a coding task](https://docs.coderabbit.ai/code/start-a-task.md): Every way to start a CodeRabbit coding task — from the Coding Agent app, a review finding, a finishing touch, a merge conflict, a security finding, chat, or an approved plan — and where each one is available.
+- [Work with a running task](https://docs.coderabbit.ai/code/work-with-a-task.md): Follow a CodeRabbit coding task while it runs: watch its activity and live diff, steer it, answer its questions, review its plan, and review the patch it proposes.
+- [Deliver a task's changes](https://docs.coderabbit.ai/code/deliver-changes.md): How accepted work from a CodeRabbit coding task reaches your repository: the two delivery modes, who pushes, what happens when delivery is blocked, and how to resolve delivery conflicts.
+- [Coding environments](https://docs.coderabbit.ai/code/environments.md): Define a reusable execution environment for your repositories so CodeRabbit coding tasks start with the toolchains, packages, variables, and setup they need.
+- [Coding Agent skills](https://docs.coderabbit.ai/code/skills.md): Use a skill in a coding task, create reusable instructions, and manage private and shared skills in your organization's library.
+- [Access and billing](https://docs.coderabbit.ai/code/access-and-billing.md): Who can use CodeRabbit's Coding Agent, which turns are free, how metered agent minutes work, and what the monthly spend cap does when it's reached.
+
+#### CodeRabbit Plan
+
+- [CodeRabbit Plan overview](https://docs.coderabbit.ai/plan/index.md): Create precise, context-aware coding plans from issues, PRDs, designs, or free-form descriptions, powered by CodeRabbit's deep codebase understanding.
+- [Create a plan](https://docs.coderabbit.ai/plan/create-plan.md): Create a Coding Plan from free-form descriptions, PRDs, designs, or attached files in the CodeRabbit web app.
+- [Plan structure and refinement](https://docs.coderabbit.ai/plan/plan-refinement.md): Learn what a Coding Plan contains, how to review and iterate on it, and how version history works.
+- [Agent Handoff](https://docs.coderabbit.ai/plan/agent-handoff.md): Copy agent-ready prompts from a Coding Plan and hand them off to your preferred coding agent or IDE.
+
+##### Issue Planner
+
+- [Issue Planner](https://docs.coderabbit.ai/issues/planner/index.md): Turn issues into comprehensive Coding Plans ready for your favorite coding agent or IDE copilot. Works with GitHub, GitLab, Azure DevOps, Jira, and Linear!
+- [Planning on GitHub](https://docs.coderabbit.ai/issues/planner/github.md): Generate comprehensive Coding Plans from your issues on the GitHub issue tracker.
+- [Planning on GitLab](https://docs.coderabbit.ai/issues/planner/gitlab.md): Generate comprehensive Coding Plans from your issues on the GitLab issue tracker.
+- [Planning on Azure DevOps](https://docs.coderabbit.ai/issues/planner/azure-devops.md): Generate comprehensive Coding Plans from Azure DevOps Boards work items.
+- [Planning on Jira](https://docs.coderabbit.ai/issues/planner/jira.md): Generate comprehensive Coding Plans from your issues using Jira issue tracker.
+- [Planning on Linear](https://docs.coderabbit.ai/issues/planner/linear.md): Generate comprehensive Coding Plans from your issues using Linear issue tracker.
+
+### Agent for Slack
+
+#### CodeRabbit Agent
+
+- [CodeRabbit Agent overview](https://docs.coderabbit.ai/agent/index.md): CodeRabbit Agent brings AI-powered code investigation, planning, and action into the tools where your team already works.
+
+#### Agent for Slack
+
+- [CodeRabbit Agent for Slack](https://docs.coderabbit.ai/slack-agent/index.md): Bring AI-powered investigation, planning, and action into your Slack workspace with shared controls, persistent knowledge, and governed access.
+- [Quickstart](https://docs.coderabbit.ai/slack-agent/onboarding.md): Set up CodeRabbit Agent for Slack with your Git platform, configure default access, and start working.
+- [Working in Slack](https://docs.coderabbit.ai/slack-agent/use-in-slack.md): Start work with CodeRabbit Agent from mentions, direct conversations, and slash commands.
+- [Connections and scopes](https://docs.coderabbit.ai/slack-agent/connections-and-scopes.md): Control which saved connections, repositories, and channels CodeRabbit Agent for Slack can use.
+
+##### Use CodeRabbit Agent
+
+- [Automations in Slack](https://docs.coderabbit.ai/slack-agent/automations.md): Create, run, and manage CodeRabbit automations from Slack: chat authoring, the /automations command, channel message triggers, and delivery to Slack.
+- [Coding Plans](https://docs.coderabbit.ai/slack-agent/plans.md): Turn Slack discussions into structured implementation plans — with file references, design rationale, and one-click handoff to an agent for implementation.
+- [Knowledge Base](https://docs.coderabbit.ai/slack-agent/knowledge-base.md): Understand how CodeRabbit Agent for Slack stores facts, separates public and private knowledge, and lets teams review fact history.
+- [Agent skills](https://docs.coderabbit.ai/agent/skills.md): Learn how CodeRabbit Agent writes reusable procedures, stores them across sessions, and applies them to future work.
+
+##### Inspect and manage
+
+- [Thread reviews](https://docs.coderabbit.ai/slack-agent/thread-reviews.md): Inspect what CodeRabbit Agent for Slack did in a Slack thread with run history, context, diffs, and execution details.
+- [Usage](https://docs.coderabbit.ai/slack-agent/usage.md): Review CodeRabbit Agent for Slack activity across your workspace, including when runs happened, which scope handled them, how many agent minutes they used, and where to inspect each thread.
+- [Sandboxes](https://docs.coderabbit.ai/slack-agent/sandboxes.md): Configure the shared workspace sandbox CodeRabbit Agent for Slack uses for reproducible execution, package setup, and saved snapshots.
+
+##### Admin
+
+- [Admin roles and security](https://docs.coderabbit.ai/slack-agent/admin-and-security.md): Understand global admin, automation admin, and scope admin permissions, usage visibility, and how CodeRabbit Agent for Slack keeps private conversation knowledge isolated.
+- [Slack permissions](https://docs.coderabbit.ai/slack-agent/slack-permissions.md): Review the Slack app install, user OAuth, and sign-in permissions CodeRabbit Agent requests.
+- [Self-managed GitLab setup](https://docs.coderabbit.ai/slack-agent/gitlab-self-hosted.md): Connect CodeRabbit Agent for Slack to self-managed GitLab, configure repository access, and troubleshoot setup.
+
+### Agent for Discord
+
+#### Agent for Discord
+
+- [CodeRabbit Agent for Discord](https://docs.coderabbit.ai/discord-agent/index.md): Use CodeRabbit from public Discord channels in eligible communities and organizations.
+- [Set up CodeRabbit Agent for Discord](https://docs.coderabbit.ai/discord-agent/setup.md): Connect CodeRabbit to Discord for an eligible community or organization and manage the integration from the dashboard.
+- [Connections and scopes](https://docs.coderabbit.ai/discord-agent/connections-and-scopes.md): Control which saved connections, repositories, and channels CodeRabbit Agent for Discord can use.
+- [Automations in Discord](https://docs.coderabbit.ai/discord-agent/automations.md): Create and manage CodeRabbit automations from Discord, and understand how scheduled, webhook, and message-triggered runs are delivered in Discord channels.
+- [Usage and limits](https://docs.coderabbit.ai/discord-agent/usage-and-limits.md): Understand where CodeRabbit for Discord can run, how pull request authorship works, and what limits apply during launch.
+
+### Automations
+
+#### Automations
+
+- [CodeRabbit Automations](https://docs.coderabbit.ai/automations/index.md): Automations run CodeRabbit Agent on a schedule, on new chat messages, or on webhook events from tools such as Linear, Jira, GitHub, and PagerDuty, and deliver the results where your team works.
+- [Create and edit automations](https://docs.coderabbit.ai/automations/create.md): Create CodeRabbit automations in the web app editor, from Slack or Discord chat, or with the CodeRabbit API, then pause, resume, and edit them.
+- [Automation triggers](https://docs.coderabbit.ai/automations/triggers.md): Start CodeRabbit automations on a schedule, on new Slack or Discord channel messages, or on webhook events from GitHub, Linear, Jira, PagerDuty, Datadog, and other tools.
+- [Automation destinations](https://docs.coderabbit.ai/automations/destinations.md): Deliver CodeRabbit automation results to a Slack or Discord channel, a Slack DM, a connected tool such as Linear, Jira, or PagerDuty, or a GitHub repository.
+- [Manage and monitor automations](https://docs.coderabbit.ai/automations/manage.md): Find CodeRabbit automations in the web app, follow their runs, run them on demand, pause, resume, or delete them, and control who can manage them and how much they spend.
+
+#### Guides
+
+- [Automation guides](https://docs.coderabbit.ai/automations/guides/index.md): Step-by-step setups for common CodeRabbit automations: incident response, Linear issue to pull request, ticket triage, support triage, Slack questions, and customer updates.
+- [Respond to incidents](https://docs.coderabbit.ai/automations/guides/respond-to-incidents.md): Set up a CodeRabbit automation that assesses each new alert from Datadog, PagerDuty, or any alerting bot in Slack, and posts the assessment in the alert's thread, a channel, or on the PagerDuty incident.
+- [Turn labeled Linear issues into pull requests](https://docs.coderabbit.ai/automations/guides/linear-issue-to-pull-request.md): Set up a CodeRabbit automation that implements a fix and opens a GitHub pull request when a Linear issue gets the label you choose, then comments the pull request link on the issue.
+- [Triage new engineering tickets](https://docs.coderabbit.ai/automations/guides/triage-engineering-tickets.md): Set up a CodeRabbit automation that investigates each new Linear, Jira, or GitHub issue against your code and posts the likely cause and a suggested fix on the issue or in a Slack channel.
+- [Triage support tickets](https://docs.coderabbit.ai/automations/guides/triage-support-tickets.md): Set up a CodeRabbit automation that investigates each new Zendesk, Intercom, or Pylon ticket against your code and docs and posts a summary, a classification, and a draft customer reply to Slack.
+- [Answer code and product questions in Slack](https://docs.coderabbit.ai/automations/guides/answer-questions-in-slack.md): Set up a CodeRabbit automation that answers each question posted in a Slack channel with a short answer and links to the code, pull requests, or docs it used.
+- [Share customer-facing change summaries](https://docs.coderabbit.ai/automations/guides/share-customer-updates.md): Set up a weekly CodeRabbit automation that posts the customer-visible changes in a Slack channel, grouped as New, Changed, Fixed, and Heads-up, with a sentence Support can use for each.
+
+## CLI and IDE
+
+### CLI and IDE
+
+- [Reviews in your CLI and IDE](https://docs.coderabbit.ai/cli-ide-overview.md): Review local changes in your editor or terminal before you open a pull request, with the CLI, the VS Code extension, or the JetBrains plugin.
+
+### Command-Line Review Tool
+
+- [Command-Line Review Tool](https://docs.coderabbit.ai/cli/index.md): Get AI code reviews directly in your CLI before you commit. Catch race conditions, memory leaks, and security vulnerabilities without leaving your development environment.
+- [Headless CLI integration](https://docs.coderabbit.ai/cli/headless-cli-integration.md): Authenticate CodeRabbit CLI non-interactively in headless and bot-driven environments using an Agentic API key. Use this flow in CI runners, remote bots, or any automation pipeline where browser-based sign-in is not available.
+- [Agent mode output and exit codes](https://docs.coderabbit.ai/cli/agent-mode.md): Read the structured NDJSON output of CodeRabbit CLI agent mode, handle incomplete reviews, and check process exit codes in scripts and coding agents.
+- [Install CLI on Windows](https://docs.coderabbit.ai/cli/windows.md): Install the signed native CodeRabbit CLI on Windows with PowerShell, without administrator rights.
+- [Run Coding Agent tasks from the CLI](https://docs.coderabbit.ai/cli/cloud-tasks.md): Start, follow, steer, and deliver cloud Coding Agent tasks from your terminal with coderabbit code, or drive them from a coding agent or script with --agent JSON output.
+- [Deploy CodeRabbit CLI with Jamf Pro](https://docs.coderabbit.ai/cli/jamf-managed-macos.md): Deploy and update a shared CodeRabbit CLI installation on managed Macs while keeping authentication per user.
+- [CLI network requirements](https://docs.coderabbit.ai/cli/network-requirements.md): Allow the outbound domains and ports required to run CodeRabbit CLI from restricted networks, proxies, and cloud sandboxes.
+- [Use with self-hosted CodeRabbit](https://docs.coderabbit.ai/cli/cli-with-self-hosted-CodeRabbit.md): Connect the CLI to your self-hosted CodeRabbit instance
+- [CLI Command Reference](https://docs.coderabbit.ai/cli/reference.md): Reference for CodeRabbit CLI commands and options, generated from the CLI help output.
+
+#### Integrations
+
+- [CodeRabbit Skills](https://docs.coderabbit.ai/cli/skills.md): Install agent-native skills to trigger AI-powered code reviews using natural language.
+- [Claude Code integration](https://docs.coderabbit.ai/cli/claude-code-integration.md): AI-powered code review in Claude Code through the CodeRabbit plugin. Let AI code, review, and fix issues autonomously without human intervention.
+- [Cursor integration](https://docs.coderabbit.ai/cli/cursor-integration.md): Install the CodeRabbit plugin from the Cursor marketplace so CodeRabbit reviews run inside Cursor Agent, or set up the CodeRabbit CLI in Cursor manually.
+- [Codex integration](https://docs.coderabbit.ai/cli/codex-integration.md): AI-powered code review in Codex through the CodeRabbit plugin. Let AI code, review, and fix issues autonomously without human intervention.
+- [Gemini integration](https://docs.coderabbit.ai/cli/gemini-integration.md): Install the CodeRabbit extension for Gemini CLI to review Git changes, or configure a manual review workflow in GEMINI.md.
+- [Antigravity integration](https://docs.coderabbit.ai/cli/antigravity.md): Install the CodeRabbit plugin in Google Antigravity so the agent reviews your local changes with CodeRabbit, fixes the findings, and applies CodeRabbit pull request feedback.
+
+### VS Code extension
+
+- [CodeRabbit IDE extension](https://docs.coderabbit.ai/ide/index.md): Review local Git changes with CodeRabbit in VS Code, Cursor, Windsurf, Antigravity, and other VS Code-based editors before you open a pull request.
+- [Install the IDE extension](https://docs.coderabbit.ai/ide/install.md): Install the CodeRabbit extension in VS Code, Cursor, Windsurf, Antigravity, or another VS Code-based editor, including remote and dev container setups.
+- [Sign in and manage your account](https://docs.coderabbit.ai/ide/sign-in.md): Sign in to the CodeRabbit IDE extension through your browser, pick the organization and region for reviews, and check your plan and review usage.
+- [Review local changes in your editor](https://docs.coderabbit.ai/ide/review.md): Choose a review scope and base branch, start CodeRabbit reviews manually or after each commit in VS Code, Cursor, and other editors, and understand the limits, files, and settings a local review uses.
+- [Work with review findings](https://docs.coderabbit.ai/ide/findings.md): Browse CodeRabbit findings and nitpicks in the VS Code or Cursor sidebar and editor, ignore or reopen findings, give feedback, and revisit earlier local reviews.
+- [Fix findings with your AI agent](https://docs.coderabbit.ai/ide/fix-with-ai.md): Send CodeRabbit findings and nitpicks from the IDE extension to GitHub Copilot, Cursor, Windsurf, Claude Code, Codex, opencode, Cline, Roo Code, Kilo Code, or Augment Code with Fix with AI, then review the result.
+- [IDE extension settings and commands](https://docs.coderabbit.ai/ide/settings.md): Reference for every CodeRabbit IDE extension setting and Command Palette command in VS Code, Cursor, and other editors, generated from the published extension, with notes on Restricted Mode and keyboard shortcuts.
+- [Update or uninstall the IDE extension](https://docs.coderabbit.ai/ide/update-uninstall.md): Keep the CodeRabbit extension up to date in VS Code, Cursor, Windsurf, and other VS Code-based editors, check which version you have, and uninstall it.
+- [Data, privacy, and network access](https://docs.coderabbit.ai/ide/privacy.md): See what the CodeRabbit IDE extension for VS Code and VS Code-based editors sends and stores, how to keep secrets out of reviews, which hosts it connects to through firewalls and proxies, how telemetry works, and how to remove local data.
+- [Troubleshoot the IDE extension](https://docs.coderabbit.ai/ide/troubleshooting.md): Fix common CodeRabbit IDE extension problems in VS Code, Cursor, and other editors: sign-in that doesn't return to the editor, reviews stuck on Setting up, missing changes, rate limits, Fix with AI, and self-hosted connections.
+- [Use the IDE extension with self-hosted CodeRabbit](https://docs.coderabbit.ai/ide/self-hosted.md): Connect the CodeRabbit IDE extension in VS Code, Cursor, or another VS Code-based editor to your self-hosted CodeRabbit instance, and learn which tokens, hosts, and features differ from CodeRabbit Cloud.
+- [IDE extension release notes](https://docs.coderabbit.ai/ide/release-notes.md): Release notes for recent versions of the CodeRabbit IDE extension for VS Code and VS Code-based editors, generated from the extension's changelog.
+
+### JetBrains Plugin
+
+- [CodeRabbit for JetBrains IDEs](https://docs.coderabbit.ai/ide/jetbrains/index.md): Review local Git changes with CodeRabbit in IntelliJ IDEA, PyCharm, WebStorm, and other JetBrains IDEs before you open a pull request, from a native tool window that also works in JetBrains Remote Development.
+- [Install and set up the JetBrains plugin](https://docs.coderabbit.ai/ide/jetbrains/install.md): Install the CodeRabbit plugin for JetBrains IDEs from the JetBrains Marketplace beta channel, sign in through your browser, choose your organization and region, set it up for JetBrains Remote Development, and update or remove it.
+- [Review changes in a JetBrains IDE](https://docs.coderabbit.ai/ide/jetbrains/review.md): Pick all, committed, or selected uncommitted changes and a base branch, start or cancel a CodeRabbit review from the JetBrains tool window or after each commit, and see which files, limits, and configuration a review uses.
+- [Work with findings in JetBrains IDEs](https://docs.coderabbit.ai/ide/jetbrains/findings.md): Browse CodeRabbit findings in the JetBrains tool window and editor, compare and apply suggestions safely, ignore or reopen findings, send fixes to Claude Code, Codex CLI, or opencode with Fix with AI, give feedback, and revisit saved reviews.
+- [Data, privacy, and network access for the JetBrains plugin](https://docs.coderabbit.ai/ide/jetbrains/privacy.md): See what the CodeRabbit plugin for JetBrains IDEs sends to CodeRabbit and stores on your computer, how to keep secrets out of reviews, which hosts it connects to, how usage analytics and error reports work, and how to remove local data.
+- [Troubleshoot the JetBrains plugin](https://docs.coderabbit.ai/ide/jetbrains/troubleshooting.md): Fix common problems with the CodeRabbit plugin for JetBrains IDEs: installing from the beta channel, sign-in that doesn't return to the IDE, connection errors, reviews that don't start, are skipped, or fail, findings that won't open or apply, and Fix with AI agents that don't start.
+
+- [API and MCP (180 pages)](https://docs.coderabbit.ai/_llms/api-and-mcp.txt): Basics, Clients, Guides, API reference.
+
+## Admin
+
+- [Admin overview](https://docs.coderabbit.ai/management/index.md): Manage your CodeRabbit platform: repositories, subscriptions, billing, integrations, and analytics
+- [Early Access Program](https://docs.coderabbit.ai/early-access.md): In CodeRabbit's dashboard, in the settings of a repository, there is the "Early access" toggle, which enables early access features. Early access is divided into two categories: "beta" and "experimental". Both are enabled by the same toggle, but should be differentiated by a warning whenever they ar…
+
+### Git platforms
+
+- [Overview](https://docs.coderabbit.ai/platforms/overview.md): Connect CodeRabbit with your preferred Git platform including GitHub, GitLab, Azure DevOps, Bitbucket Cloud, and Bitbucket Data Center for AI-powered code reviews right in your PR.
+
+#### Supported Git platforms
+
+- [GitHub](https://docs.coderabbit.ai/platforms/github-com.md): Learn how to integrate CodeRabbit with GitHub.com repositories for automated AI-powered code reviews, including setup, permissions, and repository configuration.
+- [GitHub Enterprise Server](https://docs.coderabbit.ai/platforms/github-enterprise-server.md): Complete guide to integrate CodeRabbit with your self-hosted GitHub Enterprise Server. Set up OAuth apps, GitHub apps, webhooks, and configure AI-powered code reviews for your enterprise development workflow.
+- [GitLab](https://docs.coderabbit.ai/platforms/gitlab-com.md): Learn how to integrate CodeRabbit with GitLab.com repositories using personal or group access tokens for automated AI-powered code reviews and collaboration.
+- [Self-managed GitLab](https://docs.coderabbit.ai/platforms/self-hosted-gitlab.md): Learn how to integrate CodeRabbit with your self-managed GitLab instance through automated or manual onboarding, including OAuth setup, user configuration, and webhook installation.
+- [Azure DevOps](https://docs.coderabbit.ai/platforms/azure-devops.md): Learn how to integrate CodeRabbit with Azure DevOps repositories using a personal access token or a Microsoft Entra service principal for automated AI-powered code reviews and pull request analysis.
+- [Bitbucket Cloud](https://docs.coderabbit.ai/platforms/bitbucket-cloud.md): Set up CodeRabbit for Bitbucket Cloud with a service account and a scoped Atlassian API token, install it on repositories, and fix common problems.
+- [Bitbucket Data Center](https://docs.coderabbit.ai/platforms/bitbucket-data-center.md): Learn how to integrate CodeRabbit with your self-hosted Bitbucket Data Center instance for AI-powered code reviews on pull requests.
+
+### Subscription & billing
+
+- [Plans and pricing](https://docs.coderabbit.ai/management/plans.md): Compare CodeRabbit plans and understand per-developer review rate limits and feature limits.
+- [Review rate limits](https://docs.coderabbit.ai/management/rate-limits.md): How CodeRabbit counts review events, how per-developer allowances refill, what happens when a review is rate-limited, and how to spend fewer reviews.
+- [Billing and changing plans](https://docs.coderabbit.ai/management/billing.md): View invoices, change your subscription plan, update payment methods, and adjust seat counts from CodeRabbit's Subscription and Billing page.
+- [Enterprise seat true-up](https://docs.coderabbit.ai/management/enterprise-seat-true-up.md): Add seats beyond your Enterprise contract allocation, approve the billing impact, and pay prorated charges on your next quarterly true-up invoice.
+- [Usage-based reviews](https://docs.coderabbit.ai/management/usage-based-addon.md): Enable pay-as-you-go billing to continue eligible PR reviews and CLI-triggered reviews after the applicable review limit is reached.
+- [Subscription management](https://docs.coderabbit.ai/management/subscription-management.md): Start a free trial, switch trial plans, convert to a paid subscription, reactivate after cancellation, or cancel a paid subscription.
+
+### Connections
+
+- [Connections](https://docs.coderabbit.ai/connections/index.md): Connect external services once, then control where CodeRabbit can use each saved connection.
+- [Scopes overview](https://docs.coderabbit.ai/connections/scopes.md): Use scopes to control where CodeRabbit can access repositories, conversations, and external connections.
+- [Review scopes](https://docs.coderabbit.ai/connections/scopes-review.md): Control which saved connections CodeRabbit can use when reviewing pull requests in specific repositories.
+- [Connect MCP servers](https://docs.coderabbit.ai/connections/mcp-servers.md): Connect CodeRabbit to external tools and data sources through the Model Context Protocol (MCP) for enhanced code reviews with richer contextual understanding.
+
+#### Issue trackers
+
+- [Issue trackers](https://docs.coderabbit.ai/connections/issue-trackers.md): CodeRabbit integrates with popular issue tracking systems to enrich reviews with issue context, validate requirements, create issues from review comments, and design Coding Plans.
+- [Jira Integration](https://docs.coderabbit.ai/connections/jira.md): Connect CodeRabbit to Jira to enrich pull request reviews with issue context, validate changes against acceptance criteria, create issues from review comments, and design Coding Plans.
+- [Linear Integration](https://docs.coderabbit.ai/connections/linear.md): Connect CodeRabbit to Linear to enrich pull request reviews with issue context, validate changes against acceptance criteria, create issues from review comments, and design Coding Plans.
+
+#### CI/CD tools
+
+- [CircleCI integration](https://docs.coderabbit.ai/connections/circleci.md): Connect CodeRabbit to CircleCI to surface pipeline failure context directly in pull request reviews.
+- [Jenkins integration](https://docs.coderabbit.ai/connections/jenkins.md): Connect CodeRabbit to Jenkins to include matching build failures and test results in pull request reviews.
+
+### Dashboard
+
+- [Overview](https://docs.coderabbit.ai/guides/dashboard.md)
+- [Git platform review metrics](https://docs.coderabbit.ai/guides/dashboard-metrics.md): Detailed definitions and calculations for all CodeRabbit Git platform review dashboard metrics.
+- [IDE/CLI review metrics](https://docs.coderabbit.ai/guides/ide-cli-dashboard-metrics.md): Detailed definitions for all CodeRabbit IDE and CLI review dashboard metrics.
+- [Review Usage dashboard](https://docs.coderabbit.ai/management/review-usage-dashboard.md): Read the Review Usage dashboard: review events, rate-limit impact, per-developer adaptive limits, and the Review Log behind them.
+- [Data Export](https://docs.coderabbit.ai/guides/data-export.md): Export data from your CodeRabbit Dashboard for offline analysis and reporting.
+
+### Reports
+
+- [Reports Overview](https://docs.coderabbit.ai/management/reports/index.md): Track and analyze pull request activity across your organization's repositories with CodeRabbit's reporting feature. Set up scheduled reports with customizable prompts.
+- [Schedule reports](https://docs.coderabbit.ai/guides/scheduled-reports.md): Set up automated recurring reports for GitHub, GitLab, Bitbucket, and Azure DevOps with customizable schedules, filters, and delivery channels including email, Slack, Discord, and Teams.
+- [Legacy Report Testing](https://docs.coderabbit.ai/guides/ondemand-reports.md): Generate single-use test reports using the legacy CodeRabbit API. Learn how to create API keys and make test sample report requests programmatically.
+- [Customize CodeRabbit pull request reports with prompts](https://docs.coderabbit.ai/guides/custom-reports.md): Build tailored CodeRabbit pull request reports using natural language prompts, custom formatting, scheduling, and flexible data filtering for your team.
+
+### Organization administration
+
+- [Seat assignment](https://docs.coderabbit.ai/management/seat-assignment.md): Learn how to request and approve review seats and manage automatic and manual seat assignment.
+- [Role-based access](https://docs.coderabbit.ai/management/roles.md): Control access to CodeRabbit administrative features by assigning Admin, Member, or Billing Admin roles to organization users.
+- [Custom roles and permissions](https://docs.coderabbit.ai/management/custom-roles.md): Create and manage custom roles with granular permissions for your Enterprise organization in CodeRabbit.
+- [Set up Multi-Org](https://docs.coderabbit.ai/management/multi-org.md): Add and configure multiple organizations in CodeRabbit for Enterprise deployments.
+- [Add organizations](https://docs.coderabbit.ai/management/adding-organizations.md): Learn how to add new organizations to CodeRabbit and grant the necessary permissions to enable code review across your organization's repositories.
+- [Set permissions](https://docs.coderabbit.ai/management/upgrading-permissions.md): Learn how to grant updated permissions to CodeRabbit when new features require additional GitHub access.
+- [Audit Logs](https://docs.coderabbit.ai/management/audit-logs.md): Track and review administrative actions across your organization with a tamper-resistant audit log.
+
+### Enterprise SSO
+
+- [Enterprise SSO](https://docs.coderabbit.ai/management/sso/index.md): Set up Enterprise SSO and SCIM directory sync for your organization.
+- [Okta SAML SSO setup](https://docs.coderabbit.ai/management/sso/okta-saml.md): Configure SAML-based single sign-on between Okta Workforce and CodeRabbit from your organization's account management page.
+- [Google Workspace self-serve SSO setup](https://docs.coderabbit.ai/management/sso/google-workspace-saml.md): Configure SAML-based single sign-on between Google Workspace and CodeRabbit from your organization's account management page.
+- [Microsoft Entra ID SSO setup](https://docs.coderabbit.ai/management/sso/microsoft-entra-saml.md): Configure SAML-based single sign-on between Microsoft Entra ID and CodeRabbit from your organization's account management page.
+- [SAML 2.0 provider SSO setup](https://docs.coderabbit.ai/management/sso/custom-saml.md): Configure SAML-based single sign-on between any SAML 2.0-compliant identity provider and CodeRabbit.
+- [Prepare self-hosted Git providers for SSO](https://docs.coderabbit.ai/management/sso/self-hosted-git-providers.md): Update the CodeRabbit OAuth application on GitHub Enterprise Server or GitLab Self-Managed before onboarding the provider to an Enterprise SSO workspace.
+- [Azure DevOps Server setup](https://docs.coderabbit.ai/management/sso/azure-devops-server.md): Connect Azure DevOps Server to CodeRabbit Cloud through an Enterprise SSO workspace, add collections, and install pull request reviews.
+- [SCIM directory sync](https://docs.coderabbit.ai/management/sso/scim.md): Sync assigned Enterprise SSO users from your identity provider into CodeRabbit.
+- [SSO user management API](https://docs.coderabbit.ai/management/sso/user-management-api.md): Use workspace API tokens to list SSO workspace members, manage seats, and repair linked provider identities.
+
+### Self-hosted CodeRabbit
+
+- [Self-hosted CodeRabbit](https://docs.coderabbit.ai/self-hosted/overview.md): Run CodeRabbit inside your own infrastructure for full control over code, data, and network access. Available for Enterprise customers on GitHub, GitLab, Azure DevOps, and Bitbucket Data Center.
+
+#### Reverse Tunnel
+
+- [CodeRabbit Reverse Tunnel](https://docs.coderabbit.ai/self-hosted/coderabbit-reverse-tunnel.md): Connect CodeRabbit to private-network services without opening inbound network access. Carries Git platform traffic and internal MCP servers over a single outbound connection.
+- [Reverse Tunnel connector configuration](https://docs.coderabbit.ai/self-hosted/reverse-tunnel-connector-configuration.md): Configure CodeRabbit Reverse Tunnel Connector with a multi-route configuration file so one connector serves several private destinations, including internal MCP servers.
+
+## OpenAPI Specs
+
+- [openapi](/openapi.json)
+- [openapi.v1](/schema/openapi.v1.json)
+
+## Optional
+
+- [Blog](https://coderabbit.ai/blog)
+- [Discord](https://discord.gg/coderabbit)
+
+> The links below point to documentation indexes. Follow each `/_llms/` index recursively until you reach documentation pages.
+
+## Indexes
+
+- [Review (148 pages)](https://docs.coderabbit.ai/_llms/review.txt): Start here, Pull request reviews, Fix and merge, Knowledge Base, Configuration, Tools, Reference.
+- [API and MCP (180 pages)](https://docs.coderabbit.ai/_llms/api-and-mcp.txt): Basics, Clients, Guides, API reference.
+
+
+This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.

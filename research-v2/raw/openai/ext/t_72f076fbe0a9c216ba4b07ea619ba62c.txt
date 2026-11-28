@@ -1,0 +1,138 @@
+ChatGPT Enterprise | ChatGPT 
+ About 
+ Features 
+ ChatGPT Work 
+ Deep Research 
+ Dots 
+ Finances 
+ Images 
+ Plugins 
+ Remote 
+ Sites 
+ Slack and Teams 
+ Slides 
+ Space 
+ Study Mode 
+ Voice 
+ Learn ChatGPT for
+ Students 
+ University Educators 
+ Teachers 
+ Science and Medicine 
+ Parents 
+ Veterans 
+ Inspiration
+ Fitness and Health 
+ Money and Finances 
+ Recipes and Cooking 
+ Travel and Exploration 
+ Ways to Use
+ Canva in ChatGPT 
+ Spotify in ChatGPT 
+ ChatGPT for PowerPoint 
+ Chat with PDFs 
+ Chat with Spreadsheets 
+ For College Students 
+ Codex Overview 
+ Pricing 
+ Enterprise 
+ Import to ChatGPT 
+ Developer Docs 
+ Events 
+ Business Business
+ Overview 
+ Contact Sales 
+ Merchants 
+ AI solutions for
+ Data Science & Analytics 
+ Engineering 
+ Finance 
+ Product Management 
+ Sales & Marketing 
+ Pricing Overview 
+ Free 
+ Go 
+ Plus 
+ Pro 
+ Business 
+ Enterprise 
+ Higher Education 
+ Download 
+ Contact sales
+ Try ChatGPT Business
+ About 
+ Features 
+ Learn 
+ Codex 
+ Business 
+ Pricing 
+ Download 
+ Contact sales
+ ChatGPT Enterprise
+ Frontier AI built for enterprise
+ Deploy enterprise-grade ChatGPT, powered by OpenAI’s smartest models and agents including ChatGPT Work and Codex, to help every team turn ambitious goals into finished work.
+ Contact sales 
+ Over 5 million business users across industries
+ Work with the best of our models and AI agents
+ Turn goals into finished work
+ ChatGPT Work can plan, take action across your apps and files, and create finished materials like spreadsheets, slides, docs, and web apps, even for projects that take hours to complete.
+ Build and ship with Codex
+ Help developers move faster with an AI agent that can work across codebases, make changes, run tests, and prepare work for review with enterprise controls. Learn more ⁠ .
+ Connect to your business context
+ ChatGPT Work uses your approved tools, files, and team processes so outputs reflect how your company works.
+ Trusted by leaders and their teams
+ “The net promoter score of ChatGPT Enterprise was through the roof. This was by far the company-favorite solution.”
+ Brice Challamel
+ Head of AI Products & Platforms
+ 100%
+ active users in ChatGPT 
+Enterprise
+ 10x
+ faster product insights from R&D
+ 6x
+ increase in AI fluency
+ 83%
+ weekly active users of ChatGPT Enterprise
+ 98%
+ of employees prefer ChatGPT Enterprise over other AI tools
+ Enterprise-grade security built in
+ We never train on your data and your data is secure
+ Your business data, including conversations, files, and outputs from ChatGPT, is not used to train our models by default. ChatGPT Enterprise supports encryption, retention, and compliance controls to help protect sensitive work.
+ You control access to your company data and tools
+ Admins can manage who can use agents, connected tools, and actions across the workspace.
+ We comply with industry standards and regulations
+ ChatGPT Enterprise supports compliance requirements with centralized visibility, auditability, and governance controls, including Compliance API visibility for conversations and agent activity.
+ Learn more about enterprise privacy 
+ How every team gets more done with ChatGPT Work and Codex
+ Engineering
+ Move from ticket to tested PR in one flow, without manually coordinating each step. Codex can understand the task, inspect the codebase, propose a plan, make the change, run tests, validate the experience, and prepare the PR for team review. Learn more ⁠ .
+ Marketing
+ Turn campaign briefs, docs, and performance data into leadership-ready readouts with clear recommendations for the next launch. ChatGPT Work can update the story as new results come in, so teams can use data to make every campaign better. Learn more ⁠ .
+ Operations
+ Enter every weekly review with current risks, owners, and next steps—without chasing updates or rebuilding decks. ChatGPT Work can pull data from any project management system, initiative trackers, plan docs, and recent messages to prepare the review and help teams focus on unblocking priorities.
+ Finance
+ Run monthly close BvA and re-forecasting without manually stitching together data across systems. ChatGPT Work reconciles the variance, assesses the quality of the beat, and determines what carries into the next forecast. It then models risk-weighted scenarios, builds a live dashboard with Sites, and refreshes the model. Learn more ⁠ .
+ Data Analytics
+ Move beyond answering ad hoc questions to guiding better decisions grounded in your company context. ChatGPT Work queries your data warehouse, combines the results with CRM data and business context, and builds an interactive report that explains what changed, recommends where to focus, and turns the findings into an action plan. Learn more ⁠ .
+ Sales
+ Create a live account command center that stays current as activity changes, without having to rebuild account plans manually. ChatGPT Work can synthesize new signals, update next steps, and help sellers spend more time moving deals forward. Learn more ⁠ .
+ Partner with us on your AI strategy
+ Deployment guidance
+ Get started quickly with a best-practice playbook, advanced workspace analytics, role-based courses, and expert sessions. Eligible customers get hands-on support for implementation, training, and change management.
+ AI advisors
+ Available for select Enterprise customers rolling out ChatGPT organization-wide. AI advisors—engineers and domain experts—help solve complex challenges and guide adoption.
+ Ongoing support
+ Includes 24/7 support with SLAs. You can add premium support for faster responses, a dedicated contact, and on-call availability.
+ Bring ChatGPT Enterprise to your organization
+ Help every team turn goals into finished work with the enterprise controls you need to scale responsibly.
+ Contact sales 
+ OpenAI Research 
+ Safety 
+ API 
+ News 
+ Terms & Policies Terms of Use 
+ Privacy Policy 
+ Usage Policy 
+ Other policies 
+ OpenAI © 2015– 2026 Manage cookies 
+ English United States

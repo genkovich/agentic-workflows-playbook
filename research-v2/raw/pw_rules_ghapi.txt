@@ -1,0 +1,38 @@
+(captured with Playwright from https://docs.github.com/en/enterprise-cloud@latest/rest/repos/rules#create-a-repository-ruleset, tab "GitHub CLI", 2026-11-28)
+gh api \
+  --method POST \
+  -H "Accept: application/vnd.github+json" \
+  -H "X-GitHub-Api-Version: 2026-03-10" \
+  /repos/OWNER/REPO/rulesets \
+  --input - <<< '{
+  "name": "super cool ruleset",
+  "target": "branch",
+  "enforcement": "active",
+  "bypass_actors": [
+    {
+      "actor_id": 234,
+      "actor_type": "Team",
+      "bypass_mode": "always"
+    }
+  ],
+  "conditions": {
+    "ref_name": {
+      "include": [
+        "refs/heads/main",
+        "refs/heads/master"
+      ],
+      "exclude": [
+        "refs/heads/dev*"
+      ]
+    }
+  },
+  "rules": [
+    {
+      "type": "commit_author_email_pattern",
+      "parameters": {
+        "operator": "contains",
+        "pattern": "github"
+      }
+    }
+  ]
+}'

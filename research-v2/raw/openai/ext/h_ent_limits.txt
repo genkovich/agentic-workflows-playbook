@@ -1,0 +1,226 @@
+Manage usage limits and overages in ChatGPT Enterprise and Edu | OpenAI Help Center 
+ OpenAI Support 
+ All Collections 
+ ChatGPT Enterprise and Edu 
+ Manage usage limits and overages in ChatGPT Enterprise and Edu 
+ Manage usage limits and overages in ChatGPT Enterprise and Edu
+ Learn how Enterprise and Edu workspace owners and admins can manage user limits and spending for their workspace's billing model.
+ Updated: last month
+ Overview
+ Usage limits control each person's usage through workspace defaults, group defaults, and individual overrides. The amounts are in credits or USD, depending on your billing model. For the billing comparison and eligible plans, see Token-based billing for ChatGPT Enterprise .
+Owners and admins can manage individual usage limits and a separate workspace spending cap:
+ Usage limits set a monthly limit for each user. You can apply a workspace default, group defaults, and user overrides. Additionally, you can configure usage alerts to inform you of spend-control thresholds.
+ For credit-based billing, the workspace overage limit controls eligible usage after the shared credit pool is exhausted. For token-based billing, the monthly workspace budget caps metered ChatGPT spending in USD.
+ Analytics access depends on workspace permissions and roles . Only workspace owners can view invoices unless the workspace is configured otherwise.
+Note that credit-based usage draws from the workspace’s shared credit pool - A user’s usage limit can stop that user before the pool is exhausted. If the pool is exhausted first, the workspace overage limit determines whether eligible usage can continue. User usage limits continue to apply during overage usage.
+For token-based billing, eligible usage counts toward the workspace’s monthly budget in USD. A user’s usage limit can stop that user before the workspace budget is exhausted. User usage limits continue to apply while the workspace remains within its monthly budget.
+User limits and the workspace spending cap apply independently. Increasing a user's limit does not raise the workspace cap. Analytics help you review usage, and invoices show charges for the applicable billing period.
+ Control 
+ Scope and purpose 
+ Where managed 
+ Notes 
+ Usage limits 
+ Monthly limits for individual users, applied through workspace, group, and user levels 
+ Admin Console → Usage limits 
+ Additional eligible usage for the user is prevented; a task may finish slightly over the limit 
+ Workspace overage limit 
+ Workspace-wide control for additional usage after the shared credit pool is exhausted (relevant for credit-based billing plans) 
+ Admin Console → Billing 
+ Setting the limit to 0 blocks new requests that use credits once the shared pool is exhausted; requests already in progress may settle afterward, leaving a small negative balance. 
+ Monthly workspace budget (USD) 
+ Workspace-wide cap on metered ChatGPT spending in dollars (relevant for token based billing plans) 
+ Admin Console → Billing 
+ Separate from user limits and API spending; affected metered usage can pause when the cap is reached. 
+ Usage alerts 
+ Notifications at credit or USD spending thresholds 
+ Admin Console → Billing 
+ Recipients are notified; alerts do not stop usage 
+ Analytics and usage reports 
+ Visibility into credit usage and activity for review and reconciliation 
+ Admin Console → Analytics / Admin Console → Billing (download/export) 
+ Shows usage with a possible freshness delay; it does not by itself determine the invoice period or stop usage 
+ Invoices 
+ The issued billing document for eligible overage usage in a workspace billing period 
+ Admin Console → Billing → Invoices 
+ Appears after an invoice is issued; invoice access depends on workspace role and billing setup 
+ Workspace owners and admins can manage usage limits, usage alerts, and workspace overage limits in Admin Console after selecting their ChatGPT workspace. Only workspace owners can view invoices unless the workspace is configured otherwise.
+Note: Both Usage limits and the Workspace overage limit have a 'No limit' setting option. 'No limit' has different meanings depending on the configuration surface.
+For a group override set in Usage limits, No limit means the group inherits the workspace default; it does not mean unlimited usage.
+For the workspace overage limit, configured in the Admin Console , No limit means no cap is configured on eligible overage usage. No limit does not make credits free or unlimited; eligible overage usage can continue and may be billed according to your agreement.
+ Manage monthly usage limits for users
+ Use this shared workflow to manage individual limits. Enter amounts in the units displayed for your workspace and follow its available options. Credit examples below apply to credit-based billing; token-based workspaces use USD amounts.
+Usage limits help Enterprise/Edu workspaces set usage-period guardrails for individual users while preserving flexibility for groups and individual exceptions. The workspace can use Monthly (default) , which resets usage on the first day of each month in UTC, or Aligned to billing cycle , which resets usage at the start of each monthly usage period aligned to the workspace’s billing-cycle start date. The selected period does not change invoice or renewal dates. Workspace admins and owners can configure usage limits. The Member and Analytics viewer roles do not grant permission to change usage limits by themselves.
+In ChatGPT Enterprise, group managers with Manage spend controls enabled can manage group usage limits and approve or deny requests to increase limits for groups they manage.
+This permission does not allow changes to workspace defaults, the usage period, member usage visibility, the request process, or workspace billing and overage settings. For delegation setup, see: Managing groups and group managers .
+ Use the Usage limits page in the Admin Console
+ Workspace admins and owners can open Admin Console , select the workspace, and select Usage limits . The page includes:
+ Workspace : Set or remove the Default usage limit, choose the Usage period, open group and user overrides, and configure how members request a limit increase. If you have analytics permission, you can also select View analytics.
+ Groups : Search groups, review member counts and inherited workspace limits, and add or edit a group override.
+ Users : Search users or filter by group, compare Used this period, Inherited usage limit, and User override limit, and add or edit a user override.
+ Pending requests : When the default request process is enabled, review a requester’s current usage and limit, edit the recommended limit if needed, read the justification, and select Approve or Deny.
+ Under the workspace’s request process, choose Default to collect requests from ChatGPT and Codex in Pending requests, Custom to send members to an HTTPS URL with optional instructions, or Disabled to turn off requests.
+ Switch the usage period
+ In Usage limits, select Workspace.
+ Next to Usage period, select Edit.
+ Choose Monthly (default) or Aligned to billing cycle.
+ Note: If Aligned to billing cycle is unavailable, review the date shown for when the next billing cycle begins - the option will be available on that date.
+ Select Change usage period. The change takes effect immediately. Existing limit amounts stay the same, but usage counted toward those limits may change.
+ Choose the level of control
+ Usage limits support multiple levels:
+ Workspace limits set the monthly default for each user in the workspace.
+ Group limits set the monthly default for each user in a group.
+ User limits , also called user overrides, set a monthly limit for a specific user.
+ Configure limits and manage increase requests in the Admin Console → Usage limits .
+ How limit precedence works
+ Usage limits are checked in this order: user override, highest applicable group default, then workspace default.
+For example, an engineering group may need a higher default than a contractor group. A specific user can have an individual override if their expected usage differs from the rest of the group. If a user belongs to multiple groups, the highest applicable group default applies unless the user has an individual override.
+ How user limits and workspace spending caps interact
+ Suppose a user has a monthly limit of 6,000 credits. If the user reaches that limit, additional eligible usage is blocked for that user even if the workspace still has shared credits. If the workspace’s shared credit pool is exhausted first, the workspace overage setting determines whether eligible usage can continue. The user’s 6,000-credit limit still applies during overage usage.
+For USD billing, a user's limit and the monthly workspace budget both apply. If one person is blocked, check their effective limit and usage period as well as the workspace budget. Follow your organization's request and approval process for additional usage.
+If settings or usage look incorrect, confirm the workspace, billing model, and displayed date range. Missing usage data does not mean zero charges. Contact your account team or OpenAI Support with the relevant setting, date and time, and error or screenshot.
+ Manage requests to increase limits
+ In Usage limits , workspace admins and owners can allow users to request increases to their monthly limits.
+This feature is enabled by default. With the default request process, members can request more usage in ChatGPT and Codex; requests appear in Usage limits → Pending Requests , workspace admins receive an email notification, and admins and owners can approve or deny requests.
+In ChatGPT Enterprise, group managers with Manage spend controls enabled can also approve or deny requests to increase limits for groups they manage.
+Admins and owners can also disable requests or send members to a custom URL, such as an internal access request page. Custom request destinations are handled outside Pending Requests , so review and approval happen in the destination you choose.
+When approving a request in Pending requests , admins and owners can choose whether the increased user limit is temporary or permanent. A temporary increase applies through the end of the user’s current usage period. A permanent increase remains in place until an admin or owner changes or removes it.
+For Monthly (default) , a temporary increase expires at the end of the current calendar month in UTC. For Aligned to billing cycle , it expires at the end of the current monthly usage period aligned to the workspace’s billing-cycle start date. After it expires, the user’s effective limit falls back to the next applicable limit: the highest group default that applies, then the workspace default.
+The temporary option applies only to user overrides, not workspace or group defaults. Admins and owners can update an active user override from Users in Usage limits .
+Temporary overrides can also be set from the Users tab . When setting a user override, you can specify if the override is temporary or permanent. You can set this independent of any requests from users to increase limits.
+ Automate usage limits with the Spend Controls API
+ For a workspace moving to token-based Enterprise billing, update integrations that read or set usage limits through the ChatGPT workspace management API. After migration, the limit_amount field replaces limit in requests and responses; calls that use the old limit field may fail. Review the API spec for more information. After migration, test reading and updating a limit and check error handling. This change concerns ChatGPT workspace management, which is separate from API Platform organization spend limits.
+Eligible Enterprise and Edu workspace admins can use the Spend Controls API to automate the same monthly limit management available in Usage limits . The API supports reading and updating usage limits at the workspace, group, and user levels. The API does not currently change the workspace’s usage period; choose Monthly (default) or Aligned to billing cycle in the Admin Console.
+The API uses a ChatGPT Admin API key with the appropriate scope:
+ Use chatgpt.enterprise.usage_limit.read to read usage-limit settings.
+ Use chatgpt.enterprise.usage_limit.write to change usage-limit settings.
+ Workspace owners and admins can create a workspace-scoped Admin key with the required Usage limits permissions in Admin Console. This key does not authenticate model-inference requests or API Platform organization endpoints.
+For setup and permissions, see: Managing Admin keys in Admin Console .
+For endpoint details, see: Spend Controls API reference .
+ Review member usage
+ For eligible Enterprise workspaces with credit-based billing, members can review their own usage in supported personal usage views. Available dollar estimates for supported Codex usage no longer depend on the former “Allow users to see usage in credits and dollars” setting. That setting has been removed from Admin Console, and there is no replacement workspace visibility toggle.
+ The values available depend on workspace eligibility, the supported app or view, and available pricing information. Dollar amounts are estimates for planning; issued invoices remain authoritative.
+ Personal usage access does not grant access to another member’s individual usage. Workspace analytics permissions, usage limits, workspace overage limits, and usage-limit increase requests remain separate controls.
+ Set a monthly workspace budget for USD billing
+ For eligible token-based Enterprise workspaces, including Financial Services, the monthly budget caps metered ChatGPT workspace spending in USD. API spend is managed separately. This offering does not apply to Edu or Healthcare.
+The monthly budget is separate from each person's usage limit. Increasing a user's limit does not raise the workspace budget.
+ Open the workspace's billing settings, enter the monthly USD budget approved by your organization, save it, and check the saved amount.
+ Review the available spend-alert settings and recipients. Alerts notify you about spending; they do not stop usage or increase the budget.
+ Check the budget's displayed reset period separately from user-limit resets and the invoice period.
+ Without a monthly budget, no workspace budget cap is in place; other limits can still apply and eligible usage may incur charges. If the budget is reached, follow the displayed notice to determine whether to wait for reset or request an authorized increase. Affected metered features may remain paused while the cap applies.
+If your workspace previously used credits, its overage limit does not become a monthly USD budget. Configure the new budget and review alert settings. Use your agreement's rates when choosing dollar limits; do not assume a generic credit-to-dollar conversion.
+ Manage the workspace overage limit for credit-based billing
+ This section covers credit-based agreements. Token-based Enterprise workspaces use the monthly USD budget described above. For credit-based terms, see Flexible pricing for the Enterprise, Edu, and Business plans .
+Some ChatGPT Enterprise/Edu workspaces use flexible pricing with a shared credit pool. Each workspace’s credit allocation, rates, eligible usage, and billing terms are defined in its agreement with OpenAI.
+Overages occur when an eligible workspace continues using credit-based features after its committed credit pool has been used. Additional eligible usage may be billed according to your agreement with OpenAI.
+If you are unsure which terms or types of usage apply to your workspace, contact your OpenAI account team.
+ Review credit usage and overage settings
+ When a contracted overage rate is available, estimated dollar amounts may appear alongside credits in the Cost API, Codex analytics API, Admin Console Analytics, and Admin Console spend controls. These values are planning estimates based on the workspace’s overage rate; they are not settled charges, invoices, or a replacement for Billing → Invoices.
+If a dollar estimate is missing or differs from another surface, confirm the selected workspace, billing-cycle window, contracted rate and currency, and last-updated timestamp. Use the issued invoice as authoritative. Contact your OpenAI account team or OpenAI Support if the mismatch remains after those checks.
+Workspace owners and admins can review credit usage and overage settings from the Admin Console :
+ Open the Admin Console.
+ Select the relevant Enterprise/Edu workspace.
+ Select Billing.
+ Review Unbilled overage for eligible usage that has not yet been billed.
+ Download usage reports from the upper-right corner when you need additional detail.
+ Use the Billing tabs for different parts of the review:
+ Plan shows the credit balance, overage limit, alerts, and a path to view credit usage.
+ Grant activity shows credit grants and activity when available for your workspace.
+ Invoices shows issued invoices when your role and workspace billing setup allow access. Open an invoice to review the invoice date, due date, payment status, and invoice document when available.
+ Usage data may have a freshness delay. If you compare a downloaded report with a recent invoice, review the invoice period and report timestamp before escalating a mismatch.
+ Follow the path from usage to invoice
+ Eligible credit-based usage draws from the workspace’s committed shared credit pool.
+ If the shared pool is exhausted, the workspace overage limit controls whether new requests that use credits can start. A limit of 0 blocks new requests, but requests already in progress may finish and settle afterward, leaving a small negative balance. User usage limits continue to apply.
+ Billing shows current credit information and Unbilled overage for eligible usage that has not yet been billed. Usage reports and analytics can help you inspect activity, but they may have a freshness delay.
+ Overage billing is evaluated after the workspace’s billing period ends, according to the agreement with OpenAI. When comparing limits, usage reports, and invoices, confirm whether the workspace uses Monthly (default) or Aligned to billing cycle, then compare the date ranges shown in the Admin Console.
+ An overage invoice is generally generated after that billing period and sent after a five-business-day review window. When it is issued, it appears in Billing → Invoices for roles with invoice access, such as workspace owners. Use the invoice period, usage-report timestamp, contracted rate, and applicable exception or adjustment to reconcile it.
+ Set the workspace overage limit
+ OpenAI does not set a workspace overage limit by default. The setting appears as No limit until a workspace owner defines one. If no overage limit is set, certain feature usage can continue being utilized uninterrupted, but could incur unwanted overage charges. To help manage additional usage, set an overage limit in the Billing tab.
+To configure the workspace overage limit, open Billing, select Manage under Overage limit, and enter a credit value.
+ Setting a limit controls additional usage after the workspace’s committed credit pool is exhausted.
+ Setting the limit to 0 blocks new requests that use credits once the committed credit pool is exhausted. This does not guarantee that the credit balance stays at or above zero in real time: requests already in progress may finish and settle afterward, leaving a small negative balance. Some advanced features may pause until additional credits are available or the limit changes.
+ Changing the overage limit affects future eligible usage. It does not retroactively remove usage that already occurred or change an invoice that has already been issued.
+ Configure usage alerts
+ Usage alerts notify selected recipients when the workspace reaches a chosen credit threshold, uses all committed credits, or reaches the overage limit. Alerts do not block usage. Use the workspace overage limit to control additional credit usage.
+ Understand invoice timing, presentment, and review
+ If your workspace has eligible overage usage during a billing period, OpenAI may issue an overage invoice according to your agreement with OpenAI. Overage invoices are generally issued monthly and follow the workspace’s contract billing period, which may be anchored to the workspace’s subscription start date rather than the calendar month. After the billing period ends, the invoice is generally generated and sent after a five-business-day review window. Overage invoices are separate from ChatGPT Go, Plus, Pro, Business web subscription billing and separate from API Platform billing.
+Your first overage invoice may cover only part of a billing period if overage billing begins after the period starts. Review the invoice period before comparing the invoice with analytics or a downloaded usage report.
+An overage invoice includes a summary line item for eligible overage usage. It does not consolidate unrelated charges, such as seat fees. Additional detail, such as usage reports or CSV exports, may be available in billing settings or from your OpenAI account team, depending on your workspace configuration.
+To find an issued invoice, open the Admin Console , select the workspace, open Billing , and select Invoices . The invoice list can show the invoice date, due date, payment status, and a link to the invoice document when available. Only workspace owners can view invoices unless your workspace is configured otherwise.
+If your organization requires a purchase order number, different billing contact, additional invoice recipients, or other invoice metadata, contact your OpenAI account team. These details may be governed by your Order Form or billing setup and may not be editable directly in ChatGPT.
+ Before contacting Support or your account team
+ If an overage invoice or usage report does not look correct:
+ Confirm that the invoice period matches the usage report period.
+ Review the report timestamp because usage data may have a freshness delay.
+ Confirm the credit allocation, expiration, rates, and invoicing terms in your Order Form or agreement.
+ Confirm whether a workspace overage limit was configured.
+ Confirm the workspace’s selected usage period and compare the exact date ranges shown for the user limit, report, and invoice.
+ When to contact Support or your account team
+ Contact your OpenAI account team or OpenAI Support if you need help with:
+ A charge you do not recognize.
+ An invoice that appears to use the wrong rate or invoice period.
+ A missing purchase order, billing contact, tax profile, payment detail, or invoice recipient.
+ A workspace that should be excluded from overage billing.
+ An agreement, promotion, waiver, or adjustment that should apply to the invoice.
+ Include the workspace name, workspace ID if available, invoice number, invoice period, downloaded usage report if available, and a brief description of the issue. Do not share passwords or one-time codes.
+ FAQ
+ Usage limits
+ On what timeframe are usage limits measured?
+ The workspace can use Monthly (default) , which resets usage on the first day of each month in UTC, or Aligned to billing cycle , which resets usage at the start of each monthly usage period aligned to the workspace’s billing-cycle start date. The Admin Console shows the current UTC date range.
+ What does 'no limit' indicate for Group overrides?
+ No limit in this context does not mean unlimited; it means that the group will fall back to the specified workspace default. Specifying a limit will result in a group-specific override being applied.
+ What if limits are defined at multiple levels (user, workspace, groups)?
+ Usage limits are applied in this order: user override, highest applicable group default, then workspace default. If a user belongs to multiple groups, the highest group limit applies unless the user has an individual override.
+ How do I check a user’s usage limit?
+ Open the Admin Console , then review the relevant user or group in Usage limits .
+ Can a user exceed their usage limit?
+ The credit value for some usage cannot be determined exactly until a task completes. A task that starts under the limit may finish and push usage slightly over the limit. Once the limit is reached, usage controls prevent additional eligible usage.
+ What if a user is part of multiple groups?
+ The user is assigned to the group limit that is the greatest limit of the groups the user is part of. For example, if the workspace has a limit of 5,000 credits and a user is part of two groups, Group A with a limit of 7,000 credits and Group B with a limit of 8,000 credits, assuming the user does not also have a user override, that user will have a monthly limit of 8,000 credits.
+ Can members change their limits?
+ The Member role by itself does not grant permission to change limits. In ChatGPT Enterprise, group managers can manage limits for their groups when Manage spend controls is enabled. As members approach their limits, they may be notified and given an option to request an increase.
+ Which limit applies if limits are set both in the Usage limits tab and in the Permissions & roles tab?
+ The settings in the Usage limits tab take precedence over the settings in Permissions & roles when both are configured. Usage limits are first checked for user overrides, then the highest applicable group default, then the workspace default. If none of those layers apply, the existing Permissions & roles limit can still apply.
+ Why is the Usage limits pane showing credits used or dollars spent for a user that differs from credit usage or dollar spend shown in other analytics views?
+ Credits used or dollar spend data in Usage limits is close to real time while other analytics data is delayed. Additionally, due to the way we process data, the credits used or dollars spent in Usage limits may infrequently have temporary inaccuracies that are typically resolved shortly after they occur.
+ Does adding or changing a monthly usage limit reset usage?
+ Adding, changing, removing, or restoring a monthly usage limit does not by itself reset eligible usage already recorded for that person in the current usage period. A newly enabled limit also applies to usage already recorded in that period; it does not start a fresh allowance when it is enabled.
+ Eligible usage continues to be recorded while no finite personal cap applies, including when Unlimited is the effective setting. For example, with credit-based billing, if a person uses 600 credits under a 1,000-credit limit, then uses another 200 while no finite cap applies, restoring the 1,000-credit limit leaves 200 credits remaining. This assumes the same person and usage period, with no separate usage reset.
+ Removing an override returns the person to the next applicable policy, so another group or workspace limit may still apply. Workspace, group, and user settings determine each person's effective limit against the same recorded usage. Other product limits, workspace spending caps, and workspace credit availability can still restrict use.
+ How can I allow additional usage during the current period?
+ Set the total limit to account for usage already recorded. For example, with credit-based billing, if a person has used 800 credits and you want to allow another 500, set their limit to 1,300 credits.
+ You can make this a temporary user override. It expires at the end of the current selected usage period and does not start a new counting window. After expiry, the next applicable policy applies. See “Manage requests to increase limits” for how temporary user overrides work.
+ Billing and workspace spending limits
+ These FAQs cover workspace billing and spending controls. Questions about shared credit pools and credit overages apply to credit-based agreements. Token-based Enterprise workspaces use USD spending budgets; billing-model differences are noted in the relevant answers.
+ Who can view workspace invoices?
+ Workspace owners can view workspace billing information and invoices. Access for other roles depends on your workspace permissions and billing setup.
+ Are ChatGPT workspace charges the same as API Platform billing?
+ No. ChatGPT workspace billing and API Platform billing are managed separately. Make sure you are reviewing the billing surface for the product you used.
+ When should I expect a workspace invoice?
+ Credit-based billing: Overage invoices are generally issued monthly according to your workspace’s contract billing period. The billing period may be anchored to your subscription start date rather than to a calendar month. After the billing period ends, an invoice is generally generated and sent after a five-business-day review window. Your first overage invoice may cover only part of a billing period if overage billing begins after that period starts.
+Token-based billing: Usage and seat fees are invoiced monthly based on the contract billing cycle, with separate line items on the ChatGPT invoice. Check your agreement and issued invoice for the applicable billing period and payment terms.
+ Where can I find a workspace invoice?
+ Open the Admin Console , select the relevant workspace, open Billing , and select Invoices. For roles with invoice access , the table can show the invoice date, due date, payment status, and a link to the invoice document when available.
+ Why might analytics, a usage report, and an invoice show different numbers?
+ First make sure you are comparing the same workspace and billing period. Check the displayed date ranges for usage limits and reports against the invoice period. Usage limits follow the workspace's selected usage period; invoices follow its contract billing period. Analytics and downloaded reports can also have a freshness delay. For credit-based billing, review the credit allocation and Unbilled overage. For token-based billing, compare metered spending in USD with the invoice's usage line items. For either billing model, check the contracted rates and any applicable credits, exceptions, or adjustments before escalating a mismatch.
+ Does changing a workspace spending cap change past usage or an existing invoice?
+ No. Changing a credit-overage limit or a USD workspace budget affects future eligible usage. It does not retroactively remove usage that already occurred or change an invoice that has already been issued.
+ For credit-based billing, do usage limits or overage limits reset when an overage balance is cleared?
+ No. Clearing an overage balance does not change the configured monthly user usage limits or the workspace overage limit. Credits already counted toward a user’s monthly limit continue to count until the selected usage period resets. If the workspace was blocked because it had reached the overage cap, clearing the overage balance can allow eligible usage to continue again under the unchanged overage limit.
+ For credit-based billing, why might my first overage invoice cover only part of a billing cycle?
+ Your first overage invoice may cover only part of a billing cycle, depending on when overage billing begins for your workspace and your organization’s billing date. If you have questions about the period shown on an invoice, contact your OpenAI account team or OpenAI Support.
+ Can I update purchase order details or invoice recipients in ChatGPT?
+ This depends on your workspace billing setup and agreement with OpenAI. To update purchase order details, invoice metadata, or additional invoice recipients, contact your OpenAI account team.
+ For credit-based billing, how are overage amounts calculated?
+ At a high level, overage amounts are based on credits used above your purchased or granted credits, multiplied by your contracted overage rate. Your exact rate and terms can vary by your agreement with OpenAI – contact your OpenAI account representative for more details.
+ What happens if no workspace spending cap is set?
+ Credit-based billing: By default, there are no overage limits set for credit-based workspaces – this means it will be set as “No limit.” Any eligible credit-based feature usage can continue after the committed credit pool is used, and the additional usage may be billed according to your agreement with OpenAI. To help manage additional usage, set a workspace overage limit. Workspace owners can review and update the overage limit in the Admin Console in the billing tab.
+Token-based billing: Without a monthly USD budget, no workspace budget cap is in place. Other limits can still apply, and eligible usage may incur charges. Set a budget in the workspace billing settings if your organization needs a spending cap.
+ What happens if a workspace spending cap is set to 0?
+ Credit-based billing: Setting the overage limit to 0 blocks new requests that use credits once the committed credit pool is exhausted. This does not guarantee that the credit balance stays at or above zero in real time: requests already in progress may finish and settle afterward, leaving a small negative balance. Advanced features may pause until additional credits are available or the limit changes.
+Token-based billing: A $0 USD budget blocks any spend. Affected metered features may pause while the cap applies. Review the workspace budget notice and your organization’s approval process before increasing the budget.
+ Was this article helpful?
+ Submit 
+ ChatGPT API Service Status Cookie Preferences 
+ We use cookies and similar technologies to deliver, maintain, improve our services and for security purposes.
+ Check our Cookie Policy for details. Click 'Accept all' to let OpenAI and partners use cookies for these purposes. Click 'Reject all' to say no to cookies, except those that are strictly necessary. You can change your cookie settings at any time by clicking the cookie preferences link at the bottom of the page.
+ Reject All Accept All

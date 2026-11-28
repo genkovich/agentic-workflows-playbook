@@ -1,0 +1,112 @@
+Managing feature access with role-based access control in ChatGPT | OpenAI Help Center 
+ OpenAI Support 
+ All Collections 
+ SSO, SCIM, and User Management 
+ Managing feature access with role-based access control in ChatGPT 
+ Managing feature access with role-based access control in ChatGPT
+ Learn how to configure workspace defaults and custom roles, assign feature permissions, and understand a member's access.
+ Updated: 7 hours ago
+ Overview
+ Role-based access control (RBAC) lets workspace owners configure feature access with reusable custom roles. A member can receive roles directly and through group memberships, and can have more than one role.
+ Custom roles control feature permissions. Built-in workspace roles, such as Member, Admin, and Owner, determine what someone can administer. For built-in roles and seat types, see: Managing members, workspace roles, and seats .
+ Availability
+ RBAC is available for ChatGPT Enterprise, Edu, Healthcare, and Teachers in all supported countries. Configure RBAC on the web through Workspace settings > Permissions & roles in ChatGPT, or the supported role and permission controls in Admin console .
+ Before you begin
+ Workspace Owners can create, delete, assign, and unassign custom roles, and manage workspace-wide permission defaults.
+ Workspace Admins may be able to view or update existing roles through supported administration surfaces. They cannot create, delete, assign, or unassign custom roles.
+ Members and Analytics viewers cannot manage workspace-wide RBAC settings.
+ Group manager delegation is available in ChatGPT Enterprise. Only a workspace Owner can enable or disable Edit permissions on assigned roles for group managers.
+ A tenant global admin does not automatically receive a role in a ChatGPT workspace. Custom roles do not grant Admin key access. Only workspace Owners and Admins can create workspace Admin keys, and sensitive compliance permissions require an Owner. For details, see: Managing Admin keys in Admin console .
+ Understand workspace defaults and custom roles
+ Workspace settings provide the baseline for eligible permissions. An ordinary custom role can use these states:
+ State 
+ Effect 
+ Default 
+ Inherits the workspace setting. 
+ On 
+ Grants the permission through that role. 
+ Off 
+ Denies the permission through that role. Another assigned role can still grant it. 
+ Permissions from ordinary roles combine additively. If any assigned role grants access, either explicitly or by inheriting an enabled workspace setting, the member retains access. This applies to roles assigned directly and through groups.
+ If every applicable ordinary role is set to Off , access is denied through ordinary RBAC. If all applicable roles use Default , the workspace setting applies. Some permissions, including certain Work and plugin controls, have only On and Off .
+ Seat type, plan, and product eligibility still apply. Lockdown Mode is evaluated separately and can restrict a capability even when an ordinary role grants it.
+ Set workspace permission defaults
+ Open your ChatGPT workspace.
+ Go to Workspace settings > Permissions & roles .
+ Open the Workspace tab.
+ Review the available permissions and configure the workspace baseline.
+ The available controls are listed in Permissions & roles . A workspace default applies to an eligible custom-role permission when that role uses Default .
+ You can control app access on a per-app basis. An app's UI cannot be disabled independently.
+ Create or edit a custom role
+ Workspace Owners can create custom roles.
+ Go to Workspace settings > Permissions & roles .
+ Open Custom roles .
+ Select Create role .
+ Enter a name and description, then select Save .
+ On the role's permission page, choose Default , On , or Off for each eligible permission. For two-state permissions, choose On or Off .
+ To edit an existing role, open it in Custom roles and update its permitted settings. Administration permissions depend on your workspace role and the supported surface, as described above.
+ Changes to a custom role affect every group assigned to it. Use separate roles when groups need independent permission settings.
+ Assign a custom role
+ Workspace Owners can assign roles directly to individual members where available, or to groups created manually or synchronized through SCIM. If your workspace supports dynamic groups, Owners can also assign roles to them. When someone leaves a dynamic group, they lose the role assignment through that group. A direct assignment or another group may still give them the same permissions. Groups are recommended for managing access at scale. For group setup, see: Managing groups and group managers .
+ Assign a role to groups
+ Go to Workspace settings > Permissions & roles .
+ Open Custom roles and select the role.
+ Open Role assignments .
+ Select + Add .
+ Choose one or more groups.
+ Select Done .
+ Members receive permissions from all applicable direct and group role assignments. Changes can take up to 5 minutes to take effect.
+ Assign a role directly to a member
+ Where direct assignments are available, open the member's profile, go to Direct roles , and select Assign direct role . Choose the custom role to assign. A direct role combines with roles the member receives through groups.
+ Delegate editing of assigned roles
+ In ChatGPT Enterprise, a workspace Owner can allow group managers to edit permitted settings on custom roles assigned to their group. Group managers cannot create or delete roles or assign or unassign them. Editing a role shared by multiple groups affects all of those groups.
+ For manager assignment, delegated permission settings, and removal, see: Managing groups and group managers .
+ Configure model access and security exceptions
+ Model access
+ Owners can control eligible model access through workspace settings or custom roles. A role cannot make a model available if the workspace is not eligible for it. Choosing a starting or default model does not grant access.
+Model access can be off by default. An admin must enable a disabled model before members can use it. The model picker and slider show only options available to the member.
+Review workspace settings and all assigned roles, including roles inherited through groups. Ordinary role permissions combine additively: one role can allow access even when another turns it off. Members must also meet plan, seat, and product eligibility requirements and have access to the experience they want to use.
+If a member cannot find a model, first check workspace eligibility, then review the member’s effective model access.
+Admins can open Admin console , select the ChatGPT workspace, then open Models and select Test to inspect the member’s access and the settings that affect it. Testing does not enable a model or change permissions.
+For model availability, client requirements, and the full procedure, see: ChatGPT Enterprise and Edu models and limits .
+ Lockdown Mode
+ Workspaces with Lockdown Mode role support can create a custom role for members who need it. Lockdown Mode is a role-level security configuration, not a single permission toggle.
+ A Lockdown Mode role can restrict network-enabled capabilities, including live web search, deep research, agent mode, Canvas networking, and some app or MCP behavior, depending on workspace settings. These restrictions can apply even when an ordinary role grants the capability.
+ Before assigning a Lockdown Mode role, review which apps and actions it allows. Members must also have the necessary permissions in each connected source system; ChatGPT app access does not override those source permissions.
+ For details, see: Lockdown Mode .
+ Manage plugin access for a role
+ In Enterprise and Edu workspaces, access to an individual plugin can be configured for a custom role or inherited from the workspace default. These per-plugin settings are separate from the workspace-wide Use plugins permission and other plugin permissions that have only On and Off .
+ Go to Admin console , select the intended ChatGPT workspace, and open Plugins .
+ Select the plugin and review the role you want to change.
+ Choose whether the role has its own plugin access setting or inherits the workspace default.
+ Review the current and proposed access for required apps and shared dependencies. Confirm only the plugin and app changes you intend to make.
+ Review the results and resolve any failed changes.
+ Review all roles assigned directly to a member and through groups when checking access. Plugin access does not override the independent access, action, approval, or provider-authorization settings of included apps.
+ A restricted plugin can remain visible in the directory with Disabled by admin . For plugin administration and required-app conflicts, see: Admin controls, security, and compliance for plugins and apps .
+ Check a member's effective access
+ Review the member's seat type, plan eligibility, workspace defaults, and all direct and group role assignments. Allow up to 5 minutes for recent RBAC changes to apply.
+ The following examples use ordinary roles unless stated otherwise:
+ Configuration 
+ Result 
+ Workspace Web search is On; the member's only ordinary role uses Default. 
+ Web search is allowed through that role. 
+ One ordinary role sets Web search to Off; another sets it to On. 
+ Web search is allowed because one role grants access. 
+ Every applicable ordinary role sets Web search to Off. 
+ Ordinary RBAC does not grant access, even if the workspace baseline is On. 
+ An ordinary role allows a network-enabled capability; a Lockdown Mode role restricts it. 
+ The Lockdown Mode restriction applies. 
+ For model access, admins on Business, Enterprise, Healthcare, and Edu can use Test in the Models section of Admin console . It shows effective model access and the contributing settings. It does not grant access or change permissions. For the procedure, see: ChatGPT Enterprise and Edu models and limits .
+ FAQ
+ Does turning a permission Off in one role remove a member's access?
+ Not if another applicable ordinary role grants the permission. Review both direct assignments and roles received through groups. Lockdown Mode and product eligibility are evaluated separately.
+ Can RBAC override a member's seat type?
+ No. RBAC controls features within the access allowed by the seat type and workspace plan. A Codex-only seat does not gain ChatGPT access from a custom role.
+ What if a permission only has On and Off?
+ Configure On or Off explicitly for the workspace and relevant roles. Default is available only for eligible permissions.
+ Was this article helpful?
+ Submit 
+ ChatGPT API Service Status Cookie Preferences 
+ We use cookies and similar technologies to deliver, maintain, improve our services and for security purposes.
+ Check our Cookie Policy for details. Click 'Accept all' to let OpenAI and partners use cookies for these purposes. Click 'Reject all' to say no to cookies, except those that are strictly necessary. You can change your cookie settings at any time by clicking the cookie preferences link at the bottom of the page.
+ Reject All Accept All

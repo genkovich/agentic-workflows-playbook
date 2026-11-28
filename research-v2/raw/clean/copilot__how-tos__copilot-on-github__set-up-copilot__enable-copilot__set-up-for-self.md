@@ -1,0 +1,11 @@
+# Setting up GitHub Copilot for yourself
+Start using GitHub Copilot to write code faster on GitHub.
+## Get access to GitHub Copilot
+Copilot Free gives you up to 2,000 code completions and limited access to select Copilot features, allowing you to try AI-powered coding assistance at no cost. [Start using Copilot Free](https://github.com/copilot).
+For higher limits and access to more models, subscribe to **Copilot Pro**, **Copilot Pro+**, or **Copilot Max**. See [Getting started with a GitHub Copilot plan](/en/enterprise-cloud@latest/copilot/how-tos/manage-your-account/get-started-with-a-copilot-plan) for details on all plans, including free options for students, teachers, and open source maintainers.
+## Configure settings (optional)
+If you have your own Copilot plan, manage your policies and feature access from your [Copilot settings](https://github.com/settings/copilot). On paid plans, you can also manage Copilot Memory, which lets Copilot remember repository facts and your preferences. For defaults and settings, see [About GitHub Copilot Memory](/en/enterprise-cloud@latest/copilot/concepts/prompting-and-context/copilot-memory#default-settings).
+## Set up personal custom instructions (optional)
+Personal custom instructions tell Copilot Chat about your preferences — such as your preferred language, coding style, or response format. To add them, open any Copilot Chat conversation on GitHub, click your profile picture, and select **Personal instructions**. For more information, see [Adding personal custom instructions for GitHub Copilot](/en/enterprise-cloud@latest/copilot/how-tos/copilot-on-github/customize-copilot/add-custom-instructions/add-personal-instructions).
+## Next step
+[Chat with Copilot on GitHub](/en/enterprise-cloud@latest/copilot/how-tos/copilot-on-github/chat-with-copilot) to get answers about your code, repositories, and development questions.

@@ -1,0 +1,30 @@
+(captured with Playwright from https://github.com/features/copilot/plans, tab "For businesses", 2026-11-28)
+Business
+For teams that want pooled credits and control.
+$19 USD per user / month
+What's included:
+Unlimited code completion and next edit
+Access to cloud agent and code review1
+Access to broad model catalog
+Access to 3rd party agents
+Access control, budget control, and governance
+IP indemnity and data privacy
+Web-based support
+1,900 credits per user
+Enterprise
+For org-wide rollout and larger pooled credits.
+$39 USD per user / month
+Everything in Business and:
+Priority access to new models and features
+2,000 more credits per user
+Pooled usage
+Included AI credits are shared org-wide with admin controls for spending.
+Policies and management
+Public code filter with code referencing
+Enterprise-grade security
+IP indemnity
+User management in github.com
+Usage metrics
+SAML SSO authentication6
+Code review will incur Actions usage.
+Authentication with SAML single sign-on (SSO) available for organizations using GitHub Enterprise Cloud.
