@@ -116,6 +116,20 @@ table.steps td:nth-child(3){min-width:220px}
 .how .c>:last-child,.ver .c>:last-child{margin-bottom:0}
 .it:target{background:linear-gradient(90deg,var(--bg2),transparent);box-shadow:-3px 0 0 var(--acc)}
 
+.it.ck{padding:8px 0 8px 2px}
+.why{margin:1px 0 0;font-size:13px;line-height:1.45;color:var(--mut);max-width:86ch}
+.more{white-space:nowrap;font-size:12px}
+.more::before{content:"\2192  ";color:var(--line)}
+.it .dt{margin:6px 0 0}
+.dt.how-dt{border:0;margin:4px 0 0!important}
+.dt.how-dt summary{display:inline-flex;font:600 10.5px var(--mono);text-transform:uppercase;letter-spacing:.05em;padding:2px 8px 2px 6px;color:var(--ink2);border:1px solid var(--line);border-radius:4px}
+.dt.how-dt[open] summary{border-bottom:1px solid var(--line);margin-bottom:6px}
+.dt.how-dt .dt-b{padding:2px 0 4px 12px;border-left:2px solid var(--line2)}
+.tb{padding:4px 0 10px}
+.tb h4{margin:6px 0 4px;font-size:13.5px}
+.tb:target h4{box-shadow:-3px 0 0 var(--acc);padding-left:8px;margin-left:-11px}
+.tb+.tb{border-top:1px dotted var(--line)}
+h2 .cnt{font-weight:500}
 /* code */
 figure{margin:0}
 .code{margin:8px 0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--code-bg);max-width:100%}
