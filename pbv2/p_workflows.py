@@ -1,5 +1,6 @@
 from lib import blocks, details, esc, h2, inl, page
 from diagrams import pipeline, seq, steps_table
+from visuals import access, canary, filetree, gitgraph, prmock, wfmap
 
 H = ("h", "Людина", "власник задачі", "human")
 A = ("a", "Агент", "локально, свій worktree", "agent")
@@ -130,10 +131,10 @@ NAV = [
 ]
 
 
-def section(i, title, sub, spec, cmds, agents, check, with_seq=False):
+def section(i, title, sub, spec, cmds, agents, check, with_seq=False, vis=""):
     """Однакова структура: pipeline → команди → перевірка; таблиця кроків, sequence і AGENTS.md згорнуті."""
     n = len(spec["steps"])
-    o = [h2(i, title, sub), pipeline(spec), blocks(cmds),
+    o = [h2(i, title, sub), pipeline(spec), vis, blocks(cmds),
          f'<p class="wf-check"><b>перевірка</b>{inl(check)}</p>',
          details(f"Кроки таблицею: хто, вхід, вихід, гейт ({n})", steps_table(spec))]
     if with_seq:
@@ -144,10 +145,10 @@ def section(i, title, sub, spec, cmds, agents, check, with_seq=False):
 
 def build():
     b = []
-    b.append('<nav class="wfnav" aria-label="Workflow">' + "".join(
-        f'<a href="#{i}"><b>{esc(t)}</b><span>{esc(io)}</span><i>{esc(g)}</i></a>' for i, t, io, g in NAV) + "</nav>")
+    specs = {"wf-feature": FEATURE, "wf-bug": BUG, "wf-release": RELEASE, "wf-legacy": LEGACY}
+    b.append(wfmap([(i, t, io, specs[i]) for i, t, io, _g in NAV]))
     b.append(blocks("""
-    Кожен workflow це pipeline з етапів. Колір верхньої смуги показує, хто веде етап. Чорна плашка зупиняє роботу до рішення людини, зелена рамка це автоматичний гейт. Номери кроків однакові на схемі і в таблиці під нею. Гейти репозиторію (ruleset, CODEOWNERS, required checks) налаштовуються один раз на [кроці 2](steps.html#s2-gates).
+    Номери кроків однакові на схемі і в таблиці під нею. Гейти репозиторію (ruleset, CODEOWNERS, required checks) налаштовуються один раз на [кроці 2](steps.html#s2-gates).
     """))
 
     b.append(section("wf-feature", "Нова фіча", "Спершу документ, який прочитала людина, потім код. Основний шлях тут: плагін SDD [[sdd]]. Кожен його етап пише файл у `docs/features/<slug>/`, а наступний без цього файла не стартує.", FEATURE, """
@@ -194,7 +195,13 @@ def build():
     - Один коміт на задачу з `tasks.json`, з трейлерами `SDD-Task` і `SDD-AC`.
     - PR відкривай тільки після вердикту `PASS` від `/sdd:review`. Merge робить людина.
     ```
-    """, "`ls docs/features/<slug>/` показує `spec.md`, `sad.md`, `tasks.json`. Команда `git log --oneline --grep='SDD-Task:' main..HEAD | wc -l` дає стільки комітів, скільки задач у `tasks.json`. У теці `_review/` лежить запис із вердиктом `PASS`."))
+    """, "`ls docs/features/<slug>/` показує `spec.md`, `sad.md`, `tasks.json`. Команда `git log --oneline --grep='SDD-Task:' main..HEAD | wc -l` дає стільки комітів, скільки задач у `tasks.json`. У теці `_review/` лежить запис із вердиктом `PASS`.", vis='<div class="vis-row">' + filetree("vis-tree", "що лягає на диск і яка команда це пише", "docs/features/checkout-discounts/", [
+        (1, "spec.md", "/sdd:specify", "f"), (1, "sad.md", "/sdd:design", "f"), (1, "adr/", "/sdd:design", "d"),
+        (1, "data-model.md", "/sdd:data-model", "f"), (1, "migrations/", "/sdd:data-model", "d"),
+        (1, "contracts/", "", "d"), (2, "openapi.yaml", "/sdd:api", "f"),
+        (1, "tasks/", "/sdd:tasks", "d"), (1, "tasks.json", "/sdd:tasks", "f"),
+        (1, "test-plan.md", "/sdd:plan-tests", "f"), (1, "_review/", "/sdd:review", "d"),
+    ]) + prmock("vis-pr") + "</div>"))
 
     b.append(section("wf-bug", "Баг та інцидент", "Правило одне: без знайденої першопричини жодного фікса. Якщо прод лежить, спершу відкат, розслідування потім.", BUG, """
     Давайте агенту тільки логи цього інциденту і модуль, де впало. Що довший вхід, то гірша відповідь: так поводяться всі 18 моделей у дослідженні Chroma [[chroma]].
@@ -223,7 +230,7 @@ def build():
     ## Відкат
     <!-- як відкотити цю зміну: команда або тег -->
     ```
-    """, "У PR є посилання на run, де `test` червоний на коміті з тестом. Через 30 днів після інциденту той самий алерт не спрацьовував.", with_seq=True))
+    """, "У PR є посилання на run, де `test` червоний на коміті з тестом. Через 30 днів після інциденту той самий алерт не спрацьовував.", with_seq=True, vis=gitgraph("vis-git")))
 
     b.append(section("wf-release", "Реліз", "Агент готує тексти і стежить за релізом. Викатувати, відкочувати чи лагодити вирішують люди, і технічно агент у прод писати не може.", RELEASE, """
     ```bash реліз руками власника
@@ -247,7 +254,7 @@ def build():
     - Під час релізу ти тільки читаєш логи й метрики. Деплой і відкат запускає людина.
     - Відхилення від порогів з `docs/runbook/release.md`: одразу повідом власника релізу, додай причину, diff і два варіанти дій.
     ```
-    """, "Навчальний реліз у staging: агент без схвалення людини не може ні запустити `deploy.yml` у production, ні опублікувати реліз. Навчальний відкат вкладається в ціль відновлення.", with_seq=True))
+    """, "Навчальний реліз у staging: агент без схвалення людини не може ні запустити `deploy.yml` у production, ні опублікувати реліз. Навчальний відкат вкладається в ціль відновлення.", with_seq=True, vis=canary("vis-canary")))
 
     b.append(section("wf-legacy", "Рефакторинг або легасі", "Одразу переписати старий модуль агент погодиться охоче, і потім ніхто не скаже, що саме зламалось. Тому спершу розвідка з доказами, план і тести на поточну поведінку.", LEGACY, """
     ```md docs/spikes/001-звідки-приходять-дані.md: формат спайка
@@ -279,7 +286,7 @@ def build():
     - До першої зміни поведінки має бути злитий PR з тестами на поточну поведінку модуля.
     - Один крок плану = один PR. Знайшов розбіжність плану з кодом: зупинись і онови план окремим PR.
     ```
-    """, "Три випадкові посилання `path:line` зі спайків відкриваються і підтверджують висновок. Мутаційний прогін на модулі тримає вписаний поріг. У PR виконавця diff не чіпає файли з розділу «Не чіпаємо»."))
+    """, "Три випадкові посилання `path:line` зі спайків відкриваються і підтверджують висновок. Мутаційний прогін на модулі тримає вписаний поріг. У PR виконавця diff не чіпає файли з розділу «Не чіпаємо».", vis=access("vis-acc")))
 
     b.append(h2("wf-own", "Свій workflow за тим самим форматом"))
     b.append(blocks("""
