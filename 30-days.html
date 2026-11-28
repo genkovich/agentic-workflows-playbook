@@ -3,70 +3,201 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Перші 30 днів · Agentic workflows у команді: роздатка</title>
-<meta name="description" content="Пілот в одній команді по тижнях: що впроваджуєте, хто відповідає, яка ознака готовності. У фіналі go або no-go.">
+<title>Перші 30 днів · Agentic workflows у команді</title>
+<meta name="description" content="План пілота з агентами на 30 днів по тижнях: ролі, дії, критерії готовності і go/no-go з порогами, які команда вписує до старту.">
 <meta name="author" content="Кирило Сулімовський">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<header class="top"><div class="wrap">
-<a class="brand" href="index.html">agentic workflows <i>/</i> роздатка</a>
-<nav class="nav" aria-label="Розділи"><a href="index.html">Старт</a><a href="workflows.html">4 workflow</a><a href="steps.html">Сходинки 0-4</a><a href="30-days.html" aria-current="page">30 днів</a></nav>
-</div></header>
-<div class="wrap hero page">
-<p class="eyebrow">Матеріал 3 з 3</p>
-<h1>Перші 30 днів з агентами в команді</h1>
-<p class="lead">Починайте з малого: пілот в одній команді. Цифри міряєте двічі, до пілота і після, бо наприкінці доведеться сказати і керівництву, і команді, стало краще чи ні.</p>
-
-</div><div class="subnav noprint"><div class="wrap"><a class="chip" href="#week-1">Тиждень 1 <span class="p" data-count="week-1"></span></a><a class="chip" href="#week-2">Тиждень 2 <span class="p" data-count="week-2"></span></a><a class="chip" href="#week-3">Тиждень 3 <span class="p" data-count="week-3"></span></a><a class="chip" href="#week-4">Тиждень 4 <span class="p" data-count="week-4"></span></a><a class="chip" href="#final">Go або no-go</a><button class="btn" data-print>Друк</button><button class="btn" data-reset style="margin-left:0">Скинути</button></div></div><section><div class="wrap"><div class="card">
-<h2>Рамка пілота</h2>
-<div class="facts">
-<div class="fact"><span>де</span>одна команда</div>
-<div class="fact"><span>хто</span>2-5 добровольців</div>
-<div class="fact"><span>скільки</span>4-6 тижнів, дата фіналу названа до старту</div>
-<div class="fact"><span>міряємо</span>двічі: до і після</div>
-<div class="fact"><span>фінал</span>go або no-go</div>
+<a class="skip" href="#main">До змісту</a>
+<header class="top">
+<a class="brand" href="index.html">agentic-workflows<span>/playbook</span></a>
+<nav class="pages" aria-label="Сторінки"><a href="index.html">Огляд</a><a href="workflows.html">4 workflow</a><a href="steps.html">Кроки 0-4</a><a href="30-days.html" aria-current="page">30 днів</a><a href="buy.html">Плани і доступ</a><a href="templates.html">Шаблони</a><a href="threats.html">Модель загроз</a></nav>
+</header>
+<div class="shell">
+<aside class="side" aria-label="На цій сторінці">
+<div class="side-h">На сторінці</div>
+<nav class="toc"><a class="l2" href="#frame">Рамка пілота</a><a class="l2" href="#baseline">Метрики: до, після, поріг</a><a class="l2" href="#week-1">Тиждень 1. Доступ, політики, цифри «до»</a><a class="l2" href="#week-2">Тиждень 2. Спільний контекст і цикл самоперевірки</a><a class="l2" href="#week-3">Тиждень 3. Вузьке місце і гейти репозиторію</a><a class="l2" href="#week-4">Тиждень 4. Другий замір і рішення</a><a class="l2" href="#go">Go або no-go</a></nav>
+<div class="tools"><button type="button" data-print>Друк</button><button type="button" data-reset>Скинути позначки</button></div>
+</aside>
+<main id="main">
+<div class="ph">
+<h1>Перші 30 днів</h1>
+<p class="lead">План пілота по тижнях: хто що робить, якими конфігами і командами з інших сторінок, і за якою ознакою пункт закрито. Пороги для рішення вписуються в поля до старту; поля й позначки зберігаються у вашому браузері і друкуються.</p>
 </div>
-<p class="muted" style="margin-top:12px">30 днів це перші чотири тижні такого пілота. Якщо ви заклали шість, на тридцятий день робите проміжний замір і йдете далі до названої дати. Без дати пілот перетворюється на «ми ще пробуємо».</p>
-<h4>Ролі в цьому плані</h4>
-<ul class="tools">
-<li><b>Власник впровадження</b> · знімає блокери, говорить з керівництвом</li>
-<li><b>Тімлід</b> · веде пілотну команду, збирає цифри</li>
-<li><b>Добровольці</b> · працюють з агентом на реальних задачах</li>
-<li><b>Керівництво</b> · ухвалює go або no-go</li>
-</ul>
-</div></div></section><section id="week-1"><div class="wrap"><article class="card stepcard week">
-<div class="stephead"><div class="stepno">тижд.<br>1</div><h2>Старт і цифри «до»</h2><div class="muted mono small">дні 1-7</div></div>
-<p class="muted" style="margin-top:14px">До кінця тижня є група, дата фіналу, цифри «до» і назване вузьке місце.</p>
-<div class="grp g-do"><span class="dot"></span><h3>Що робите</h3><span class="cnt" data-count="week-1"></span></div>
-<ul class="cl"><li><label><input type="checkbox" data-id="w1-1"><span class="tx"><span class="t">Виберіть одну команду і 2-5 людей, які самі захотіли.</span><span class="m"><span><b>хто</b>власник впровадження</span><span><b>ознака</b>список імен, нікого не вмовляли</span></span></span></label></li><li><label><input type="checkbox" data-id="w1-2"><span class="tx"><span class="t">Назвіть дату фіналу і різницю в цифрах, якої досить для go.</span><span class="m"><span><b>хто</b>власник впровадження, керівництво</span><span><b>ознака</b>обидві речі записані до старту</span></span></span></label></li><li><label><input type="checkbox" data-id="w1-3"><span class="tx"><span class="t">Закрийте хвости кроку 0: доступ, правила безпеки, бюджет на токени.</span><span class="m"><span><b>хто</b>власник впровадження</span><span><b>ознака</b>у кожного добровольця є агент; <a href="steps.html#step-0">чекліст кроку 0</a> пройдено</span></span></span></label></li><li><label><input type="checkbox" data-id="w1-4"><span class="tx"><span class="t">Зніміть швидкість: lead time, cycle time, частота релізів.</span><span class="m"><span><b>хто</b>тімлід</span><span><b>ознака</b>цифри з датою заміру</span></span></span></label></li><li><label><input type="checkbox" data-id="w1-5"><span class="tx"><span class="t">Зніміть якість: change failure rate, MTTR, баги в проді.</span><span class="m"><span><b>хто</b>тімлід</span><span><b>ознака</b>цифри з датою заміру</span></span></span></label></li><li><label><input type="checkbox" data-id="w1-6"><span class="tx"><span class="t">Зніміть потік: розмір PR, час до ревʼю, повернення.</span><span class="m"><span><b>хто</b>тімлід</span><span><b>ознака</b>цифри з датою заміру</span></span></span></label></li><li><label><input type="checkbox" data-id="w1-7"><span class="tx"><span class="t">Зніміть людей: опитування команди, скільки активно працюють з AI.</span><span class="m"><span><b>хто</b>тімлід</span><span><b>ознака</b>результати опитування збережені</span></span></span></label></li><li><label><input type="checkbox" data-id="w1-8"><span class="tx"><span class="t">Знайдіть вузьке місце: де задача стоїть найдовше.</span><span class="m"><span><b>хто</b>тімлід</span><span><b>ознака</b>названо один статус</span></span></span></label></li><li><label><input type="checkbox" data-id="w1-9"><span class="tx"><span class="t">Заведіть AGENTS.md і призначте йому власника.</span><span class="m"><span><b>хто</b>добровольці</span><span><b>ознака</b>файл у репозиторії, власник з іменем</span></span></span></label></li></ul>
-<div class="bar"><i data-bar="week-1"></i></div>
-</article></div></section><section id="week-2"><div class="wrap"><article class="card stepcard week">
-<div class="stephead"><div class="stepno">тижд.<br>2</div><h2>Спільний контекст і цикл самоперевірки</h2><div class="muted mono small">дні 8-14</div></div>
-<p class="muted" style="margin-top:14px">Агент у кожного добровольця читає те саме і сам себе перевіряє.</p>
-<div class="grp g-do"><span class="dot"></span><h3>Що робите</h3><span class="cnt" data-count="week-2"></span></div>
-<ul class="cl"><li><label><input type="checkbox" data-id="w2-1"><span class="tx"><span class="t">Працюйте з агентом на реальних задачах через plan mode. Беріть малі задачі.</span><span class="m"><span><b>хто</b>добровольці</span><span><b>ознака</b>кожен закрив з агентом хоча б одну задачу</span></span></span></label></li><li><label><input type="checkbox" data-id="w2-2"><span class="tx"><span class="t">Зберіть цикл самоперевірки: тести, білд, лінт, e2e однією командою.</span><span class="m"><span><b>хто</b>добровольці</span><span><b>ознака</b>агент ганяє цикл сам після кожної зміни</span></span></span></label></li><li><label><input type="checkbox" data-id="w2-3"><span class="tx"><span class="t">Винесіть домовленості в правила і перші скіли під типові задачі.</span><span class="m"><span><b>хто</b>добровольці</span><span><b>ознака</b>файли в репозиторії</span></span></span></label></li><li><label><input type="checkbox" data-id="w2-4"><span class="tx"><span class="t">Проведіть першу щотижневу сесію знахідок: де агент помилився, чого йому бракувало.</span><span class="m"><span><b>хто</b>тімлід</span><span><b>ознака</b>знахідки записані в AGENTS.md і скіли</span></span></span></label></li><li><label><input type="checkbox" data-id="w2-5"><span class="tx"><span class="t">Попередьте керівництво про J-криву: спершу команда рухається повільніше.</span><span class="m"><span><b>хто</b>власник впровадження</span><span><b>ознака</b>керівництво чекає цифр у день фіналу</span></span></span></label></li></ul>
-<div class="bar"><i data-bar="week-2"></i></div>
-</article></div></section><section id="week-3"><div class="wrap"><article class="card stepcard week">
-<div class="stephead"><div class="stepno">тижд.<br>3</div><h2>Закриваєте головне вузьке місце</h2><div class="muted mono small">дні 15-21</div></div>
-<p class="muted" style="margin-top:14px">Беретесь за той статус, де задача стоїть найдовше. Розширили його, беретесь за наступний.</p>
-<div class="grp g-do"><span class="dot"></span><h3>Що робите</h3><span class="cnt" data-count="week-3"></span></div>
-<ul class="cl"><li><label><input type="checkbox" data-id="w3-1"><span class="tx"><span class="t">Якщо задачі найдовше висять на ревʼю: поставте перед людиною AI-ревʼю. Тріаж, 1-2 кола, без auto-merge.</span><span class="m"><span><b>хто</b>тімлід</span><span><b>ознака</b>час до першого ревʼю падає</span></span></span></label></li><li><label><input type="checkbox" data-id="w3-2"><span class="tx"><span class="t">Якщо найдовше триває тестування: візьміть агентів з Playwright.</span><span class="m"><span><b>хто</b>тімлід</span><span><b>ознака</b>час у статусі тестування падає</span></span></span></label></li><li><label><input type="checkbox" data-id="w3-3"><span class="tx"><span class="t">Якщо задачі постійно повертаються з ревʼю: запишіть вимоги в скіли, щоб агент знав їх до імплементації.</span><span class="m"><span><b>хто</b>тімлід</span><span><b>ознака</b>повернень стає менше</span></span></span></label></li><li><label><input type="checkbox" data-id="w3-4"><span class="tx"><span class="t">Ріжте задачі до агента: підзадача це один коміт, 5-20 файлів.</span><span class="m"><span><b>хто</b>добровольці</span><span><b>ознака</b>розмір PR не росте</span></span></span></label></li><li><label><input type="checkbox" data-id="w3-5"><span class="tx"><span class="t">Кожну помилку агента закривайте правкою обвʼязки: правило, тест або хук.</span><span class="m"><span><b>хто</b>добровольці</span><span><b>ознака</b>правка лежить у репозиторії</span></span></span></label></li><li><label><input type="checkbox" data-id="w3-6"><span class="tx"><span class="t">Проведіть сесію знахідок цього тижня.</span><span class="m"><span><b>хто</b>тімлід</span><span><b>ознака</b>знахідки в AGENTS.md і скілах</span></span></span></label></li></ul>
-<div class="bar"><i data-bar="week-3"></i></div>
-</article></div></section><section id="week-4"><div class="wrap"><article class="card stepcard week">
-<div class="stephead"><div class="stepno">тижд.<br>4</div><h2>Другий замір</h2><div class="muted mono small">дні 22-30</div></div>
-<p class="muted" style="margin-top:14px">Ті самі метрики, той самий спосіб рахувати. Порівнюєте «до» і «після».</p>
-<div class="grp g-do"><span class="dot"></span><h3>Що робите</h3><span class="cnt" data-count="week-4"></span></div>
-<ul class="cl"><li><label><input type="checkbox" data-id="w4-1"><span class="tx"><span class="t">Зніміть ті самі чотири групи метрик удруге.</span><span class="m"><span><b>хто</b>тімлід</span><span><b>ознака</b>таблиця «до» і «після» поруч</span></span></span></label></li><li><label><input type="checkbox" data-id="w4-2"><span class="tx"><span class="t">Порівняйте різницю з тією, яку назвали до старту. Ентузіазм у чаті до уваги не беріть.</span><span class="m"><span><b>хто</b>власник впровадження</span><span><b>ознака</b>висновок спирається на цифри</span></span></span></label></li><li><label><input type="checkbox" data-id="w4-3"><span class="tx"><span class="t">Запишіть workflow для процесу, на якому працювали в пілоті.</span><span class="m"><span><b>хто</b>добровольці</span><span><b>ознака</b>workflow лежить у репозиторії; карти: <a href="workflows.html">4 workflow</a></span></span></span></label></li><li><label><input type="checkbox" data-id="w4-4"><span class="tx"><span class="t">Проведіть сесію знахідок цього тижня.</span><span class="m"><span><b>хто</b>тімлід</span><span><b>ознака</b>знахідки в AGENTS.md і скілах</span></span></span></label></li><li><label><input type="checkbox" data-id="w4-5"><span class="tx"><span class="t">Якщо пілот на шість тижнів: покажіть проміжні цифри й ідіть далі до названої дати.</span><span class="m"><span><b>хто</b>власник впровадження</span><span><b>ознака</b>дата фіналу не зсунулась</span></span></span></label></li></ul>
-<div class="bar"><i data-bar="week-4"></i></div>
-</article></div></section><section id="final"><div class="wrap"><article class="card" style="border-top:4px solid var(--accent)"><h2>Фінал: go або no-go</h2><p class="muted">У названий день. За цифрами «до» і «після».</p><div class="board two"><div style="--c:var(--ok)"><div class="q">Go</div><p>Ідете далі й поширюєте пілот на інші команди.</p></div><div style="--c:var(--err)"><div class="q">No-go</div><p>Зупиняєтесь і розбираєтесь, чому не спрацювало. Це теж нормальний результат, для цього пілот і роблять на малій групі.</p></div></div><div id="final-list"><ul class="cl"><li><label><input type="checkbox" data-id="fin-1"><span class="tx"><span class="t">Покажіть керівництву і команді таблицю «до» і «після».</span><span class="m"><span><b>хто</b>власник впровадження, тімлід</span></span></span></label></li><li><label><input type="checkbox" data-id="fin-2"><span class="tx"><span class="t">Ухваліть рішення в названий день. Не переносьте.</span><span class="m"><span><b>хто</b>керівництво</span></span></span></label></li><li><label><input type="checkbox" data-id="fin-3"><span class="tx"><span class="t">Запишіть, що спрацювало і що ні, і куди це покладено: AGENTS.md, скіли, перевірки.</span><span class="m"><span><b>хто</b>тімлід</span></span></span></label></li><li><label><input type="checkbox" data-id="fin-4"><span class="tx"><span class="t">Далі порівнюйте «до» і «після» раз на місяць.</span><span class="m"><span><b>хто</b>тімлід</span></span></span></label></li></ul></div></article><div class="pager"><a href="steps.html">← Чекліст по сходинках</a><a href="index.html">На старт →</a></div></div></section><section class="src"><div class="wrap"><h4>Джерела цифр і цитат</h4><ul><li><a href="https://x.com/bcherny/status/2077929379661844559" target="_blank" rel="noopener">Boris Cherny, Steps of AI Adoption, 07.2026</a></li><li><a href="https://cloud.google.com/blog/products/ai-machine-learning/how-to-measure-the-business-value-of-generative-ai" target="_blank" rel="noopener">DORA, ROI of AI-assisted software development (блог Google Cloud), 06.2026</a></li></ul></div></section>
-<footer><div class="wrap">
-<span>Кирило Сулімовський · ефір «Agentic workflows у компанії», 28.11.2026</span>
-<span>Діаграми зібрані в <a href="https://github.com/tt-a1i/archify" target="_blank" rel="noopener">Archify</a>. Позначки зберігаються тільки у вашому браузері.</span>
-</div></footer>
+<h2 id="frame"><a class="anc" href="#frame" aria-label="Посилання на розділ">#</a>Рамка пілота</h2>
+<dl class="meta"><div><dt>де</dt><dd>одна команда, один репозиторій</dd></div><div><dt>хто</dt><dd>2-5 добровольців</dd></div><div><dt>скільки</dt><dd>30 днів; якщо заклали 6 тижнів, день 30 це проміжний замір</dd></div><div><dt>фінал</dt><dd>go або no-go в названий день</dd></div></dl>
+<p>Дата старту: <span class="fld"><input type="text" data-field="d-start" size="10" aria-label="дата старту" placeholder="…"></span> Дата рішення: <span class="fld"><input type="text" data-field="d-final" size="10" aria-label="дата рішення" placeholder="…"></span> Репозиторій: <span class="fld"><input type="text" data-field="d-repo" size="18" aria-label="репозиторій" placeholder="…"></span> Інструмент: <span class="fld"><input type="text" data-field="d-tool" size="14" aria-label="інструмент" placeholder="…"></span></p>
+<div class="tw"><table class=""><thead><tr><th>Роль</th><th>Хто</th><th>Що робить у пілоті</th></tr></thead><tbody><tr><td>Власник впровадження</td><td><span class="fld"><input type="text" data-field="r-owner" size="16" aria-label="власник" placeholder="…"></span></td><td>знімає блокери, тримає бюджет, готує рішення</td></tr><tr><td>Tech lead</td><td><span class="fld"><input type="text" data-field="r-tl" size="16" aria-label="tech lead" placeholder="…"></span></td><td>веде команду пілота, знімає метрики, приймає зміни в <code>AGENTS.md</code></td></tr><tr><td>Platform / DevEx</td><td><span class="fld"><input type="text" data-field="r-pf" size="16" aria-label="platform" placeholder="…"></span></td><td>політики агентів, CI, ruleset, телеметрія</td></tr><tr><td>Security</td><td><span class="fld"><input type="text" data-field="r-sec" size="16" aria-label="security" placeholder="…"></span></td><td>погоджує політику, перевіряє контролі, дивиться журнал</td></tr><tr><td>Добровольці</td><td><span class="fld"><input type="text" data-field="r-dev" size="24" aria-label="добровольці" placeholder="…"></span></td><td>працюють з агентом на реальних задачах, приносять знахідки</td></tr><tr><td>Керівництво</td><td><span class="fld"><input type="text" data-field="r-ex" size="16" aria-label="керівництво" placeholder="…"></span></td><td>затверджує пороги до старту і рішення у фіналі</td></tr></tbody></table></div>
+<h2 id="baseline"><a class="anc" href="#baseline" aria-label="Посилання на розділ">#</a>Метрики: до, після, поріг</h2><p class="sub">Пороги для go вписуються до першого дня і після старту не міняються.</p>
+<div class="tw"><table class=""><thead><tr><th>Метрика</th><th>Як знімати</th><th>До</th><th>Після</th><th>Поріг для go</th></tr></thead><tbody><tr><td>Час від задачі до проду, медіана</td><td>трекер задач: від «в роботі» до «у проді»</td><td><span class="fld"><input type="text" data-field="m-lead-b" size="6" aria-label="lead до" placeholder="…"></span></td><td><span class="fld"><input type="text" data-field="m-lead-a" size="6" aria-label="lead після" placeholder="…"></span></td><td><span class="fld"><input type="text" data-field="m-lead-t" size="6" aria-label="lead поріг" placeholder="…"></span></td></tr><tr><td>PR: від відкриття до merge, медіана годин</td><td><a href="steps.html#s0-baseline"><code>baseline.sh</code></a></td><td><span class="fld"><input type="text" data-field="m-merge-b" size="6" aria-label="merge до" placeholder="…"></span></td><td><span class="fld"><input type="text" data-field="m-merge-a" size="6" aria-label="merge після" placeholder="…"></span></td><td><span class="fld"><input type="text" data-field="m-merge-t" size="6" aria-label="merge поріг" placeholder="…"></span></td></tr><tr><td>Час до першого ревʼю, медіана годин</td><td><code>gh pr view --json createdAt,reviews</code></td><td><span class="fld"><input type="text" data-field="m-rev-b" size="6" aria-label="ревʼю до" placeholder="…"></span></td><td><span class="fld"><input type="text" data-field="m-rev-a" size="6" aria-label="ревʼю після" placeholder="…"></span></td><td><span class="fld"><input type="text" data-field="m-rev-t" size="6" aria-label="ревʼю поріг" placeholder="…"></span></td></tr><tr><td>Розмір PR, медіана рядків</td><td><code>baseline.sh</code></td><td><span class="fld"><input type="text" data-field="m-size-b" size="6" aria-label="розмір до" placeholder="…"></span></td><td><span class="fld"><input type="text" data-field="m-size-a" size="6" aria-label="розмір після" placeholder="…"></span></td><td><span class="fld"><input type="text" data-field="m-size-t" size="6" aria-label="розмір поріг" placeholder="…"></span></td></tr><tr><td>Повернень на доопрацювання на PR</td><td>кількість ревʼю зі статусом changes requested</td><td><span class="fld"><input type="text" data-field="m-ret-b" size="6" aria-label="повернення до" placeholder="…"></span></td><td><span class="fld"><input type="text" data-field="m-ret-a" size="6" aria-label="повернення після" placeholder="…"></span></td><td><span class="fld"><input type="text" data-field="m-ret-t" size="6" aria-label="повернення поріг" placeholder="…"></span></td></tr><tr><td>Деплоїв на тиждень</td><td>система деплою</td><td><span class="fld"><input type="text" data-field="m-dep-b" size="6" aria-label="деплої до" placeholder="…"></span></td><td><span class="fld"><input type="text" data-field="m-dep-a" size="6" aria-label="деплої після" placeholder="…"></span></td><td><span class="fld"><input type="text" data-field="m-dep-t" size="6" aria-label="деплої поріг" placeholder="…"></span></td></tr><tr><td>Частка невдалих змін, %</td><td>відкати й хотфікси / деплої</td><td><span class="fld"><input type="text" data-field="m-cfr-b" size="6" aria-label="CFR до" placeholder="…"></span></td><td><span class="fld"><input type="text" data-field="m-cfr-a" size="6" aria-label="CFR після" placeholder="…"></span></td><td><span class="fld"><input type="text" data-field="m-cfr-t" size="6" aria-label="CFR поріг" placeholder="…"></span></td></tr><tr><td>Час відновлення, медіана</td><td>трекер інцидентів</td><td><span class="fld"><input type="text" data-field="m-mttr-b" size="6" aria-label="MTTR до" placeholder="…"></span></td><td><span class="fld"><input type="text" data-field="m-mttr-a" size="6" aria-label="MTTR після" placeholder="…"></span></td><td><span class="fld"><input type="text" data-field="m-mttr-t" size="6" aria-label="MTTR поріг" placeholder="…"></span></td></tr><tr><td>Вартість на людину на місяць</td><td><a href="buy.html#budget">розрахунок</a></td><td>0</td><td><span class="fld"><input type="text" data-field="m-cost-a" size="6" aria-label="вартість після" placeholder="…"></span></td><td><span class="fld"><input type="text" data-field="m-cost-t" size="6" aria-label="вартість поріг" placeholder="…"></span></td></tr><tr><td>Оцінка команди, 1-5</td><td>анонімне опитування, ті самі питання двічі</td><td><span class="fld"><input type="text" data-field="m-sat-b" size="6" aria-label="оцінка до" placeholder="…"></span></td><td><span class="fld"><input type="text" data-field="m-sat-a" size="6" aria-label="оцінка після" placeholder="…"></span></td><td><span class="fld"><input type="text" data-field="m-sat-t" size="6" aria-label="оцінка поріг" placeholder="…"></span></td></tr></tbody></table></div>
+<p>Знімайте тільки по команді, без розбивки по людях. Вузьке місце це статус, у якому задача стоїть найдовше: <span class="fld"><input type="text" data-field="m-bottleneck" size="22" aria-label="вузьке місце" placeholder="…"></span></p>
+<h2 id="week-1"><a class="anc" href="#week-1" aria-label="Посилання на розділ">#</a>Тиждень 1. Доступ, політики, цифри «до»<span class="cnt" data-count="week-1-list"></span></h2><p class="sub">Дні 1-7. У кінці тижня агент стоїть у кожного добровольця, політики діють, baseline записаний.</p>
+<ol class="cl" id="week-1-list"><li class="it" id="w1-team"><input type="checkbox" data-id="w1-team" aria-label="Зроблено">
+<div class="b">
+<div class="t"><a class="anc" href="#w1-team" aria-label="Посилання на пункт">#</a><span class="tt">Зберіть групу і зафіксуйте рамку</span><span class="role r-own">Власник</span></div>
+<div class="how"><span class="lbl">як</span><div class="c"><p>2-5 людей, які зголосились самі. Заповніть поля рамки і ролей угорі сторінки, створіть групу <code>ai-agents-pilot</code> в IdP.</p></div></div>
+<div class="ver done"><span class="lbl">готово</span><div class="c"><p>Імена в групі IdP, дата рішення в календарі керівництва.</p></div></div>
+</div></li>
+<li class="it" id="w1-thresholds"><input type="checkbox" data-id="w1-thresholds" aria-label="Зроблено">
+<div class="b">
+<div class="t"><a class="anc" href="#w1-thresholds" aria-label="Посилання на пункт">#</a><span class="tt">Затвердіть пороги go і стоп-умови</span><span class="role r-own">Власник</span><span class="role r-ex">Керівництво</span></div>
+<div class="how"><span class="lbl">як</span><div class="c"><p>Заповніть колонку «Поріг для go» і <a href="#go">стоп-умови</a>. Попередьте про тимчасовий спад на старті: до дня рішення цифри не обговорюються.</p></div></div>
+<div class="ver done"><span class="lbl">готово</span><div class="c"><p>Таблиця порогів заповнена до дня 1, копія надіслана керівництву.</p></div></div>
+</div></li>
+<li class="it" id="w1-access"><input type="checkbox" data-id="w1-access" aria-label="Зроблено">
+<div class="b">
+<div class="t"><a class="anc" href="#w1-access" aria-label="Посилання на пункт">#</a><span class="tt">Видайте доступ: план, SSO, особисті акаунти закриті</span><span class="role r-it">IT</span></div>
+<div class="how"><span class="lbl">як</span><div class="c"><p><a href="steps.html#s0-access">Крок 0, блок «Доступ»</a>: <code>s0-plan</code>, <code>s0-sso</code>, <code>s0-personal</code>.</p></div></div>
+<div class="ver done"><span class="lbl">готово</span><div class="c"><p>Кожен доброволець входить через IdP. Вхід особистим акаунтом не проходить.</p></div></div>
+</div></li>
+<li class="it" id="w1-policy"><input type="checkbox" data-id="w1-policy" aria-label="Зроблено">
+<div class="b">
+<div class="t"><a class="anc" href="#w1-policy" aria-label="Посилання на пункт">#</a><span class="tt">Розкладіть керовані налаштування на машини пілота</span><span class="role r-pf">Platform</span><span class="role r-sec">Security</span></div>
+<div class="how"><span class="lbl">як</span><div class="c"><p><a href="templates.html#tpl-managed"><code>managed-settings.json</code></a> або <a href="templates.html#tpl-requirements"><code>requirements.toml</code></a>: deny на секрети, пісочниця, allowlist MCP, телеметрія. Пункти <code>s0-managed</code> … <code>s0-audit</code>.</p></div></div>
+<div class="ver done"><span class="lbl">готово</span><div class="c"><p><code>/status</code> у кожного показує керовані налаштування. Security бачить <code>claude_code.session.count</code> у своєму дашборді.</p></div></div>
+</div></li>
+<li class="it" id="w1-secrets"><input type="checkbox" data-id="w1-secrets" aria-label="Зроблено">
+<div class="b">
+<div class="t"><a class="anc" href="#w1-secrets" aria-label="Посилання на пункт">#</a><span class="tt">Увімкніть скан секретів</span><span class="role r-pf">Platform</span></div>
+<div class="how"><span class="lbl">як</span><div class="c"><p>Push protection в налаштуваннях репозиторію, <a href="templates.html#tpl-precommit"><code>.pre-commit-config.yaml</code></a>, <code>pre-commit install</code> у кожного.</p></div></div>
+<div class="ver done"><span class="lbl">готово</span><div class="c"><p>Тестовий токен не проходить ні коміт, ні push.</p></div></div>
+</div></li>
+<li class="it" id="w1-budget"><input type="checkbox" data-id="w1-budget" aria-label="Зроблено">
+<div class="b">
+<div class="t"><a class="anc" href="#w1-budget" aria-label="Посилання на пункт">#</a><span class="tt">Поставте ліміти витрат</span><span class="role r-own">Власник</span></div>
+<div class="how"><span class="lbl">як</span><div class="c"><p><a href="steps.html#s0-budget">Таблиця «де ставиться»</a>. Початкова стеля: кількість людей × ліміт на людину.</p></div></div>
+<div class="ver done"><span class="lbl">готово</span><div class="c"><p>Ліміти видно в адмінці, тестовий користувач з лімітом 0 отримує відмову.</p></div></div>
+</div></li>
+<li class="it" id="w1-baseline"><input type="checkbox" data-id="w1-baseline" aria-label="Зроблено">
+<div class="b">
+<div class="t"><a class="anc" href="#w1-baseline" aria-label="Посилання на пункт">#</a><span class="tt">Зніміть baseline</span><span class="role r-tl">Tech lead</span></div>
+<div class="how"><span class="lbl">як</span><div class="c"><p><a href="steps.html#s0-baseline"><code>baseline.sh</code></a> плюс цифри з трекера й системи деплою. Проведіть опитування команди.</p></div></div>
+<div class="ver done"><span class="lbl">готово</span><div class="c"><p>Колонка «До» заповнена, біля таблиці дата заміру.</p></div></div>
+</div></li>
+<li class="it" id="w1-bottleneck"><input type="checkbox" data-id="w1-bottleneck" aria-label="Зроблено">
+<div class="b">
+<div class="t"><a class="anc" href="#w1-bottleneck" aria-label="Посилання на пункт">#</a><span class="tt">Назвіть вузьке місце</span><span class="role r-tl">Tech lead</span></div>
+<div class="how"><span class="lbl">як</span><div class="c"><p>Порахуйте в трекері медіанний час у кожному статусі за останні 3 місяці: розробка, ревʼю, тестування, черга на реліз.</p></div></div>
+<div class="ver done"><span class="lbl">готово</span><div class="c"><p>Один статус вписаний у поле «вузьке місце».</p></div></div>
+</div></li></ol>
+<h2 id="week-2"><a class="anc" href="#week-2" aria-label="Посилання на розділ">#</a>Тиждень 2. Спільний контекст і цикл самоперевірки<span class="cnt" data-count="week-2-list"></span></h2><p class="sub">Дні 8-14. Агент у кожного добровольця читає ті самі правила і сам себе перевіряє.</p>
+<ol class="cl" id="week-2-list"><li class="it" id="w2-agents"><input type="checkbox" data-id="w2-agents" aria-label="Зроблено">
+<div class="b">
+<div class="t"><a class="anc" href="#w2-agents" aria-label="Посилання на пункт">#</a><span class="tt">Злийте <code>AGENTS.md</code> і plan mode за замовчуванням</span><span class="role r-tl">Tech lead</span></div>
+<div class="how"><span class="lbl">як</span><div class="c"><p><a href="templates.html#tpl-agents">Скелет <code>AGENTS.md</code></a>, <a href="templates.html#tpl-project"><code>.claude/settings.json</code></a>, рядки власників у CODEOWNERS. Пункти <code>s1-plan</code>, <code>s1-agents</code>, <code>s1-owner</code>.</p></div></div>
+<div class="ver done"><span class="lbl">готово</span><div class="c"><p>PR злитий. Агент у двох різних людей на питання «яка команда перевірки» відповідає однаково.</p></div></div>
+</div></li>
+<li class="it" id="w2-verify"><input type="checkbox" data-id="w2-verify" aria-label="Зроблено">
+<div class="b">
+<div class="t"><a class="anc" href="#w2-verify" aria-label="Посилання на пункт">#</a><span class="tt">Зберіть <code>make verify</code> і хук з лінтером</span><span class="role r-dev">Dev</span></div>
+<div class="how"><span class="lbl">як</span><div class="c"><p>Пункти <a href="steps.html#s1-verify"><code>s1-verify</code></a> і <a href="steps.html#s1-hook"><code>s1-hook</code></a>. Заміряйте час: <code>time make verify</code>.</p></div></div>
+<div class="ver done"><span class="lbl">готово</span><div class="c"><p>На чистому клоні зелений, час записаний в <code>AGENTS.md</code>.</p></div></div>
+</div></li>
+<li class="it" id="w2-env"><input type="checkbox" data-id="w2-env" aria-label="Зроблено">
+<div class="b">
+<div class="t"><a class="anc" href="#w2-env" aria-label="Посилання на пункт">#</a><span class="tt">Вирівняйте середовище і приберіть нестабільні тести</span><span class="role r-pf">Platform</span><span class="role r-dev">Dev</span></div>
+<div class="how"><span class="lbl">як</span><div class="c"><p><a href="templates.html#tpl-devcontainer">Devcontainer</a>, 20 прогонів тестів поспіль (<a href="steps.html#s1-flaky"><code>s1-flaky</code></a>).</p></div></div>
+<div class="ver done"><span class="lbl">готово</span><div class="c"><p><code>devcontainer exec ... make verify</code> зелений. Список карантину з власниками.</p></div></div>
+</div></li>
+<li class="it" id="w2-tasks"><input type="checkbox" data-id="w2-tasks" aria-label="Зроблено">
+<div class="b">
+<div class="t"><a class="anc" href="#w2-tasks" aria-label="Посилання на пункт">#</a><span class="tt">Закрийте з агентом перші реальні задачі</span><span class="role r-dev">Dev</span></div>
+<div class="how"><span class="lbl">як</span><div class="c"><p>Малі задачі: до одного дня роботи, до 400 змінених рядків, з детермінованою перевіркою. Формат: <a href="templates.html#tpl-task">шаблон підзадачі</a>. Кожну зміну людина читає повністю.</p></div></div>
+<div class="ver done"><span class="lbl">готово</span><div class="c"><p>Кожен доброволець злив щонайменше 2 PR, де код писав агент (позначка в шаблоні PR).</p></div></div>
+</div></li>
+<li class="it" id="w2-retro"><input type="checkbox" data-id="w2-retro" aria-label="Зроблено">
+<div class="b">
+<div class="t"><a class="anc" href="#w2-retro" aria-label="Посилання на пункт">#</a><span class="tt">Проведіть першу сесію знахідок</span><span class="role r-tl">Tech lead</span></div>
+<div class="how"><span class="lbl">як</span><div class="c"><p>30 хвилин. Вхід: <code>gh pr list --state merged --label agent-miss</code> і PR, де людина правила після агента. На кожну знахідку рішення: тест, правило лінтера, хук або рядок в <code>AGENTS.md</code>, з власником і строком.</p></div></div>
+<div class="ver done"><span class="lbl">готово</span><div class="c"><p>Щонайменше один злитий PR з міткою <code>agent-miss</code>.</p></div></div>
+</div></li></ol>
+<h2 id="week-3"><a class="anc" href="#week-3" aria-label="Посилання на розділ">#</a>Тиждень 3. Вузьке місце і гейти репозиторію<span class="cnt" data-count="week-3-list"></span></h2><p class="sub">Дні 15-21. Спершу гейти, потім паралельні агенти. Далі дія залежить від статусу, вписаного на тижні 1.</p>
+<ol class="cl" id="week-3-list"><li class="it" id="w3-gates"><input type="checkbox" data-id="w3-gates" aria-label="Зроблено">
+<div class="b">
+<div class="t"><a class="anc" href="#w3-gates" aria-label="Посилання на пункт">#</a><span class="tt">Поставте гейти репозиторію</span><span class="role r-pf">Platform</span></div>
+<div class="how"><span class="lbl">як</span><div class="c"><p><a href="templates.html#tpl-ci">CI з required checks</a>, <a href="steps.html#s2-ruleset">ruleset <code>main</code></a> спершу в режимі <code>evaluate</code>, <a href="templates.html#tpl-codeowners">CODEOWNERS</a>, <a href="templates.html#tpl-pr">шаблон PR</a>.</p></div></div>
+<div class="ver done"><span class="lbl">готово</span><div class="c"><p>Ruleset у режимі <code>active</code>. Прямий push у <code>main</code> відхилено, PR з червоним чеком не зливається.</p></div></div>
+</div></li>
+<li class="it" id="w3-worktree"><input type="checkbox" data-id="w3-worktree" aria-label="Зроблено">
+<div class="b">
+<div class="t"><a class="anc" href="#w3-worktree" aria-label="Посилання на пункт">#</a><span class="tt">Перейдіть на 2-3 паралельні сесії</span><span class="role r-dev">Dev</span></div>
+<div class="how"><span class="lbl">як</span><div class="c"><p><a href="steps.html#s2-worktree">Worktree на агента</a>, <code>.worktreeinclude</code>, окремі порти (<a href="steps.html#s2-wt-env"><code>s2-wt-env</code></a>). Починайте з двох сесій.</p></div></div>
+<div class="ver done"><span class="lbl">готово</span><div class="c"><p>Двоє добровольців тиждень працюють з двома агентами одночасно без конфліктів файлів і портів.</p></div></div>
+</div></li>
+<li class="it" id="w3-review"><input type="checkbox" data-id="w3-review" aria-label="Зроблено">
+<div class="b">
+<div class="t"><a class="anc" href="#w3-review" aria-label="Посилання на пункт">#</a><span class="tt">Якщо вузьке місце це ревʼю</span><span class="role r-tl">Tech lead</span></div>
+<div class="how"><span class="lbl">як</span><div class="c"><p>Ліміт розміру PR (<a href="steps.html#s2-prsize"><code>s2-prsize</code></a>) і один AI-ревʼюер як тріаж (<a href="steps.html#s2-aireview"><code>s2-aireview</code></a>), два кола максимум.</p></div></div>
+<div class="ver done"><span class="lbl">готово</span><div class="c"><p>Медіана часу до першого ревʼю за тиждень нижча за baseline.</p></div></div>
+</div></li>
+<li class="it" id="w3-testing"><input type="checkbox" data-id="w3-testing" aria-label="Зроблено">
+<div class="b">
+<div class="t"><a class="anc" href="#w3-testing" aria-label="Посилання на пункт">#</a><span class="tt">Якщо вузьке місце це тестування</span><span class="role r-tl">Tech lead</span><span class="role r-dev">Dev</span></div>
+<div class="how"><span class="lbl">як</span><div class="c"><p>E2e на критичний сценарій пише агент: Playwright у <code>make e2e</code>, запуск у CI на кожен PR. Ручний регрес лишається тільки для того, чого e2e не покриває.</p></div></div>
+<div class="ver done"><span class="lbl">готово</span><div class="c"><p>Медіана часу в статусі «тестування» за тиждень нижча за baseline.</p></div></div>
+</div></li>
+<li class="it" id="w3-returns"><input type="checkbox" data-id="w3-returns" aria-label="Зроблено">
+<div class="b">
+<div class="t"><a class="anc" href="#w3-returns" aria-label="Посилання на пункт">#</a><span class="tt">Якщо PR часто повертають на доопрацювання</span><span class="role r-tl">Tech lead</span></div>
+<div class="how"><span class="lbl">як</span><div class="c"><p>Візьміть 10 останніх повернень, згрупуйте причини. Повторювані причини перенесіть у лінтер, тест або скіл (<a href="steps.html#s1-skills"><code>s1-skills</code></a>), щоб агент знав вимогу до написання коду.</p></div></div>
+<div class="ver done"><span class="lbl">готово</span><div class="c"><p>Повернень на PR за тиждень менше, ніж у baseline.</p></div></div>
+</div></li>
+<li class="it" id="w3-canary"><input type="checkbox" data-id="w3-canary" aria-label="Зроблено">
+<div class="b">
+<div class="t"><a class="anc" href="#w3-canary" aria-label="Посилання на пункт">#</a><span class="tt">Побачте кожен чек червоним</span><span class="role r-pf">Platform</span></div>
+<div class="how"><span class="lbl">як</span><div class="c"><p>Тестові PR з навмисним порушенням за таблицею з <a href="steps.html#s3-red"><code>s3-red</code></a>, по одному на чек.</p></div></div>
+<div class="ver done"><span class="lbl">готово</span><div class="c"><p>На кожен required check є посилання на PR з червоним статусом.</p></div></div>
+</div></li>
+<li class="it" id="w3-retro"><input type="checkbox" data-id="w3-retro" aria-label="Зроблено">
+<div class="b">
+<div class="t"><a class="anc" href="#w3-retro" aria-label="Посилання на пункт">#</a><span class="tt">Проведіть сесію знахідок</span><span class="role r-tl">Tech lead</span></div>
+<div class="how"><span class="lbl">як</span><div class="c"><p>Той самий формат. Додайте вибіркову перевірку: інший інженер повністю читає 5 злитих агентських PR (<a href="threats.html#th-trust">загроза «approve без читання»</a>).</p></div></div>
+<div class="ver done"><span class="lbl">готово</span><div class="c"><p>Знахідки злиті в репозиторій. Число блокуючих проблем у вибірці записане.</p></div></div>
+</div></li></ol>
+<h2 id="week-4"><a class="anc" href="#week-4" aria-label="Посилання на розділ">#</a>Тиждень 4. Другий замір і рішення<span class="cnt" data-count="week-4-list"></span></h2><p class="sub">Дні 22-30. Ті самі метрики, ті самі команди, той самий спосіб рахувати.</p>
+<ol class="cl" id="week-4-list"><li class="it" id="w4-workflow"><input type="checkbox" data-id="w4-workflow" aria-label="Зроблено">
+<div class="b">
+<div class="t"><a class="anc" href="#w4-workflow" aria-label="Посилання на пункт">#</a><span class="tt">Запишіть workflow процесу, на якому працювали</span><span class="role r-dev">Dev</span><span class="role r-tl">Tech lead</span></div>
+<div class="how"><span class="lbl">як</span><div class="c"><p>Таблиця кроків за <a href="workflows.html#wf-own">форматом</a> у <code>docs/ai/workflows/</code>, фрагмент в <code>AGENTS.md</code>. Гейти з таблиці мають відповідник у налаштуваннях.</p></div></div>
+<div class="ver done"><span class="lbl">готово</span><div class="c"><p>Агент проходить процес на новій задачі без усних підказок.</p></div></div>
+</div></li>
+<li class="it" id="w4-measure"><input type="checkbox" data-id="w4-measure" aria-label="Зроблено">
+<div class="b">
+<div class="t"><a class="anc" href="#w4-measure" aria-label="Посилання на пункт">#</a><span class="tt">Зніміть метрики вдруге</span><span class="role r-tl">Tech lead</span></div>
+<div class="how"><span class="lbl">як</span><div class="c"><p>Ті самі команди, вікно: дні 8-30 (перший тиждень пішов на налаштування). Повторіть опитування тими самими питаннями.</p></div></div>
+<div class="ver done"><span class="lbl">готово</span><div class="c"><p>Колонка «Після» заповнена.</p></div></div>
+</div></li>
+<li class="it" id="w4-cost"><input type="checkbox" data-id="w4-cost" aria-label="Зроблено">
+<div class="b">
+<div class="t"><a class="anc" href="#w4-cost" aria-label="Посилання на пункт">#</a><span class="tt">Порахуйте вартість на людину</span><span class="role r-own">Власник</span></div>
+<div class="how"><span class="lbl">як</span><div class="c"><p><a href="buy.html#budget">Розрахунок</a> за телеметрією пілота. Окремо: скільки коштувала б команда на кроці 2 з паралельними сесіями.</p></div></div>
+<div class="ver done"><span class="lbl">готово</span><div class="c"><p>Цифра в таблиці, прогноз на розкатку поруч.</p></div></div>
+</div></li>
+<li class="it" id="w4-security"><input type="checkbox" data-id="w4-security" aria-label="Зроблено">
+<div class="b">
+<div class="t"><a class="anc" href="#w4-security" aria-label="Посилання на пункт">#</a><span class="tt">Проведіть перевірку контролів</span><span class="role r-sec">Security</span></div>
+<div class="how"><span class="lbl">як</span><div class="c"><p>Пройдіть колонку «Перевірка» в <a href="threats.html">моделі загроз</a>: по одному тесту на кожну з восьми загроз.</p></div></div>
+<div class="ver done"><span class="lbl">готово</span><div class="c"><p>Вісім результатів записані. Провалені мають власника і строк.</p></div></div>
+</div></li>
+<li class="it" id="w4-report"><input type="checkbox" data-id="w4-report" aria-label="Зроблено">
+<div class="b">
+<div class="t"><a class="anc" href="#w4-report" aria-label="Посилання на пункт">#</a><span class="tt">Підготуйте одну сторінку для рішення</span><span class="role r-own">Власник</span><span class="role r-tl">Tech lead</span></div>
+<div class="how"><span class="lbl">як</span><div class="c"><p>Таблиця «до / після / поріг», вартість, результати перевірки контролів, три найбільші знахідки, що з них уже закрито в репозиторії. Вражень і цитат з чату в документі немає.</p></div></div>
+<div class="ver done"><span class="lbl">готово</span><div class="c"><p>Документ у керівництва за день до дати рішення.</p></div></div>
+</div></li></ol>
+<h2 id="go"><a class="anc" href="#go" aria-label="Посилання на розділ">#</a>Go або no-go</h2><p class="sub">У названий день, за таблицею. Дату не переносьте.</p>
+<div class="tw"><table class=""><thead><tr><th>Умова</th><th>Поріг (вписати до старту)</th><th>Факт</th><th>Виконано</th></tr></thead><tbody><tr><td>Час від задачі до проду не гірший за</td><td><span class="fld"><input type="text" data-field="g-lead-t" size="7" aria-label="поріг lead" placeholder="…"></span></td><td><span class="fld"><input type="text" data-field="g-lead-f" size="7" aria-label="факт lead" placeholder="…"></span></td><td><span class="fld"><input type="text" data-field="g-lead-ok" size="3" aria-label="lead ок" placeholder="…"></span></td></tr><tr><td>Частка невдалих змін не вища за</td><td><span class="fld"><input type="text" data-field="g-cfr-t" size="7" aria-label="поріг CFR" placeholder="…"></span></td><td><span class="fld"><input type="text" data-field="g-cfr-f" size="7" aria-label="факт CFR" placeholder="…"></span></td><td><span class="fld"><input type="text" data-field="g-cfr-ok" size="3" aria-label="CFR ок" placeholder="…"></span></td></tr><tr><td>Час у вузькому місці скоротився щонайменше на</td><td><span class="fld"><input type="text" data-field="g-bn-t" size="7" aria-label="поріг вузьке місце" placeholder="…"></span></td><td><span class="fld"><input type="text" data-field="g-bn-f" size="7" aria-label="факт вузьке місце" placeholder="…"></span></td><td><span class="fld"><input type="text" data-field="g-bn-ok" size="3" aria-label="вузьке місце ок" placeholder="…"></span></td></tr><tr><td>Медіана розміру PR не вища за</td><td><span class="fld"><input type="text" data-field="g-size-t" size="7" aria-label="поріг розмір" placeholder="…"></span></td><td><span class="fld"><input type="text" data-field="g-size-f" size="7" aria-label="факт розмір" placeholder="…"></span></td><td><span class="fld"><input type="text" data-field="g-size-ok" size="3" aria-label="розмір ок" placeholder="…"></span></td></tr><tr><td>Вартість на людину на місяць не вища за</td><td><span class="fld"><input type="text" data-field="g-cost-t" size="7" aria-label="поріг вартість" placeholder="…"></span></td><td><span class="fld"><input type="text" data-field="g-cost-f" size="7" aria-label="факт вартість" placeholder="…"></span></td><td><span class="fld"><input type="text" data-field="g-cost-ok" size="3" aria-label="вартість ок" placeholder="…"></span></td></tr><tr><td>Оцінка команди не нижча за</td><td><span class="fld"><input type="text" data-field="g-sat-t" size="7" aria-label="поріг оцінка" placeholder="…"></span></td><td><span class="fld"><input type="text" data-field="g-sat-f" size="7" aria-label="факт оцінка" placeholder="…"></span></td><td><span class="fld"><input type="text" data-field="g-sat-ok" size="3" aria-label="оцінка ок" placeholder="…"></span></td></tr><tr><td>Пройдено перевірок контролів з 8, мінімум</td><td><span class="fld"><input type="text" data-field="g-sec-t" size="7" aria-label="поріг контролі" placeholder="…"></span></td><td><span class="fld"><input type="text" data-field="g-sec-f" size="7" aria-label="факт контролі" placeholder="…"></span></td><td><span class="fld"><input type="text" data-field="g-sec-ok" size="3" aria-label="контролі ок" placeholder="…"></span></td></tr></tbody></table></div>
+<p><b>Стоп-умови.</b> Будь-яка з них означає no-go незалежно від решти цифр:</p>
+<ul><li>секрет або клієнтські дані потрапили в коміт, лог чи до вендора поза політикою;</li><li>інцидент у проді, першопричиною якого стала зміна агента, що пройшла всі гейти, і гейт після цього не виправлено;</li><li>витрати перевищили стелю організації більше ніж на <span class="fld"><input type="text" data-field="g-over" size="4" aria-label="перевищення" placeholder="…"><i>%</i></span>;</li><li>команда за місяць не змогла зробити <code>make verify</code> стабільно зеленим.</li></ul>
+<div class="go"><div class="yes"><h4>Go</h4><ul><li>Усі умови виконано, стоп-умов немає.</li><li>Наступні 30 днів: друга команда проходить ті самі тижні з вашими шаблонами; перша закриває решту <a href="steps.html#step-2">кроку 2</a>.</li><li>Метрики знімаються раз на місяць тими самими командами.</li></ul></div><div class="no"><h4>No-go</h4><ul><li>Є стоп-умова або не виконано хоча б один поріг.</li><li>Запишіть причину одним реченням і що саме треба змінити до повторного пілота.</li><li>Гейти репозиторію, скан секретів і <code>make verify</code> лишаються: вони корисні й без агентів.</li></ul></div></div>
+<p>Рішення: <span class="fld"><input type="text" data-field="g-decision" size="8" aria-label="рішення" placeholder="…"></span> Дата: <span class="fld"><input type="text" data-field="g-date" size="10" aria-label="дата" placeholder="…"></span> Хто ухвалив: <span class="fld"><input type="text" data-field="g-who" size="22" aria-label="хто ухвалив" placeholder="…"></span></p>
+
+<nav class="pn" aria-label="Сусідні сторінки"><a class="pv" href="steps.html">← Кроки 0-4</a><a class="nx" href="buy.html">Плани і доступ →</a></nav>
+<footer>Кирило Сулімовський · роздатка до ефіру «Agentic workflows у компанії», 28.11.2026 · факти про інструменти перевірено 28.11.2026 · позначки й поля зберігаються тільки у вашому браузері</footer>
+</main>
+</div>
 <script src="assets/app.js"></script>
 </body>
 </html>

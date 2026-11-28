@@ -3,95 +3,472 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>4 workflow · Agentic workflows у команді: роздатка</title>
-<meta name="description" content="Нова фіча, баг та інцидент, реліз, рефакторинг або легасі: що робить агент і де рішення за людиною.">
+<title>4 workflow · Agentic workflows у команді</title>
+<meta name="description" content="Sequence-діаграми чотирьох процесів з агентом: нова фіча, баг та інцидент, реліз, рефакторинг легасі. Кроки, файли, команди і гейти.">
 <meta name="author" content="Кирило Сулімовський">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<header class="top"><div class="wrap">
-<a class="brand" href="index.html">agentic workflows <i>/</i> роздатка</a>
-<nav class="nav" aria-label="Розділи"><a href="index.html">Старт</a><a href="workflows.html" aria-current="page">4 workflow</a><a href="steps.html">Сходинки 0-4</a><a href="30-days.html">30 днів</a></nav>
-</div></header>
-<div class="wrap hero page">
-<p class="eyebrow">Матеріал 1 з 3</p>
-<h1>4 workflow: що робить агент і де вирішує людина</h1>
-<p class="lead">Workflow це записана домовленість про те, як процес іде від задачі до результату. Чотири процеси є майже в кожній команді. До кожного коротка карта, кроки і діаграма.</p>
-
-</div><div class="subnav noprint"><div class="wrap">
-<a class="chip" href="#feature">Нова фіча</a><a class="chip" href="#bug">Баг та інцидент</a>
-<a class="chip" href="#release">Реліз</a><a class="chip" href="#legacy">Рефакторинг або легасі</a>
-<a class="chip" href="#own">Записати в себе <span class="p" data-count="own"></span></a>
-<button class="btn" data-print>Друк</button></div></div><section id="feature"><div class="wrap"><article class="card wf">
-<div class="wf-head"><span class="wf-num">01</span><h2>Нова фіча</h2></div>
-<div class="board">
-<div class="b1"><div class="q">Від задачі до результату</div><p>Задача або ідея на вході. На виході PR і changelog.</p></div>
-<div class="b2"><div class="q">Що робить агент</div><p>Пише специфікацію, дизайн і список задач. Код пише через TDD і готує PR.</p></div>
-<div class="b3"><div class="q">Де рішення за людиною</div><p>«Ок» після кожної фази: специфікація, дизайн, список задач, PR.</p></div>
+<a class="skip" href="#main">До змісту</a>
+<header class="top">
+<a class="brand" href="index.html">agentic-workflows<span>/playbook</span></a>
+<nav class="pages" aria-label="Сторінки"><a href="index.html">Огляд</a><a href="workflows.html" aria-current="page">4 workflow</a><a href="steps.html">Кроки 0-4</a><a href="30-days.html">30 днів</a><a href="buy.html">Плани і доступ</a><a href="templates.html">Шаблони</a><a href="threats.html">Модель загроз</a></nav>
+</header>
+<div class="shell">
+<aside class="side" aria-label="На цій сторінці">
+<div class="side-h">На сторінці</div>
+<nav class="toc"><a class="l2" href="#wf-feature">Нова фіча</a><a class="l2" href="#wf-bug">Баг та інцидент</a><a class="l2" href="#wf-release">Реліз</a><a class="l2" href="#wf-legacy">Рефакторинг або легасі</a><a class="l2" href="#wf-own">Свій workflow за тим самим форматом</a></nav>
+<div class="tools"><button type="button" data-print>Друк</button></div>
+</aside>
+<main id="main">
+<div class="ph">
+<h1>4 workflow</h1>
+<p class="lead">Чотири процеси від входу до результату: хто що робить, які файли й команди на кожному кроці і де робота зупиняється до рішення людини. Під кожною діаграмою таблиця тих самих кроків і текст для <code>AGENTS.md</code>.</p>
 </div>
-<div class="note rule"><b>Правило</b>Спершу специфікація, потім код. Агент іде за документом, який людина вже перевірила. Прочитати сторінку специфікації дешевше, ніж дві тисячі рядків коду.</div><figure class="diagram" style="--ar:832 / 430;--minw:720px">
-<iframe src="workflows/feature.html?embed=1&amp;theme=light" title="Нова фіча: від специфікації до PR" loading="lazy"></iframe>
-<div class="static"><img src="workflows/feature.svg" alt="Нова фіча: від специфікації до PR"></div>
-<figcaption><span>Archify, workflow зі смугами «Людина» і «Агент». Фіолетове робить агент, блакитне вирішує людина.</span>
-<a href="workflows/feature.html?theme=light" target="_blank" rel="noopener">Відкрити інтерактивну ↗</a></figcaption>
-</figure><h4>Крок за кроком</h4><ol class="steps"><li><span class="tag agent">агент</span><span>Пише специфікацію: що хочемо отримати. Питання ставить тут, до коду.</span></li><li><span class="tag human">людина</span><span>Читає специфікацію і каже «ок». Без «ок» агент далі не йде.</span></li><li><span class="tag agent">агент</span><span>Робить дизайн: архітектура, модель даних, API.</span></li><li><span class="tag human">людина</span><span>Читає дизайн і каже «ок».</span></li><li><span class="tag agent">агент</span><span>Розписує задачі та план тестів. Критерії приймання зі специфікації стають тестами.</span></li><li><span class="tag human">людина</span><span>Дивиться список задач і каже «ок».</span></li><li><span class="tag agent">агент</span><span>Пише код через TDD: спершу тест, що падає, потім код.</span></li><li><span class="tag agent">агент</span><span>Робить ревʼю зміни і готує PR та changelog.</span></li><li><span class="tag human">людина</span><span>Ревʼюїть PR, каже «ок» і мерджить.</span></li></ol><h4>Готові інструменти з тією самою схемою</h4><ul class="tools">
-<li><b><a href="https://github.github.com/spec-kit/" target="_blank" rel="noopener">GitHub Spec Kit</a></b> · команди specify, plan, tasks, implement</li>
-<li><b><a href="https://kiro.dev/docs/specs/" target="_blank" rel="noopener">Kiro</a></b> · requirements.md, design.md, tasks.md на кожну фічу</li>
-<li><b>BMAD Method</b> · агенти з ролями: аналітик, продакт, архітектор, розробник</li>
-<li><b>OpenSpec</b> · окрема папка на кожну зміну, зроблений під живі проєкти</li>
-<li><b>Superpowers</b> · скіли: брейншторм, план, виконання субагентами, TDD</li>
-<li><b><a href="https://github.com/genkovich/sdd" target="_blank" rel="noopener">github.com/genkovich/sdd</a></b> · мій плагін, можна взяти шаблоном і викинути зайве</li>
-</ul>
-<p class="muted small" style="margin-top:12px">Процес під інструмент не міняйте. Візьміть той, що ляже на ваш процес і на агента, з яким команда вже працює.</p>
-</article></div></section><section id="bug"><div class="wrap"><article class="card wf">
-<div class="wf-head"><span class="wf-num">02</span><h2>Баг та інцидент</h2></div>
-<div class="board">
-<div class="b1"><div class="q">Від задачі до результату</div><p>Алерт або тікет на вході. На виході змерджений фікс або відкат.</p></div>
-<div class="b2"><div class="q">Що робить агент</div><p>Шукає першопричину, відтворює баг тестом, що падає, лагодить до зеленого, готує PR.</p></div>
-<div class="b3"><div class="q">Де рішення за людиною</div><p>Що дати агенту в контекст. Мерджити фікс чи відкотити.</p></div>
+<div class="tw"><table class=""><thead><tr><th>Workflow</th><th>Вхід</th><th>Вихід</th><th>Гейти людини</th></tr></thead><tbody><tr><td><a href="#wf-feature">Нова фіча</a></td><td>ідея або задача</td><td>PR на кожну підзадачу</td><td>spec, plan, tasks, merge</td></tr><tr><td><a href="#wf-bug">Баг та інцидент</a></td><td>алерт або тікет</td><td>злитий фікс або відкат</td><td>відкат, першопричина, merge</td></tr><tr><td><a href="#wf-release">Реліз</a></td><td>тег і список змін</td><td>реліз у проді з текстами</td><td>тексти, деплой, відкат або фікс</td></tr><tr><td><a href="#wf-legacy">Рефакторинг або легасі</a></td><td>старий модуль</td><td>зміни за планом під тестами</td><td>докази, план, merge</td></tr></tbody></table></div>
+<p>На діаграмах чорна плашка це рішення людини, зелена рамка це автоматичний гейт. Номери на діаграмі збігаються з номерами в таблиці під нею. Гейти репозиторію (ruleset, CODEOWNERS, required checks) налаштовуються один раз на <a href="steps.html#s2-gates">кроці 2</a>.</p>
+<h2 id="wf-feature"><a class="anc" href="#wf-feature" aria-label="Посилання на розділ">#</a>Нова фіча</h2><p class="sub">Спершу документ, який перевірила людина, потім код. Сторінку специфікації прочитати швидше, ніж дві тисячі рядків diff.</p>
+<figure class="dgf" id="dg-feature"><figcaption><b>нова фіча: специфікація → план → задачі → код</b><div class="dg-key"><span><i class="k-h"></i>гейт людини</span><span><i class="k-a"></i>автоматичний гейт</span><span><i class="k-r"></i>відповідь / результат</span><span><i class="k-e"></i>збій або відкат</span></div></figcaption><div class="dg-scroll" tabindex="0"><svg class="dg seq" id="dg-feature-svg" viewBox="0 0 954 700" width="954" height="700" role="img" aria-labelledby="dg-feature-ttl" xmlns="http://www.w3.org/2000/svg">
+<title id="dg-feature-ttl">нова фіча: специфікація → план → задачі → код</title>
+<defs><marker id="dg-feature-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ah"/></marker><marker id="dg-feature-ahe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ah err"/></marker></defs>
+<rect x="240.0" y="382.0" width="692.0" height="238.0" class="fr"/>
+<path d="M240.0 382.0h40.6v10l-6 6H240.0z" class="fr-tab"/>
+<text x="246.0" y="393.5" class="fr-k" text-anchor="start">loop</text>
+<text x="288.6" y="393.5" class="fr-l" text-anchor="start">[на кожну підзадачу з tasks.md]</text>
+<line x1="146.0" y1="58" x2="146.0" y2="696" class="life"/>
+<rect x="66.0" y="12" width="160" height="46" class="ln ln-human"/>
+<rect x="66.0" y="12" width="160" height="3" class="lnb lnb-human"/>
+<text x="146.0" y="33.0" class="ln-t" text-anchor="middle">Людина</text>
+<text x="146.0" y="48.0" class="ln-s" text-anchor="middle">власник задачі</text>
+<line x1="322.0" y1="58" x2="322.0" y2="696" class="life"/>
+<rect x="242.0" y="12" width="160" height="46" class="ln ln-agent"/>
+<rect x="242.0" y="12" width="160" height="3" class="lnb lnb-agent"/>
+<text x="322.0" y="33.0" class="ln-t" text-anchor="middle">Агент</text>
+<text x="322.0" y="48.0" class="ln-s" text-anchor="middle">локально, свій worktree</text>
+<line x1="498.0" y1="58" x2="498.0" y2="696" class="life"/>
+<rect x="418.0" y="12" width="160" height="46" class="ln ln-sys"/>
+<rect x="418.0" y="12" width="160" height="3" class="lnb lnb-sys"/>
+<text x="498.0" y="33.0" class="ln-t" text-anchor="middle">GitHub</text>
+<text x="498.0" y="48.0" class="ln-s" text-anchor="middle">PR, ruleset main</text>
+<line x1="674.0" y1="58" x2="674.0" y2="696" class="life"/>
+<rect x="594.0" y="12" width="160" height="46" class="ln ln-sys"/>
+<rect x="594.0" y="12" width="160" height="3" class="lnb lnb-sys"/>
+<text x="674.0" y="33.0" class="ln-t" text-anchor="middle">CI</text>
+<text x="674.0" y="48.0" class="ln-s" text-anchor="middle">GitHub Actions</text>
+<line x1="850.0" y1="58" x2="850.0" y2="696" class="life"/>
+<rect x="770.0" y="12" width="160" height="46" class="ln ln-sys"/>
+<rect x="770.0" y="12" width="160" height="3" class="lnb lnb-sys"/>
+<text x="850.0" y="33.0" class="ln-t" text-anchor="middle">AI-ревʼюер</text>
+<text x="850.0" y="48.0" class="ln-s" text-anchor="middle">Comment review</text>
+<line x1="166.0" y1="88.0" x2="320.0" y2="88.0" class="ar" marker-end="url(#dg-feature-ah)"/>
+<circle cx="156.0" cy="88.0" r="9" class="bdg "/><text x="156.0" y="91.6" class="bdg-t" text-anchor="middle">1</text>
+<rect x="169.0" y="69.0" width="161.0" height="15" class="bg"/>
+<text x="249.5" y="80.5" class="mg" text-anchor="middle">/speckit-specify &lt;ідея&gt;</text>
+<rect x="159.9" y="92.0" width="179.2" height="14" class="bg"/>
+<text x="249.5" y="103.0" class="nt" text-anchor="middle">агент ставить питання до коду</text>
+<line x1="342.0" y1="138.0" x2="496.0" y2="138.0" class="ar" marker-end="url(#dg-feature-ah)"/>
+<circle cx="332.0" cy="138.0" r="9" class="bdg "/><text x="332.0" y="141.6" class="bdg-t" text-anchor="middle">2</text>
+<rect x="349.5" y="119.0" width="141.0" height="15" class="bg"/>
+<text x="420.0" y="130.5" class="mg" text-anchor="middle">gh pr create --draft</text>
+<rect x="351.3" y="142.0" width="137.4" height="14" class="bg"/>
+<text x="420.0" y="153.0" class="nt" text-anchor="middle">гілка spec/NNN-feature</text>
+<rect x="58.5" y="175.0" width="175.0" height="26" class="gate gate-human"/>
+<text x="146.0" y="192.0" class="gate-t gate-t-human" text-anchor="middle">ЛЮДИНА  approve spec.md</text>
+<circle cx="45.5" cy="188.0" r="9" class="bdg bdg-g"/><text x="45.5" y="191.6" class="bdg-t" text-anchor="middle">3</text>
+<circle cx="302.0" cy="230.0" r="9" class="bdg "/><text x="302.0" y="233.6" class="bdg-t" text-anchor="middle">4</text>
+<rect x="317.0" y="218.0" width="10" height="24" class="act"/>
+<rect x="332.0" y="219.0" width="242.8" height="15" class="bg"/>
+<text x="336.0" y="230.0" class="mg" text-anchor="start">/speckit-plan → plan.md, contracts/</text>
+<rect x="58.5" y="259.0" width="175.0" height="26" class="gate gate-human"/>
+<text x="146.0" y="276.0" class="gate-t gate-t-human" text-anchor="middle">ЛЮДИНА  approve plan.md</text>
+<circle cx="45.5" cy="272.0" r="9" class="bdg bdg-g"/><text x="45.5" y="275.6" class="bdg-t" text-anchor="middle">5</text>
+<circle cx="302.0" cy="314.0" r="9" class="bdg "/><text x="302.0" y="317.6" class="bdg-t" text-anchor="middle">6</text>
+<rect x="317.0" y="302.0" width="10" height="24" class="act"/>
+<rect x="332.0" y="303.0" width="176.2" height="15" class="bg"/>
+<text x="336.0" y="314.0" class="mg" text-anchor="start">/speckit-tasks → tasks.md</text>
+<rect x="28.6" y="343.0" width="234.8" height="26" class="gate gate-human"/>
+<text x="146.0" y="360.0" class="gate-t gate-t-human" text-anchor="middle">ЛЮДИНА  approve tasks.md + merge</text>
+<circle cx="15.6" cy="356.0" r="9" class="bdg bdg-g"/><text x="15.6" y="359.6" class="bdg-t" text-anchor="middle">7</text>
+<circle cx="302.0" cy="422.0" r="9" class="bdg "/><text x="302.0" y="425.6" class="bdg-t" text-anchor="middle">8</text>
+<rect x="317.0" y="410.0" width="10" height="24" class="act"/>
+<rect x="332.0" y="411.0" width="216.2" height="15" class="bg"/>
+<text x="336.0" y="422.0" class="mg" text-anchor="start">test (red) → code → make verify</text>
+<rect x="332.0" y="426.0" width="209.0" height="14" class="bg"/>
+<text x="336.0" y="437.0" class="nt" text-anchor="start">/speckit-implement, одна підзадача</text>
+<line x1="342.0" y1="472.0" x2="496.0" y2="472.0" class="ar" marker-end="url(#dg-feature-ah)"/>
+<circle cx="332.0" cy="472.0" r="9" class="bdg "/><text x="332.0" y="475.6" class="bdg-t" text-anchor="middle">9</text>
+<rect x="345.0" y="453.0" width="187.6" height="15" class="bg"/>
+<text x="438.8" y="464.5" class="mg" text-anchor="middle">gh pr create --draft --fill</text>
+<line x1="518.0" y1="514.0" x2="672.0" y2="514.0" class="ar" marker-end="url(#dg-feature-ah)"/>
+<circle cx="508.0" cy="514.0" r="9" class="bdg "/><text x="508.0" y="517.6" class="bdg-t" text-anchor="middle">10</text>
+<rect x="521.0" y="495.0" width="240.8" height="15" class="bg"/>
+<text x="641.4" y="506.5" class="mg" text-anchor="middle">lint test build secret-scan pr-size</text>
+<rect x="417.2" y="543.0" width="161.7" height="26" class="gate gate-auto"/>
+<text x="498.0" y="560.0" class="gate-t gate-t-auto" text-anchor="middle">AUTO  required checks</text>
+<circle cx="404.2" cy="556.0" r="9" class="bdg "/><text x="404.2" y="559.6" class="bdg-t" text-anchor="middle">11</text>
+<line x1="830.0" y1="598.0" x2="500.0" y2="598.0" class="ar ret" marker-end="url(#dg-feature-ah)"/>
+<circle cx="840.0" cy="598.0" r="9" class="bdg "/><text x="840.0" y="601.6" class="bdg-t" text-anchor="middle">12</text>
+<rect x="610.1" y="579.0" width="107.8" height="15" class="bg"/>
+<text x="664.0" y="590.5" class="mg" text-anchor="middle">inline comments</text>
+<rect x="58.5" y="639.0" width="175.0" height="26" class="gate gate-human"/>
+<text x="146.0" y="656.0" class="gate-t gate-t-human" text-anchor="middle">ЛЮДИНА  approve + merge</text>
+<circle cx="45.5" cy="652.0" r="9" class="bdg bdg-g"/><text x="45.5" y="655.6" class="bdg-t" text-anchor="middle">13</text>
+</svg></div></figure><div class="tw"><table class="steps"><thead><tr><th>#</th><th>Хто</th><th>Що робить</th><th>Вхід</th><th>Вихід</th><th>Гейт</th></tr></thead><tbody><tr><td class="n">1</td><td>Людина</td><td>Описує, що треба отримати, і відповідає на питання агента</td><td>ідея, обмеження</td><td><code>specs/NNN-feature/spec.md</code></td><td></td></tr><tr><td class="n">2</td><td>Агент</td><td>Відкриває PR тільки з документом, без коду</td><td><code>spec.md</code></td><td>docs-PR</td><td></td></tr><tr><td class="n">3</td><td>Людина</td><td>Читає специфікацію, перевіряє критерії приймання</td><td>docs-PR</td><td>approve на коміті</td><td><span class="g g-h">людина</span> без approve агент не переходить до плану</td></tr><tr><td class="n">4</td><td>Агент</td><td>Пише технічний план: модель даних, контракти, ризики</td><td><code>spec.md</code>, <code>AGENTS.md</code></td><td><code>plan.md</code>, <code>data-model.md</code>, <code>contracts/</code></td><td></td></tr><tr><td class="n">5</td><td>Людина</td><td>Перевіряє архітектурні рішення і контракти</td><td>новий коміт у docs-PR</td><td>approve</td><td><span class="g g-h">людина</span> попередній approve знято новим комітом</td></tr><tr><td class="n">6</td><td>Агент</td><td>Розбиває план на підзадачі з командою перевірки в кожній</td><td><code>plan.md</code></td><td><code>tasks.md</code></td><td></td></tr><tr><td class="n">7</td><td>Людина</td><td>Перевіряє розмір і порядок підзадач, зливає docs-PR</td><td><code>tasks.md</code></td><td>документи в <code>main</code></td><td><span class="g g-h">людина</span> код починається тільки після merge</td></tr><tr><td class="n">8</td><td>Агент</td><td>Пише тест, що падає, окремим комітом, потім код до зеленого</td><td>підзадача з <code>tasks.md</code></td><td>2+ коміти в гілці</td><td>хук з лінтером після кожної правки</td></tr><tr><td class="n">9</td><td>Агент</td><td>Відкриває PR на одну підзадачу</td><td>гілка</td><td>draft PR</td><td></td></tr><tr><td class="n">10</td><td>GitHub</td><td>Запускає перевірки на кожен push</td><td>код PR</td><td>статуси</td><td></td></tr><tr><td class="n">11</td><td>GitHub</td><td>Ruleset блокує merge до зелених чеків</td><td>статуси</td><td>PR можна ревʼюїти</td><td><span class="g g-a">auto</span> <code>required_status_checks</code></td></tr><tr><td class="n">12</td><td>AI-ревʼюер</td><td>Тріаж: куди людині дивитись найперше</td><td>diff, <code>spec.md</code></td><td>коментарі</td><td>не блокує</td></tr><tr><td class="n">13</td><td>Людина (не автор)</td><td>Звіряє зміну з критеріями приймання і зливає</td><td>PR, тріаж</td><td>коміт у <code>main</code></td><td><span class="g g-h">людина</span> CODEOWNERS, <code>require_last_push_approval</code></td></tr></tbody></table></div>
+<h3 id="wf-feature-tools"><a class="anc" href="#wf-feature-tools" aria-label="Посилання на розділ">#</a>Чим це запускається</h3>
+<div class="tw"><table class=""><thead><tr><th>Інструмент</th><th>Встановлення</th><th>Команди</th><th>Що лягає в репозиторій</th></tr></thead><tbody><tr><td>GitHub Spec Kit <sup class="ref"><a href="#ref-1" title="https://github.com/github/spec-kit">1</a></sup></td><td><code>uv tool install specify-cli</code>, далі <code>specify init &lt;project&gt; --integration copilot</code></td><td><code>/speckit-specify</code>, <code>/speckit-clarify</code>, <code>/speckit-plan</code>, <code>/speckit-tasks</code>, <code>/speckit-analyze</code>, <code>/speckit-implement</code>; у Codex те саме через <code>$speckit-...</code></td><td><code>specs/NNN-feature/spec.md</code>, <code>plan.md</code>, <code>data-model.md</code>, <code>contracts/</code>, <code>tasks.md</code></td></tr><tr><td>Kiro <sup class="ref"><a href="#ref-2" title="https://kiro.dev/docs/specs/">2</a></sup></td><td>вбудовано в IDE</td><td>режим Specs</td><td><code>.kiro/specs/&lt;feature&gt;/requirements.md</code>, <code>design.md</code>, <code>tasks.md</code></td></tr><tr><td>OpenSpec <sup class="ref"><a href="#ref-3" title="https://github.com/Fission-AI/OpenSpec">3</a></sup></td><td><code>npm install -g @fission-ai/openspec@latest</code>, далі <code>openspec init</code></td><td><code>/openspec-propose &lt;зміна&gt;</code>, <code>/openspec-apply-change</code>, <code>/openspec-archive-change</code></td><td><code>openspec/changes/&lt;зміна&gt;/proposal.md</code>, <code>specs/</code>, <code>design.md</code>, <code>tasks.md</code></td></tr><tr><td>genkovich/sdd <sup class="ref"><a href="#ref-4" title="https://github.com/genkovich/sdd">4</a></sup></td><td>плагін для Claude Code</td><td><code>/sdd:specify</code>, <code>/sdd:design</code>, <code>/sdd:tasks</code>, <code>/sdd:implement</code>, <code>/sdd:review</code></td><td><code>docs/features/&lt;slug&gt;/spec.md</code>, <code>sad.md</code>, <code>tasks.json</code></td></tr></tbody></table></div>
+<p>BMAD Method і Superpowers з ефіру побудовані за тією самою послідовністю фаз. Беріть той інструмент, який лягає на ваш процес і на агента, з яким команда вже працює.</p>
+<figure class="code"><figcaption><span class="lang">md</span><span class="file">AGENTS.md: фрагмент для цього workflow</span><button class="copy" type="button" aria-label="Копіювати код">copy</button></figcaption><pre tabindex="0"><code data-lang="md"><span class="h">## Нова фіча</span>
+- Без злитого `specs/&lt;feature&gt;/tasks.md` код фічі не пиши. Якщо його немає, запропонуй почати зі специфікації.
+- Питання став на етапі специфікації. У коді не домислюй: якщо критерію приймання немає, зупинись і спитай.
+- Одна підзадача з `tasks.md` = одна гілка = один PR до 400 змінених рядків.
+- Спершу коміт з тестом, який падає, потім коміт з кодом. У PR дай посилання на обидва.
+- Перед `gh pr create` запусти `make verify`. Червоний PR не відкривай.</code></pre></figure>
+<p><b>Перевірка.</b> <code>git log --oneline -- specs/</code> показує, що коміт зі <code>spec.md</code> старший за перший коміт з кодом фічі. У кожному PR є коміт, на якому job <code>test</code> червоний, і наступний, на якому зелений.</p>
+<h2 id="wf-bug"><a class="anc" href="#wf-bug" aria-label="Посилання на розділ">#</a>Баг та інцидент</h2><p class="sub">Правило одне: без знайденої першопричини жодного фікса. Якщо прод лежить, спершу відкат, розслідування потім.</p>
+<figure class="dgf" id="dg-bug"><figcaption><b>баг та інцидент: відкат → першопричина → тест → фікс</b><div class="dg-key"><span><i class="k-h"></i>гейт людини</span><span><i class="k-a"></i>автоматичний гейт</span><span><i class="k-r"></i>відповідь / результат</span><span><i class="k-e"></i>збій або відкат</span></div></figcaption><div class="dg-scroll" tabindex="0"><svg class="dg seq" id="dg-bug-svg" viewBox="0 0 954 726" width="954" height="726" role="img" aria-labelledby="dg-bug-ttl" xmlns="http://www.w3.org/2000/svg">
+<title id="dg-bug-ttl">баг та інцидент: відкат → першопричина → тест → фікс</title>
+<defs><marker id="dg-bug-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ah"/></marker><marker id="dg-bug-ahe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ah err"/></marker></defs>
+<rect x="8.0" y="114.0" width="924.0" height="70.0" class="fr"/>
+<path d="M8.0 114.0h34.0v10l-6 6H8.0z" class="fr-tab"/>
+<text x="14.0" y="125.5" class="fr-k" text-anchor="start">opt</text>
+<text x="50.0" y="125.5" class="fr-l" text-anchor="start">[прод лежить або SLO горить]</text>
+<rect x="240.0" y="342.0" width="516.0" height="170.0" class="fr"/>
+<path d="M240.0 342.0h40.6v10l-6 6H240.0z" class="fr-tab"/>
+<text x="246.0" y="353.5" class="fr-k" text-anchor="start">loop</text>
+<text x="288.6" y="353.5" class="fr-l" text-anchor="start">[до зеленого, максимум 2 прогони CI]</text>
+<line x1="146.0" y1="58" x2="146.0" y2="722" class="life"/>
+<rect x="66.0" y="12" width="160" height="46" class="ln ln-human"/>
+<rect x="66.0" y="12" width="160" height="3" class="lnb lnb-human"/>
+<text x="146.0" y="33.0" class="ln-t" text-anchor="middle">Людина</text>
+<text x="146.0" y="48.0" class="ln-s" text-anchor="middle">on-call</text>
+<line x1="322.0" y1="58" x2="322.0" y2="722" class="life"/>
+<rect x="242.0" y="12" width="160" height="46" class="ln ln-agent"/>
+<rect x="242.0" y="12" width="160" height="3" class="lnb lnb-agent"/>
+<text x="322.0" y="33.0" class="ln-t" text-anchor="middle">Агент</text>
+<text x="322.0" y="48.0" class="ln-s" text-anchor="middle">локально, свій worktree</text>
+<line x1="498.0" y1="58" x2="498.0" y2="722" class="life"/>
+<rect x="418.0" y="12" width="160" height="46" class="ln ln-sys"/>
+<rect x="418.0" y="12" width="160" height="3" class="lnb lnb-sys"/>
+<text x="498.0" y="33.0" class="ln-t" text-anchor="middle">GitHub</text>
+<text x="498.0" y="48.0" class="ln-s" text-anchor="middle">PR, ruleset main</text>
+<line x1="674.0" y1="58" x2="674.0" y2="722" class="life"/>
+<rect x="594.0" y="12" width="160" height="46" class="ln ln-sys"/>
+<rect x="594.0" y="12" width="160" height="3" class="lnb lnb-sys"/>
+<text x="674.0" y="33.0" class="ln-t" text-anchor="middle">CI</text>
+<text x="674.0" y="48.0" class="ln-s" text-anchor="middle">GitHub Actions</text>
+<line x1="850.0" y1="58" x2="850.0" y2="722" class="life"/>
+<rect x="770.0" y="12" width="160" height="46" class="ln ln-sys"/>
+<rect x="770.0" y="12" width="160" height="3" class="lnb lnb-sys"/>
+<text x="850.0" y="33.0" class="ln-t" text-anchor="middle">Прод</text>
+<text x="850.0" y="48.0" class="ln-s" text-anchor="middle">деплой, моніторинг</text>
+<line x1="830.0" y1="88.0" x2="148.0" y2="88.0" class="ar err" marker-end="url(#dg-bug-ahe)"/>
+<circle cx="840.0" cy="88.0" r="9" class="bdg "/><text x="840.0" y="91.6" class="bdg-t" text-anchor="middle">1</text>
+<rect x="434.1" y="69.0" width="107.8" height="15" class="bg"/>
+<text x="488.0" y="80.5" class="mg err" text-anchor="middle">alert: SLO burn</text>
+<line x1="166.0" y1="154.0" x2="848.0" y2="154.0" class="ar err" marker-end="url(#dg-bug-ahe)"/>
+<circle cx="156.0" cy="154.0" r="9" class="bdg "/><text x="156.0" y="157.6" class="bdg-t" text-anchor="middle">2</text>
+<rect x="440.8" y="135.0" width="134.4" height="15" class="bg"/>
+<text x="508.0" y="146.5" class="mg err" text-anchor="middle">redeploy &lt;prev-tag&gt;</text>
+<rect x="454.2" y="158.0" width="107.5" height="14" class="bg"/>
+<text x="508.0" y="169.0" class="nt" text-anchor="middle">без розслідування</text>
+<line x1="166.0" y1="216.0" x2="320.0" y2="216.0" class="ar" marker-end="url(#dg-bug-ah)"/>
+<circle cx="156.0" cy="216.0" r="9" class="bdg "/><text x="156.0" y="219.6" class="bdg-t" text-anchor="middle">3</text>
+<rect x="169.0" y="197.0" width="194.2" height="15" class="bg"/>
+<text x="266.1" y="208.5" class="mg" text-anchor="middle">incident.log + src/&lt;module&gt;/</text>
+<rect x="167.6" y="220.0" width="197.1" height="14" class="bg"/>
+<text x="266.1" y="231.0" class="nt" text-anchor="middle">тільки цей інцидент і цей модуль</text>
+<circle cx="302.0" cy="266.0" r="9" class="bdg "/><text x="302.0" y="269.6" class="bdg-t" text-anchor="middle">4</text>
+<rect x="317.0" y="254.0" width="10" height="24" class="act"/>
+<rect x="332.0" y="255.0" width="149.7" height="15" class="bg"/>
+<text x="336.0" y="266.0" class="mg" text-anchor="start">docs/incidents/NNN.md</text>
+<rect x="332.0" y="270.0" width="83.6" height="14" class="bg"/>
+<text x="336.0" y="281.0" class="nt" text-anchor="start">коду не чіпає</text>
+<rect x="48.5" y="303.0" width="194.9" height="26" class="gate gate-human"/>
+<text x="146.0" y="320.0" class="gate-t gate-t-human" text-anchor="middle">ЛЮДИНА  confirm root cause</text>
+<circle cx="35.5" cy="316.0" r="9" class="bdg bdg-g"/><text x="35.5" y="319.6" class="bdg-t" text-anchor="middle">5</text>
+<line x1="342.0" y1="382.0" x2="496.0" y2="382.0" class="ar" marker-end="url(#dg-bug-ah)"/>
+<circle cx="332.0" cy="382.0" r="9" class="bdg "/><text x="332.0" y="385.6" class="bdg-t" text-anchor="middle">6</text>
+<rect x="352.8" y="363.0" width="134.4" height="15" class="bg"/>
+<text x="420.0" y="374.5" class="mg" text-anchor="middle">git push: test only</text>
+<rect x="396.1" y="386.0" width="47.8" height="14" class="bg"/>
+<text x="420.0" y="397.0" class="nt" text-anchor="middle">коміт 1</text>
+<line x1="654.0" y1="432.0" x2="324.0" y2="432.0" class="ar err" marker-end="url(#dg-bug-ahe)"/>
+<circle cx="664.0" cy="432.0" r="9" class="bdg "/><text x="664.0" y="435.6" class="bdg-t" text-anchor="middle">7</text>
+<rect x="444.1" y="413.0" width="87.8" height="15" class="bg"/>
+<text x="488.0" y="424.5" class="mg err" text-anchor="middle">test: FAILED</text>
+<rect x="383.5" y="436.0" width="209.0" height="14" class="bg"/>
+<text x="488.0" y="447.0" class="nt" text-anchor="middle">доказ, що тест ловить саме цей баг</text>
+<line x1="342.0" y1="482.0" x2="496.0" y2="482.0" class="ar" marker-end="url(#dg-bug-ah)"/>
+<circle cx="332.0" cy="482.0" r="9" class="bdg "/><text x="332.0" y="485.6" class="bdg-t" text-anchor="middle">8</text>
+<rect x="372.8" y="463.0" width="94.5" height="15" class="bg"/>
+<text x="420.0" y="474.5" class="mg" text-anchor="middle">git push: fix</text>
+<rect x="333.4" y="486.0" width="173.2" height="14" class="bg"/>
+<text x="420.0" y="497.0" class="nt" text-anchor="middle">коміт 2, make verify зелений</text>
+<rect x="417.2" y="531.0" width="161.7" height="26" class="gate gate-auto"/>
+<text x="498.0" y="548.0" class="gate-t gate-t-auto" text-anchor="middle">AUTO  required checks</text>
+<circle cx="404.2" cy="544.0" r="9" class="bdg "/><text x="404.2" y="547.6" class="bdg-t" text-anchor="middle">9</text>
+<rect x="55.2" y="573.0" width="181.6" height="26" class="gate gate-human"/>
+<text x="146.0" y="590.0" class="gate-t gate-t-human" text-anchor="middle">ЛЮДИНА  merge або revert</text>
+<circle cx="42.2" cy="586.0" r="9" class="bdg bdg-g"/><text x="42.2" y="589.6" class="bdg-t" text-anchor="middle">10</text>
+<line x1="518.0" y1="628.0" x2="848.0" y2="628.0" class="ar" marker-end="url(#dg-bug-ah)"/>
+<circle cx="508.0" cy="628.0" r="9" class="bdg "/><text x="508.0" y="631.6" class="bdg-t" text-anchor="middle">11</text>
+<rect x="660.0" y="609.0" width="47.9" height="15" class="bg"/>
+<text x="684.0" y="620.5" class="mg" text-anchor="middle">deploy</text>
+<rect x="612.3" y="632.0" width="143.3" height="14" class="bg"/>
+<text x="684.0" y="643.0" class="nt" text-anchor="middle">environment: production</text>
+<line x1="830.0" y1="678.0" x2="148.0" y2="678.0" class="ar ret" marker-end="url(#dg-bug-ah)"/>
+<circle cx="840.0" cy="678.0" r="9" class="bdg "/><text x="840.0" y="681.6" class="bdg-t" text-anchor="middle">12</text>
+<rect x="417.5" y="659.0" width="141.0" height="15" class="bg"/>
+<text x="488.0" y="670.5" class="mg" text-anchor="middle">метрика в нормі N хв</text>
+</svg></div></figure><div class="tw"><table class="steps"><thead><tr><th>#</th><th>Хто</th><th>Що робить</th><th>Вхід</th><th>Вихід</th><th>Гейт</th></tr></thead><tbody><tr><td class="n">1</td><td>Прод</td><td>Моніторинг піднімає чергового</td><td>поріг алерта</td><td>інцидент у трекері</td><td></td></tr><tr><td class="n">2</td><td>Людина</td><td>Відкочує на попередній реліз</td><td>тег попереднього релізу</td><td>прод працює</td><td>рішення чергового, записане в runbook</td></tr><tr><td class="n">3</td><td>Людина</td><td>Дає агенту вирізку логів і шлях до модуля</td><td>логи за trace id або проміжком часу</td><td>сесія агента в plan mode</td><td></td></tr><tr><td class="n">4</td><td>Агент</td><td>Шукає першопричину, записує ланцюжок з посиланнями <code>path:line</code></td><td>логи, код модуля, <code>git log</code></td><td>опис першопричини</td><td></td></tr><tr><td class="n">5</td><td>Людина</td><td>Перевіряє, що причина пояснює симптом</td><td><code>docs/incidents/NNN.md</code></td><td>дозвіл лагодити</td><td><span class="g g-h">людина</span> без підтвердженої причини фікс не починається</td></tr><tr><td class="n">6</td><td>Агент</td><td>Додає тест, який відтворює баг</td><td>першопричина</td><td>коміт з тестом</td><td></td></tr><tr><td class="n">7</td><td>CI</td><td>CI показує червоний <code>test</code> на коміті без фікса</td><td>коміт 1</td><td>посилання на червоний run</td><td></td></tr><tr><td class="n">8</td><td>Агент</td><td>Править код, поки той самий тест не пройде</td><td>червоний тест</td><td>коміт з фіксом, PR</td><td></td></tr><tr><td class="n">9</td><td>GitHub</td><td>Усі чеки зелені на останньому коміті</td><td>статуси</td><td>PR можна ревʼюїти</td><td><span class="g g-a">auto</span> <code>required_status_checks</code></td></tr><tr><td class="n">10</td><td>Людина</td><td>Зливає фікс. Якщо фікс ризиковий, лишає відкат і планує окрему задачу</td><td>PR: причина, червоний run, зелений run</td><td>рішення</td><td><span class="g g-h">людина</span> CODEOWNERS модуля</td></tr><tr><td class="n">11</td><td>GitHub</td><td>Викочує фікс так само, як звичайний реліз</td><td><code>main</code></td><td>реліз</td><td></td></tr><tr><td class="n">12</td><td>Прод</td><td>Черговий закриває інцидент після вікна спостереження</td><td>дашборд</td><td>інцидент закрито, постмортем</td><td></td></tr></tbody></table></div>
+<p><b>Контекст.</b> Давайте агенту тільки логи цього інциденту і модуль, де впало. Що довший вхід, то гірша відповідь: так поводяться всі 18 моделей у дослідженні Chroma <sup class="ref"><a href="#ref-5" title="https://research.trychroma.com/context-rot">5</a></sup>.</p>
+<figure class="code"><figcaption><span class="lang">bash</span><span class="file">вирізка логів під інцидент: приклад для JSON-логів, підставте своє джерело</span><button class="copy" type="button" aria-label="Копіювати код">copy</button></figcaption><pre tabindex="0"><code data-lang="bash"><span class="p">$ </span>jq -c <span class="s">'select(.trace_id == "4bf92f3577b34da6")'</span> app.log &gt; incident.log
+<span class="p">$ </span>wc -l incident.log        <span class="c"># має вийти кілька сотень рядків</span>
+<span class="p">$ </span>claude --permission-mode plan <span class="s">"Знайди першопричину. Логи: incident.log. Модуль: src/billing/. Код не змінюй."</span></code></pre></figure>
+<figure class="code"><figcaption><span class="lang">md</span><span class="file">AGENTS.md: фрагмент для цього workflow</span><button class="copy" type="button" aria-label="Копіювати код">copy</button></figcaption><pre tabindex="0"><code data-lang="md"><span class="h">## Баг та інцидент</span>
+- Спершу першопричина в `docs/incidents/NNN.md`: симптом, ланцюжок викликів з `path:line`, чому тести це пропустили.
+- До підтвердження причини людиною код не змінюй.
+- Перший коміт: тільки тест, який відтворює баг і падає. Другий коміт: фікс.
+- Не лагодь нічого поза причиною інциденту. Знайшов суміжну проблему: запиши в `docs/incidents/NNN.md` розділ «Суміжне».
+- Рішення про відкат і про merge ухвалює черговий. Сам не відкочуй і не зливай.</code></pre></figure>
+<figure class="code"><figcaption><span class="lang">md</span><span class="file">.github/pull_request_template.md: додаткові поля для фікса</span><button class="copy" type="button" aria-label="Копіювати код">copy</button></figcaption><pre tabindex="0"><code data-lang="md"><span class="h">## Першопричина</span>
+<span class="c">&lt;!-- посилання на docs/incidents/NNN.md --&gt;</span>
+<span class="h">## Доказ відтворення</span>
+<span class="c">&lt;!-- посилання на червоний run CI на коміті з тестом --&gt;</span>
+<span class="h">## Відкат</span>
+<span class="c">&lt;!-- як відкотити цю зміну: команда або тег --&gt;</span></code></pre></figure>
+<p><b>Відкат.</b> Запишіть у runbook одну команду і хто має право її виконати. Для merge-коміту в <code>main</code>: <code>git revert -m 1 &lt;sha&gt;</code> і PR; для релізів за тегами: повторний деплой попереднього тега.</p>
+<p><b>Перевірка.</b> У PR є посилання на run, де <code>test</code> червоний на коміті з тестом. Через 30 днів після інциденту той самий алерт не спрацьовував.</p>
+<h2 id="wf-release"><a class="anc" href="#wf-release" aria-label="Посилання на розділ">#</a>Реліз</h2><p class="sub">Агент готує тексти і стежить за релізом. Викатувати, відкочувати чи лагодити вирішують люди, і технічно агент у прод писати не може.</p>
+<figure class="dgf" id="dg-release"><figcaption><b>реліз: тексти → деплой → нагляд → рішення</b><div class="dg-key"><span><i class="k-h"></i>гейт людини</span><span><i class="k-a"></i>автоматичний гейт</span><span><i class="k-r"></i>відповідь / результат</span><span><i class="k-e"></i>збій або відкат</span></div></figcaption><div class="dg-scroll" tabindex="0"><svg class="dg seq" id="dg-release-svg" viewBox="0 0 954 722" width="954" height="722" role="img" aria-labelledby="dg-release-ttl" xmlns="http://www.w3.org/2000/svg">
+<title id="dg-release-ttl">реліз: тексти → деплой → нагляд → рішення</title>
+<defs><marker id="dg-release-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ah"/></marker><marker id="dg-release-ahe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ah err"/></marker></defs>
+<rect x="8.0" y="390.0" width="924.0" height="252.0" class="fr"/>
+<path d="M8.0 390.0h34.0v10l-6 6H8.0z" class="fr-tab"/>
+<text x="14.0" y="401.5" class="fr-k" text-anchor="start">alt</text>
+<text x="50.0" y="401.5" class="fr-l" text-anchor="start">[поріг перевищено]</text>
+<line x1="8.0" y1="584.0" x2="932.0" y2="584.0" class="fr-else"/>
+<text x="16.0" y="596.0" class="fr-l" text-anchor="start">[вікно спостереження минуло без відхилень]</text>
+<line x1="146.0" y1="58" x2="146.0" y2="718" class="life"/>
+<rect x="66.0" y="12" width="160" height="46" class="ln ln-human"/>
+<rect x="66.0" y="12" width="160" height="3" class="lnb lnb-human"/>
+<text x="146.0" y="33.0" class="ln-t" text-anchor="middle">Людина</text>
+<text x="146.0" y="48.0" class="ln-s" text-anchor="middle">власник релізу</text>
+<line x1="322.0" y1="58" x2="322.0" y2="718" class="life"/>
+<rect x="242.0" y="12" width="160" height="46" class="ln ln-agent"/>
+<rect x="242.0" y="12" width="160" height="3" class="lnb lnb-agent"/>
+<text x="322.0" y="33.0" class="ln-t" text-anchor="middle">Агент</text>
+<text x="322.0" y="48.0" class="ln-s" text-anchor="middle">локально, свій worktree</text>
+<line x1="498.0" y1="58" x2="498.0" y2="718" class="life"/>
+<rect x="418.0" y="12" width="160" height="46" class="ln ln-sys"/>
+<rect x="418.0" y="12" width="160" height="3" class="lnb lnb-sys"/>
+<text x="498.0" y="33.0" class="ln-t" text-anchor="middle">GitHub</text>
+<text x="498.0" y="48.0" class="ln-s" text-anchor="middle">PR, ruleset main</text>
+<line x1="674.0" y1="58" x2="674.0" y2="718" class="life"/>
+<rect x="594.0" y="12" width="160" height="46" class="ln ln-sys"/>
+<rect x="594.0" y="12" width="160" height="3" class="lnb lnb-sys"/>
+<text x="674.0" y="33.0" class="ln-t" text-anchor="middle">CI/CD</text>
+<text x="674.0" y="48.0" class="ln-s" text-anchor="middle">workflow deploy</text>
+<line x1="850.0" y1="58" x2="850.0" y2="718" class="life"/>
+<rect x="770.0" y="12" width="160" height="46" class="ln ln-sys"/>
+<rect x="770.0" y="12" width="160" height="3" class="lnb lnb-sys"/>
+<text x="850.0" y="33.0" class="ln-t" text-anchor="middle">Прод</text>
+<text x="850.0" y="48.0" class="ln-s" text-anchor="middle">деплой, моніторинг</text>
+<circle cx="302.0" cy="88.0" r="9" class="bdg "/><text x="302.0" y="91.6" class="bdg-t" text-anchor="middle">1</text>
+<rect x="317.0" y="76.0" width="10" height="24" class="act"/>
+<rect x="332.0" y="77.0" width="143.0" height="15" class="bg"/>
+<text x="336.0" y="88.0" class="mg" text-anchor="start">git log v1.3.0..HEAD</text>
+<rect x="332.0" y="92.0" width="143.3" height="14" class="bg"/>
+<text x="336.0" y="103.0" class="nt" text-anchor="start">+ закриті задачі релізу</text>
+<line x1="342.0" y1="138.0" x2="496.0" y2="138.0" class="ar" marker-end="url(#dg-release-ah)"/>
+<circle cx="332.0" cy="138.0" r="9" class="bdg "/><text x="332.0" y="141.6" class="bdg-t" text-anchor="middle">2</text>
+<rect x="345.0" y="119.0" width="333.9" height="15" class="bg"/>
+<text x="511.9" y="130.5" class="mg" text-anchor="middle">gh release create v1.4.0 --draft --generate-notes</text>
+<rect x="41.9" y="167.0" width="208.2" height="26" class="gate gate-human"/>
+<text x="146.0" y="184.0" class="gate-t gate-t-human" text-anchor="middle">ЛЮДИНА  edit + approve notes</text>
+<circle cx="28.9" cy="180.0" r="9" class="bdg bdg-g"/><text x="28.9" y="183.6" class="bdg-t" text-anchor="middle">3</text>
+<line x1="166.0" y1="222.0" x2="672.0" y2="222.0" class="ar" marker-end="url(#dg-release-ah)"/>
+<circle cx="156.0" cy="222.0" r="9" class="bdg "/><text x="156.0" y="225.6" class="bdg-t" text-anchor="middle">4</text>
+<rect x="286.3" y="203.0" width="267.4" height="15" class="bg"/>
+<text x="420.0" y="214.5" class="mg" text-anchor="middle">gh workflow run deploy.yml --ref v1.4.0</text>
+<rect x="533.3" y="251.0" width="281.4" height="26" class="gate gate-human"/>
+<text x="674.0" y="268.0" class="gate-t gate-t-human" text-anchor="middle">ЛЮДИНА  environment: required reviewers</text>
+<circle cx="520.3" cy="264.0" r="9" class="bdg bdg-g"/><text x="520.3" y="267.6" class="bdg-t" text-anchor="middle">5</text>
+<rect x="610.3" y="280.0" width="127.4" height="14" class="bg"/>
+<text x="674.0" y="291.0" class="nt" text-anchor="middle">не той, хто запустив</text>
+<line x1="694.0" y1="314.0" x2="848.0" y2="314.0" class="ar" marker-end="url(#dg-release-ah)"/>
+<circle cx="684.0" cy="314.0" r="9" class="bdg "/><text x="684.0" y="317.6" class="bdg-t" text-anchor="middle">6</text>
+<rect x="721.5" y="295.0" width="101.1" height="15" class="bg"/>
+<text x="772.0" y="306.5" class="mg" text-anchor="middle">deploy: canary</text>
+<line x1="342.0" y1="356.0" x2="848.0" y2="356.0" class="ar" marker-end="url(#dg-release-ah)"/>
+<circle cx="332.0" cy="356.0" r="9" class="bdg "/><text x="332.0" y="359.6" class="bdg-t" text-anchor="middle">7</text>
+<rect x="512.2" y="337.0" width="167.6" height="15" class="bg"/>
+<text x="596.0" y="348.5" class="mg" text-anchor="middle">read-only: logs, metrics</text>
+<rect x="485.5" y="360.0" width="221.0" height="14" class="bg"/>
+<text x="596.0" y="371.0" class="nt" text-anchor="middle">MCP до моніторингу, без права деплою</text>
+<line x1="830.0" y1="430.0" x2="324.0" y2="430.0" class="ar err" marker-end="url(#dg-release-ahe)"/>
+<circle cx="840.0" cy="430.0" r="9" class="bdg "/><text x="840.0" y="433.6" class="bdg-t" text-anchor="middle">8</text>
+<rect x="512.1" y="411.0" width="127.7" height="15" class="bg"/>
+<text x="576.0" y="422.5" class="mg err" text-anchor="middle">error rate &gt; поріг</text>
+<line x1="302.0" y1="472.0" x2="148.0" y2="472.0" class="ar ret" marker-end="url(#dg-release-ah)"/>
+<circle cx="312.0" cy="472.0" r="9" class="bdg "/><text x="312.0" y="475.6" class="bdg-t" text-anchor="middle">9</text>
+<rect x="124.8" y="453.0" width="174.2" height="15" class="bg"/>
+<text x="211.9" y="464.5" class="mg" text-anchor="middle">причина + diff + варіанти</text>
+<rect x="28.6" y="501.0" width="234.8" height="26" class="gate gate-human"/>
+<text x="146.0" y="518.0" class="gate-t gate-t-human" text-anchor="middle">ЛЮДИНА  rollback або fix-forward</text>
+<circle cx="15.6" cy="514.0" r="9" class="bdg bdg-g"/><text x="15.6" y="517.6" class="bdg-t" text-anchor="middle">10</text>
+<line x1="166.0" y1="556.0" x2="672.0" y2="556.0" class="ar err" marker-end="url(#dg-release-ahe)"/>
+<circle cx="156.0" cy="556.0" r="9" class="bdg "/><text x="156.0" y="559.6" class="bdg-t" text-anchor="middle">11</text>
+<rect x="286.3" y="537.0" width="267.4" height="15" class="bg"/>
+<text x="420.0" y="548.5" class="mg err" text-anchor="middle">gh workflow run deploy.yml --ref v1.3.0</text>
+<line x1="694.0" y1="620.0" x2="848.0" y2="620.0" class="ar" marker-end="url(#dg-release-ah)"/>
+<circle cx="684.0" cy="620.0" r="9" class="bdg "/><text x="684.0" y="623.6" class="bdg-t" text-anchor="middle">12</text>
+<rect x="728.1" y="601.0" width="87.8" height="15" class="bg"/>
+<text x="772.0" y="612.5" class="mg" text-anchor="middle">deploy: 100%</text>
+<line x1="166.0" y1="674.0" x2="496.0" y2="674.0" class="ar" marker-end="url(#dg-release-ah)"/>
+<circle cx="156.0" cy="674.0" r="9" class="bdg "/><text x="156.0" y="677.6" class="bdg-t" text-anchor="middle">13</text>
+<rect x="208.3" y="655.0" width="247.4" height="15" class="bg"/>
+<text x="332.0" y="666.5" class="mg" text-anchor="middle">gh release edit v1.4.0 --draft=false</text>
+</svg></div></figure><div class="tw"><table class="steps"><thead><tr><th>#</th><th>Хто</th><th>Що робить</th><th>Вхід</th><th>Вихід</th><th>Гейт</th></tr></thead><tbody><tr><td class="n">1</td><td>Агент</td><td>Збирає зміни і пише changelog, release notes, правки документації</td><td>коміти, задачі</td><td><code>CHANGELOG.md</code>, <code>docs/</code></td><td></td></tr><tr><td class="n">2</td><td>Агент</td><td>Створює чернетку релізу і PR з текстами</td><td>тег, тексти</td><td>draft release</td><td></td></tr><tr><td class="n">3</td><td>Людина</td><td>Перечитує тексти і дописує те, чого не видно з коду</td><td>draft release, PR</td><td>схвалені тексти</td><td><span class="g g-h">людина</span> approve PR з <code>CHANGELOG.md</code></td></tr><tr><td class="n">4</td><td>Людина</td><td>Запускає деплой</td><td>тег</td><td>run, що чекає схвалення</td><td></td></tr><tr><td class="n">5</td><td>Людина (другий)</td><td>Схвалює деплой у production</td><td>run</td><td>деплой стартує</td><td><span class="g g-h">людина</span> Required reviewers, Prevent self-review</td></tr><tr><td class="n">6</td><td>CI/CD</td><td>Викочує на частину трафіку</td><td>збірка</td><td>нова версія в проді</td><td></td></tr><tr><td class="n">7</td><td>Агент</td><td>Стежить за помилками і затримкою, порівнює з порогами</td><td>пороги з runbook</td><td>звіт кожні N хв</td><td></td></tr><tr><td class="n">8</td><td>Прод</td><td>Моніторинг фіксує відхилення</td><td>метрики</td><td>сигнал</td><td></td></tr><tr><td class="n">9</td><td>Агент</td><td>Шукає причину і готує фікс, поки команда реагує</td><td>логи, diff релізу</td><td>звіт, чернетка PR</td><td></td></tr><tr><td class="n">10</td><td>Людина</td><td>Вирішує: відкат чи фікс</td><td>звіт агента, стан проду</td><td>рішення</td><td><span class="g g-h">людина</span> агент у прод не пише</td></tr><tr><td class="n">11</td><td>Людина</td><td>Відкочує на попередній тег</td><td>попередній тег</td><td>попередня версія в проді</td><td></td></tr><tr><td class="n">12</td><td>CI/CD</td><td>Розширює на весь трафік</td><td>canary без відхилень</td><td>реліз у проді</td><td></td></tr><tr><td class="n">13</td><td>Людина</td><td>Публікує реліз і нотатки</td><td>draft release</td><td>опублікований реліз</td><td></td></tr></tbody></table></div>
+<p><b>Що налаштувати до першого релізу з агентом:</b></p>
+<ul><li>GitHub Environment <code>production</code>: Settings → Environments → New environment → Required reviewers (до 6 людей або команд) і Prevent self-review <sup class="ref"><a href="#ref-6" title="https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments">6</a></sup>. У приватних репозиторіях на планах Free, Pro і Team required reviewers недоступні, потрібен Enterprise <sup class="ref"><a href="#ref-7" title="https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments">7</a></sup>.</li><li>Деплой у хмару через OIDC: <code>permissions: id-token: write</code>, без постійних ключів у secrets <sup class="ref"><a href="#ref-8" title="https://docs.github.com/en/actions/concepts/security/openid-connect">8</a></sup>.</li><li>Доступ агента до моніторингу: окремий read-only токен, MCP-сервер у allowlist. Токена з правом деплою в середовищі агента немає.</li><li>Пороги зупинки записані в runbook до релізу: частка помилок, затримка p95, тривалість вікна спостереження.</li></ul>
+<figure class="code"><figcaption><span class="lang">bash</span><span class="file">реліз руками власника</span><button class="copy" type="button" aria-label="Копіювати код">copy</button></figcaption><pre tabindex="0"><code data-lang="bash"><span class="p">$ </span>gh release create v1.4.0 --draft --generate-notes --notes-start-tag v1.3.0
+<span class="p">$ </span>gh workflow run deploy.yml --ref v1.4.0
+<span class="p">$ </span>gh run watch
+<span class="p">$ </span>gh release edit v1.4.0 --draft=false</code></pre></figure>
+<figure class="code"><figcaption><span class="lang">md</span><span class="file">AGENTS.md: фрагмент для цього workflow</span><button class="copy" type="button" aria-label="Копіювати код">copy</button></figcaption><pre tabindex="0"><code data-lang="md"><span class="h">## Реліз</span>
+- Changelog пиши з `git log &lt;prev-tag&gt;..HEAD` і закритих задач. Кожен пункт: що змінилось для користувача, посилання на PR.
+- Зміни, які ламають сумісність, винось нагору окремим розділом.
+- Workflow у `.github/workflows/` міняй тільки через PR, який схвалює @org/platform.
+- Під час релізу ти тільки читаєш логи й метрики. Деплой і відкат запускає людина.
+- Відхилення від порогів з `docs/runbook/release.md`: одразу повідом власника релізу, додай причину, diff і два варіанти дій.</code></pre></figure>
+<p><b>Перевірка.</b> Навчальний реліз у staging: агент без схвалення людини не може ні запустити <code>deploy.yml</code> у production, ні опублікувати реліз. Навчальний відкат вкладається в ціль відновлення.</p>
+<h2 id="wf-legacy"><a class="anc" href="#wf-legacy" aria-label="Посилання на розділ">#</a>Рефакторинг або легасі</h2><p class="sub">Одразу переписати старий модуль агент погодиться охоче, і потім ніхто не скаже, що саме зламалось. Тому спершу розвідка з доказами, план і тести на поточну поведінку.</p>
+<figure class="dgf" id="dg-legacy"><figcaption><b>рефакторинг або легасі: спайки → докази → план → тести → код</b><div class="dg-key"><span><i class="k-h"></i>гейт людини</span><span><i class="k-a"></i>автоматичний гейт</span><span><i class="k-r"></i>відповідь / результат</span><span><i class="k-e"></i>збій або відкат</span></div></figcaption><div class="dg-scroll" tabindex="0"><svg class="dg seq" id="dg-legacy-svg" viewBox="0 0 954 724" width="954" height="724" role="img" aria-labelledby="dg-legacy-ttl" xmlns="http://www.w3.org/2000/svg">
+<title id="dg-legacy-ttl">рефакторинг або легасі: спайки → докази → план → тести → код</title>
+<defs><marker id="dg-legacy-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ah"/></marker><marker id="dg-legacy-ahe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ah err"/></marker></defs>
+<rect x="8.0" y="490.0" width="924.0" height="196.0" class="fr"/>
+<path d="M8.0 490.0h40.6v10l-6 6H8.0z" class="fr-tab"/>
+<text x="14.0" y="501.5" class="fr-k" text-anchor="start">loop</text>
+<text x="56.6" y="501.5" class="fr-l" text-anchor="start">[на кожен крок PLAN.md]</text>
+<line x1="146.0" y1="58" x2="146.0" y2="720" class="life"/>
+<rect x="66.0" y="12" width="160" height="46" class="ln ln-human"/>
+<rect x="66.0" y="12" width="160" height="3" class="lnb lnb-human"/>
+<text x="146.0" y="33.0" class="ln-t" text-anchor="middle">Людина</text>
+<text x="146.0" y="48.0" class="ln-s" text-anchor="middle">власник задачі</text>
+<line x1="322.0" y1="58" x2="322.0" y2="720" class="life"/>
+<rect x="242.0" y="12" width="160" height="46" class="ln ln-agent"/>
+<rect x="242.0" y="12" width="160" height="3" class="lnb lnb-agent"/>
+<text x="322.0" y="33.0" class="ln-t" text-anchor="middle">Агент-розвідник</text>
+<text x="322.0" y="48.0" class="ln-s" text-anchor="middle">read-only, plan mode</text>
+<line x1="498.0" y1="58" x2="498.0" y2="720" class="life"/>
+<rect x="418.0" y="12" width="160" height="46" class="ln ln-agent"/>
+<rect x="418.0" y="12" width="160" height="3" class="lnb lnb-agent"/>
+<text x="498.0" y="33.0" class="ln-t" text-anchor="middle">Агент-виконавець</text>
+<text x="498.0" y="48.0" class="ln-s" text-anchor="middle">нова сесія, свій worktree</text>
+<line x1="674.0" y1="58" x2="674.0" y2="720" class="life"/>
+<rect x="594.0" y="12" width="160" height="46" class="ln ln-sys"/>
+<rect x="594.0" y="12" width="160" height="3" class="lnb lnb-sys"/>
+<text x="674.0" y="33.0" class="ln-t" text-anchor="middle">GitHub</text>
+<text x="674.0" y="48.0" class="ln-s" text-anchor="middle">PR, ruleset main</text>
+<line x1="850.0" y1="58" x2="850.0" y2="720" class="life"/>
+<rect x="770.0" y="12" width="160" height="46" class="ln ln-sys"/>
+<rect x="770.0" y="12" width="160" height="3" class="lnb lnb-sys"/>
+<text x="850.0" y="33.0" class="ln-t" text-anchor="middle">CI</text>
+<text x="850.0" y="48.0" class="ln-s" text-anchor="middle">GitHub Actions</text>
+<line x1="166.0" y1="88.0" x2="320.0" y2="88.0" class="ar" marker-end="url(#dg-legacy-ah)"/>
+<circle cx="156.0" cy="88.0" r="9" class="bdg "/><text x="156.0" y="91.6" class="bdg-t" text-anchor="middle">1</text>
+<rect x="193.4" y="69.0" width="101.1" height="15" class="bg"/>
+<text x="244.0" y="80.5" class="mg" text-anchor="middle">питання спайка</text>
+<rect x="112.6" y="92.0" width="262.8" height="14" class="bg"/>
+<text x="244.0" y="103.0" class="nt" text-anchor="middle">звідки дані, хто викликає, що без перевірки</text>
+<circle cx="302.0" cy="138.0" r="9" class="bdg "/><text x="302.0" y="141.6" class="bdg-t" text-anchor="middle">2</text>
+<rect x="317.0" y="126.0" width="10" height="24" class="act"/>
+<rect x="332.0" y="127.0" width="196.2" height="15" class="bg"/>
+<text x="336.0" y="138.0" class="mg" text-anchor="start">docs/spikes/NNN-&lt;питання&gt;.md</text>
+<rect x="332.0" y="142.0" width="161.3" height="14" class="bg"/>
+<text x="336.0" y="153.0" class="nt" text-anchor="start">висновок + доказ path:line</text>
+<rect x="45.2" y="175.0" width="201.6" height="26" class="gate gate-human"/>
+<text x="146.0" y="192.0" class="gate-t gate-t-human" text-anchor="middle">ЛЮДИНА  перевірка 3 доказів</text>
+<circle cx="32.2" cy="188.0" r="9" class="bdg bdg-g"/><text x="32.2" y="191.6" class="bdg-t" text-anchor="middle">3</text>
+<circle cx="302.0" cy="230.0" r="9" class="bdg "/><text x="302.0" y="233.6" class="bdg-t" text-anchor="middle">4</text>
+<rect x="317.0" y="218.0" width="10" height="24" class="act"/>
+<rect x="332.0" y="219.0" width="149.7" height="15" class="bg"/>
+<text x="336.0" y="230.0" class="mg" text-anchor="start">docs/refactor/PLAN.md</text>
+<rect x="332.0" y="234.0" width="173.2" height="14" class="bg"/>
+<text x="336.0" y="245.0" class="nt" text-anchor="start">що, порядок, чого не чіпаємо</text>
+<circle cx="302.0" cy="280.0" r="9" class="bdg "/><text x="302.0" y="283.6" class="bdg-t" text-anchor="middle">5</text>
+<rect x="317.0" y="268.0" width="10" height="24" class="act"/>
+<rect x="332.0" y="269.0" width="156.3" height="15" class="bg"/>
+<text x="336.0" y="280.0" class="mg" text-anchor="start">звірка PLAN.md з кодом</text>
+<rect x="332.0" y="284.0" width="95.6" height="14" class="bg"/>
+<text x="336.0" y="295.0" class="nt" text-anchor="start">чистий контекст</text>
+<rect x="58.5" y="317.0" width="175.0" height="26" class="gate gate-human"/>
+<text x="146.0" y="334.0" class="gate-t gate-t-human" text-anchor="middle">ЛЮДИНА  approve PLAN.md</text>
+<circle cx="45.5" cy="330.0" r="9" class="bdg bdg-g"/><text x="45.5" y="333.6" class="bdg-t" text-anchor="middle">6</text>
+<line x1="342.0" y1="372.0" x2="672.0" y2="372.0" class="ar" marker-end="url(#dg-legacy-ah)"/>
+<circle cx="332.0" cy="372.0" r="9" class="bdg "/><text x="332.0" y="375.6" class="bdg-t" text-anchor="middle">7</text>
+<rect x="417.6" y="353.0" width="180.9" height="15" class="bg"/>
+<text x="508.0" y="364.5" class="mg" text-anchor="middle">PR: characterization tests</text>
+<rect x="388.6" y="376.0" width="238.9" height="14" class="bg"/>
+<text x="508.0" y="387.0" class="nt" text-anchor="middle">поточна поведінка, гроші й права спершу</text>
+<rect x="693.2" y="409.0" width="254.8" height="26" class="gate gate-auto"/>
+<text x="820.6" y="426.0" class="gate-t gate-t-auto" text-anchor="middle">AUTO  test + mutation score ≥ поріг</text>
+<circle cx="680.2" cy="422.0" r="9" class="bdg "/><text x="680.2" y="425.6" class="bdg-t" text-anchor="middle">8</text>
+<line x1="166.0" y1="464.0" x2="496.0" y2="464.0" class="ar" marker-end="url(#dg-legacy-ah)"/>
+<circle cx="156.0" cy="464.0" r="9" class="bdg "/><text x="156.0" y="467.6" class="bdg-t" text-anchor="middle">9</text>
+<rect x="208.3" y="445.0" width="247.4" height="15" class="bg"/>
+<text x="332.0" y="456.5" class="mg" text-anchor="middle">PLAN.md + deny Read(./src/legacy/**)</text>
+<circle cx="478.0" cy="530.0" r="9" class="bdg "/><text x="478.0" y="533.6" class="bdg-t" text-anchor="middle">10</text>
+<rect x="493.0" y="518.0" width="10" height="24" class="act"/>
+<rect x="508.0" y="519.0" width="169.6" height="15" class="bg"/>
+<text x="512.0" y="530.0" class="mg" text-anchor="start">крок плану → make verify</text>
+<line x1="518.0" y1="572.0" x2="672.0" y2="572.0" class="ar" marker-end="url(#dg-legacy-ah)"/>
+<circle cx="508.0" cy="572.0" r="9" class="bdg "/><text x="508.0" y="575.6" class="bdg-t" text-anchor="middle">11</text>
+<rect x="521.0" y="553.0" width="187.6" height="15" class="bg"/>
+<text x="614.8" y="564.5" class="mg" text-anchor="middle">gh pr create --draft --fill</text>
+<rect x="537.1" y="576.0" width="155.3" height="14" class="bg"/>
+<text x="614.8" y="587.0" class="nt" text-anchor="middle">один крок плану = один PR</text>
+<rect x="593.2" y="609.0" width="161.7" height="26" class="gate gate-auto"/>
+<text x="674.0" y="626.0" class="gate-t gate-t-auto" text-anchor="middle">AUTO  required checks</text>
+<circle cx="580.2" cy="622.0" r="9" class="bdg "/><text x="580.2" y="625.6" class="bdg-t" text-anchor="middle">12</text>
+<rect x="58.5" y="651.0" width="175.0" height="26" class="gate gate-human"/>
+<text x="146.0" y="668.0" class="gate-t gate-t-human" text-anchor="middle">ЛЮДИНА  approve + merge</text>
+<circle cx="45.5" cy="664.0" r="9" class="bdg bdg-g"/><text x="45.5" y="667.6" class="bdg-t" text-anchor="middle">13</text>
+</svg></div></figure><div class="tw"><table class="steps"><thead><tr><th>#</th><th>Хто</th><th>Що робить</th><th>Вхід</th><th>Вихід</th><th>Гейт</th></tr></thead><tbody><tr><td class="n">1</td><td>Людина</td><td>Формулює 3-5 питань до модуля</td><td>модуль, симптоми</td><td>список питань</td><td></td></tr><tr><td class="n">2</td><td>Агент-розвідник</td><td>Досліджує код без правок, на кожен висновок дає доказ</td><td>код, логи, <code>git log</code></td><td>файл спайка на кожне питання</td><td></td></tr><tr><td class="n">3</td><td>Людина</td><td>Відкриває три випадкові посилання і звіряє з кодом</td><td>спайки</td><td>спайки прийнято</td><td><span class="g g-h">людина</span> висновок без доказу повертається</td></tr><tr><td class="n">4</td><td>Агент-розвідник</td><td>Складає план змін малими кроками</td><td>прийняті спайки</td><td><code>PLAN.md</code></td><td></td></tr><tr><td class="n">5</td><td>Агент-розвідник</td><td>Окремим проходом шукає розбіжності плану з кодом</td><td><code>PLAN.md</code>, код</td><td>список розбіжностей або «збігається»</td><td></td></tr><tr><td class="n">6</td><td>Людина</td><td>Читає план разом із доказами</td><td>PR з <code>PLAN.md</code></td><td>план у <code>main</code></td><td><span class="g g-h">людина</span> CODEOWNERS модуля</td></tr><tr><td class="n">7</td><td>Агент-розвідник</td><td>Фіксує тестами те, як модуль працює зараз</td><td><code>PLAN.md</code></td><td>PR тільки з тестами</td><td></td></tr><tr><td class="n">8</td><td>CI</td><td>Тести зелені, мутації в модулі тести валять</td><td>PR з тестами</td><td>тести на поточну поведінку в <code>main</code></td><td><span class="g g-a">auto</span> <code>stryker run --mutate</code> на модулі</td></tr><tr><td class="n">9</td><td>Людина</td><td>Запускає нову сесію: план і тести є, старий код закрито</td><td>план, тести</td><td>сесія виконавця</td><td></td></tr><tr><td class="n">10</td><td>Агент-виконавець</td><td>Пише новий код за планом, старий не читає</td><td>один крок <code>PLAN.md</code></td><td>коміти</td><td></td></tr><tr><td class="n">11</td><td>Агент-виконавець</td><td>Відкриває малий PR</td><td>гілка</td><td>draft PR</td><td></td></tr><tr><td class="n">12</td><td>GitHub</td><td>Тести на поточну поведінку лишаються зеленими</td><td>статуси</td><td>PR можна ревʼюїти</td><td><span class="g g-a">auto</span> <code>required_status_checks</code></td></tr><tr><td class="n">13</td><td>Людина</td><td>Звіряє PR з кроком плану</td><td>PR, <code>PLAN.md</code></td><td>крок плану закрито</td><td><span class="g g-h">людина</span> CODEOWNERS, <code>require_last_push_approval</code></td></tr></tbody></table></div>
+<figure class="code"><figcaption><span class="lang">md</span><span class="file">docs/spikes/001-звідки-приходять-дані.md: формат спайка</span><button class="copy" type="button" aria-label="Копіювати код">copy</button></figcaption><pre tabindex="0"><code data-lang="md"><span class="h"># Питання</span>
+Звідки `InvoiceBuilder` бере ставку податку?
+<span class="h"># Висновок</span>
+З таблиці `tax_rates` через `TaxRepo.current()`, з кешем на 24 години.
+<span class="h"># Докази</span>
+- src/billing/invoice_builder.ts:142  виклик `TaxRepo.current()`
+- src/billing/tax_repo.ts:31          TTL кешу 86400
+- лог prod 2026-11-20, trace 4bf92f35: ставка не змінилась після оновлення таблиці
+<span class="h"># Чого не знаю</span>
+Чи читає цю таблицю ще хтось, крім billing.</code></pre></figure>
+<figure class="code"><figcaption><span class="lang">json</span><span class="file">.claude/settings.local.json: сесія виконавця не читає старий модуль <sup class="ref"><a href="#ref-9" title="https://code.claude.com/docs/en/permissions">9</a></sup></span><button class="copy" type="button" aria-label="Копіювати код">copy</button></figcaption><pre tabindex="0"><code data-lang="json">{
+  <span class="k">"permissions"</span>: {
+    <span class="k">"deny"</span>: [<span class="s">"Read(./src/legacy/**)"</span>]
+  }
+}</code></pre></figure>
+<p>Deny-правило зупиняє файлові інструменти і команди, де шлях названо прямо. Рекурсивний пошук по теці воно не зупиняє, тому в завданні виконавцю теж напишіть, що старий код закрито <sup class="ref"><a href="#ref-10" title="https://code.claude.com/docs/en/settings-example">10</a></sup>.</p>
+<figure class="code"><figcaption><span class="lang">md</span><span class="file">AGENTS.md: фрагмент для цього workflow</span><button class="copy" type="button" aria-label="Копіювати код">copy</button></figcaption><pre tabindex="0"><code data-lang="md"><span class="h">## Рефакторинг і легасі</span>
+- У режимі розвідки нічого не змінюй. Результат: `docs/spikes/NNN-&lt;питання&gt;.md` за шаблоном.
+- Висновок без доказу (`path:line`, лог або тест) не записуй.
+- План у `docs/refactor/PLAN.md`: кроки, порядок, розділ «Не чіпаємо».
+- До першої зміни поведінки має бути злитий PR з тестами на поточну поведінку модуля.
+- Один крок плану = один PR. Знайшов розбіжність плану з кодом: зупинись і онови план окремим PR.</code></pre></figure>
+<p><b>Перевірка.</b> Три випадкові посилання <code>path:line</code> зі спайків відкриваються і підтверджують висновок. Мутаційний прогін на модулі тримає вписаний поріг (<a href="steps.html#s3-mutation">команди</a>). У PR виконавця diff не чіпає файли з розділу «Не чіпаємо».</p>
+<h2 id="wf-own"><a class="anc" href="#wf-own" aria-label="Посилання на розділ">#</a>Свій workflow за тим самим форматом</h2>
+<p>Для кожного процесу, який ви віддаєте агенту, запишіть у репозиторії таблицю з тими самими колонками: крок, хто, що робить, вхід, вихід, гейт. Потім перенесіть гейти з таблиці в налаштування:</p>
+<div class="tw"><table class=""><thead><tr><th>Гейт у таблиці</th><th>Де він живе технічно</th></tr></thead><tbody><tr><td>людина схвалює документ</td><td>approve у PR з документом, <code>dismiss_stale_reviews_on_push</code></td></tr><tr><td>людина схвалює код</td><td>ruleset <code>main</code>: required approvals, CODEOWNERS, <code>require_last_push_approval</code></td></tr><tr><td>автоматична перевірка</td><td>job у CI, назва в <code>required_status_checks</code></td></tr><tr><td>людина схвалює деплой</td><td>GitHub Environment з Required reviewers</td></tr><tr><td>агент не чіпає X</td><td>deny-правило в налаштуваннях агента плюс CODEOWNERS на X</td></tr></tbody></table></div>
+<p>Гейт, якого немає в налаштуваннях, агент пропустить на третьому кроці, коли людини поруч уже не буде.</p>
+<section class="refs" id="refs"><h2>Джерела</h2><p class="sub">Первинна документація вендорів і проєктів. Перевірено 28.11.2026. Плани й назви налаштувань міняються: перед закупівлею відкрийте посилання.</p><ol><li id="ref-1"><a href="https://github.com/github/spec-kit" target="_blank" rel="noopener">github.com/github/spec-kit</a></li><li id="ref-2"><a href="https://kiro.dev/docs/specs/" target="_blank" rel="noopener">kiro.dev/docs/specs/</a></li><li id="ref-3"><a href="https://github.com/Fission-AI/OpenSpec" target="_blank" rel="noopener">github.com/Fission-AI/OpenSpec</a></li><li id="ref-4"><a href="https://github.com/genkovich/sdd" target="_blank" rel="noopener">github.com/genkovich/sdd</a></li><li id="ref-5"><a href="https://research.trychroma.com/context-rot" target="_blank" rel="noopener">research.trychroma.com/context-rot</a></li><li id="ref-6"><a href="https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments" target="_blank" rel="noopener">docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments</a></li><li id="ref-7"><a href="https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments" target="_blank" rel="noopener">docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments</a></li><li id="ref-8"><a href="https://docs.github.com/en/actions/concepts/security/openid-connect" target="_blank" rel="noopener">docs.github.com/en/actions/concepts/security/openid-connect</a></li><li id="ref-9"><a href="https://code.claude.com/docs/en/permissions" target="_blank" rel="noopener">code.claude.com/docs/en/permissions</a></li><li id="ref-10"><a href="https://code.claude.com/docs/en/settings-example" target="_blank" rel="noopener">code.claude.com/docs/en/settings-example</a></li></ol></section>
+<nav class="pn" aria-label="Сусідні сторінки"><a class="pv" href="index.html">← Огляд</a><a class="nx" href="steps.html">Кроки 0-4 →</a></nav>
+<footer>Кирило Сулімовський · роздатка до ефіру «Agentic workflows у компанії», 28.11.2026 · факти про інструменти перевірено 28.11.2026 · позначки й поля зберігаються тільки у вашому браузері</footer>
+</main>
 </div>
-<div class="note rule"><b>Iron Law</b>Жодних фіксів, доки не знайдено першопричину. Агент охоче лагодить симптом, і за тиждень баг вертається в іншому місці.</div>
-<div class="note info"><b>Контекст</b>Давайте агенту тільки потрібне: логи саме цього інциденту і модуль, де впало. Що довший вхід, то гірше відповідає модель, і так поводяться всі 18 моделей, які на цьому перевірили (<a href="https://research.trychroma.com/context-rot" target="_blank" rel="noopener">Chroma, Context Rot, 2025</a>).</div>
-<div class="note risk"><b>Прод лежить</b>Відкочуйте одразу. Розслідування почекає.</div><figure class="diagram" style="--ar:885 / 552;--minw:720px">
-<iframe src="workflows/bug.html?embed=1&amp;theme=light" title="Баг та інцидент: від алерту до фіксу або відкату" loading="lazy"></iframe>
-<div class="static"><img src="workflows/bug.svg" alt="Баг та інцидент: від алерту до фіксу або відкату"></div>
-<figcaption><span>Archify, workflow з окремою смугою для відкату. Фіолетове робить агент, блакитне вирішує людина.</span>
-<a href="workflows/bug.html?theme=light" target="_blank" rel="noopener">Відкрити інтерактивну ↗</a></figcaption>
-</figure><h4>Крок за кроком</h4><ol class="steps"><li><span class="tag human">людина</span><span>Якщо прод лежить, відкочує одразу.</span></li><li><span class="tag human">людина</span><span>Дає агенту логи цього інциденту і модуль, де впало.</span></li><li><span class="tag agent">агент</span><span>Шукає першопричину. До неї нічого не лагодить.</span></li><li><span class="tag agent">агент</span><span>Відтворює баг тестом, який падає. Червоний тест доводить, що зловили саме цей баг.</span></li><li><span class="tag agent">агент</span><span>Править код, доки той самий тест не стане зеленим. Готує PR.</span></li><li><span class="tag human">людина</span><span>Дивиться PR і мерджить. Якщо це прод і фікс виглядає ризиковано, вирішує відкотити.</span></li></ol>
-</article></div></section><section id="release"><div class="wrap"><article class="card wf">
-<div class="wf-head"><span class="wf-num">03</span><h2>Реліз</h2></div>
-<div class="board">
-<div class="b1"><div class="q">Від задачі до результату</div><p>Diff і задачі релізу на вході. На виході реліз у проді з текстами для людей.</p></div>
-<div class="b2"><div class="q">Що робить агент</div><p>Пише changelog, release notes і документацію. Стежить за логами, метриками і самим релізом. При збої шукає причину й готує фікс.</p></div>
-<div class="b3"><div class="q">Де рішення за людиною</div><p>Перечитати тексти. Викатувати фікс чи відкотити реліз.</p></div>
-</div>
-<figure class="diagram narrow" style="--ar:560 / 640;--minw:720px">
-<iframe src="workflows/release.html?embed=1&amp;theme=light" title="Реліз: хто кому що передає" loading="lazy"></iframe>
-<div class="static"><img src="workflows/release.svg" alt="Реліз: хто кому що передає"></div>
-<figcaption><span>Archify, sequence: команда, агент і сам реліз. Фіолетове робить агент, блакитне вирішує людина.</span>
-<a href="workflows/release.html?theme=light" target="_blank" rel="noopener">Відкрити інтерактивну ↗</a></figcaption>
-</figure><h4>Крок за кроком</h4><ol class="steps"><li><span class="tag agent">агент</span><span>Бере diff і задачі, що увійшли в реліз. Пише changelog, release notes і документацію для користувачів.</span></li><li><span class="tag human">людина</span><span>Перечитує тексти і дописує те, чого в коді не видно. Наприклад, домовленість із сусідньою командою.</span></li><li><span class="tag agent">агент</span><span>Стежить за логами, метриками і самим процесом релізу, поки той іде.</span></li><li><span class="tag agent">агент</span><span>Лагодить workflow релізу, якщо впав крок у пайплайні.</span></li><li><span class="tag agent">агент</span><span>При інциденті шукає причину і готує фікс, поки команда розбирається. Правила ті самі, що для бага: спершу причина, у контекст тільки потрібне.</span></li><li><span class="tag human">людина</span><span>Вирішує, викатувати фікс чи відкотити реліз.</span></li></ol><p class="muted small" style="margin-top:12px">Ревʼю в цій парі розібране окремо: дивіться <a href="steps.html#step-2">чекліст кроку 2</a>.</p>
-</article></div></section><section id="legacy"><div class="wrap"><article class="card wf">
-<div class="wf-head"><span class="wf-num">04</span><h2>Рефакторинг або легасі</h2></div>
-<div class="board">
-<div class="b1"><div class="q">Від задачі до результату</div><p>Старий заплутаний модуль на вході. На виході зміни за планом, який збігається з кодом.</p></div>
-<div class="b2"><div class="q">Що робить агент</div><p>Розвідує модуль спайками, до кожного висновку дає доказ, складає план, покриває критичне тестами, пише за планом.</p></div>
-<div class="b3"><div class="q">Де рішення за людиною</div><p>«Ок» плану після читання доказів. Що в цій задачі не чіпаємо.</p></div>
-</div>
-<div class="note risk"><b>Ризик</b>Одразу переписати старий код агент зробить залюбки, і ніхто потім не скаже, що саме зламалось. Тому спершу тільки розвідка.</div><figure class="diagram" style="--ar:881 / 430;--minw:720px">
-<iframe src="workflows/legacy.html?embed=1&amp;theme=light" title="Рефакторинг або легасі: від спайків до коду за планом" loading="lazy"></iframe>
-<div class="static"><img src="workflows/legacy.svg" alt="Рефакторинг або легасі: від спайків до коду за планом"></div>
-<figcaption><span>Archify, workflow зі смугами «Людина» і «Агент». Фіолетове робить агент, блакитне вирішує людина.</span>
-<a href="workflows/legacy.html?theme=light" target="_blank" rel="noopener">Відкрити інтерактивну ↗</a></figcaption>
-</figure><h4>Крок за кроком</h4><ol class="steps"><li><span class="tag agent">агент</span><span>Робить спайки: звідки приходять дані, хто викликає модуль, що станеться, якщо прибрати перевірку.</span></li><li><span class="tag agent">агент</span><span>До кожного спайка дає доказ: місце в коді, лог або тест. Без доказу висновок не приймайте.</span></li><li><span class="tag agent">агент</span><span>Складає план змін: що міняємо, в якому порядку, чого не чіпаємо взагалі.</span></li><li><span class="tag agent">агент</span><span>Показує докази, що план збігається з кодом. Знайшлось розходження: план переписує.</span></li><li><span class="tag human">людина</span><span>Читає план разом із доказами і каже «ок». Далі агент піде саме за цим текстом.</span></li><li><span class="tag agent">агент</span><span>Покриває критичне тестами на поточну поведінку. Гроші й права доступу: до першої зміни.</span></li><li><span class="tag agent">агент</span><span>Пише за планом. Старий код йому закрито, щоб не копіював старі патерни й баги.</span></li></ol>
-</article></div></section><section id="own"><div class="wrap"><div class="card"><h2>Записати в себе</h2><p class="muted">Автоматизувати можна тільки записане. На третьому кроці людини поруч з агентом уже немає, і правила з чиєїсь голови туди не потраплять.</p><ul class="cl"><li><label><input type="checkbox" data-id="wf-1"><span class="tx"><span class="t">Зберіть, як кожен у команді працює з агентом зараз: що дозволяє, що перечитує.</span><span class="m"><span><b>ознака</b>різниця в правилах видна на одній сторінці</span></span></span></label></li><li><label><input type="checkbox" data-id="wf-2"><span class="tx"><span class="t">Запишіть чотири процеси від задачі до результату.</span><span class="m"><span><b>куди</b>репозиторій: AGENTS.md і скіли</span></span></span></label></li><li><label><input type="checkbox" data-id="wf-3"><span class="tx"><span class="t">У кожному процесі назвіть місця, де без «ок» людини робота далі не йде.</span><span class="m"><span><b>ознака</b>агент зупиняється на них сам</span></span></span></label></li><li><label><input type="checkbox" data-id="wf-4"><span class="tx"><span class="t">Для бага й інциденту запишіть, хто вирішує про відкат і коли відкочуємо без розслідування.</span></span></label></li><li><label><input type="checkbox" data-id="wf-5"><span class="tx"><span class="t">Для легасі запишіть, що вважаємо доказом: місце в коді, лог або тест.</span></span></label></li><li><label><input type="checkbox" data-id="wf-6"><span class="tx"><span class="t">Перевірте записане на одній реальній задачі з кожного процесу.</span><span class="m"><span><b>ознака</b>агент пройшов процес без усних підказок</span></span></span></label></li></ul></div><div class="pager"><a href="index.html">← Старт</a><a href="steps.html">Чекліст по сходинках →</a></div></div></section><section class="src"><div class="wrap"><h4>Джерела цифр і цитат</h4><ul><li><a href="https://research.trychroma.com/context-rot" target="_blank" rel="noopener">Chroma, Context Rot, 2025</a></li><li><a href="https://github.github.com/spec-kit/" target="_blank" rel="noopener">GitHub Spec Kit</a></li><li><a href="https://kiro.dev/docs/specs/" target="_blank" rel="noopener">Kiro, Specs</a></li><li><a href="https://github.com/genkovich/sdd" target="_blank" rel="noopener">github.com/genkovich/sdd</a></li><li><a href="https://github.com/tt-a1i/archify" target="_blank" rel="noopener">Archify</a></li></ul></div></section>
-<footer><div class="wrap">
-<span>Кирило Сулімовський · ефір «Agentic workflows у компанії», 28.11.2026</span>
-<span>Діаграми зібрані в <a href="https://github.com/tt-a1i/archify" target="_blank" rel="noopener">Archify</a>. Позначки зберігаються тільки у вашому браузері.</span>
-</div></footer>
 <script src="assets/app.js"></script>
 </body>
 </html>
