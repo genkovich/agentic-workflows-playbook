@@ -74,6 +74,23 @@
     });
   });
 
+  // details: відкрити для друку і коли якір веде всередину
+  function openAll() { all('details').forEach(function (d) { d.open = true; }); }
+  window.addEventListener('beforeprint', openAll);
+  if (window.matchMedia) {
+    var mq = window.matchMedia('print');
+    var onmq = function (e) { if (e.matches) openAll(); };
+    if (mq.addEventListener) mq.addEventListener('change', onmq); else if (mq.addListener) mq.addListener(onmq);
+    if (mq.matches) openAll();
+  }
+  function openHash() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    var el = id && document.getElementById(id);
+    var d = el && el.closest('details');
+    if (d && !d.open) { d.open = true; el.scrollIntoView(); }
+  }
+  window.addEventListener('hashchange', openHash); openHash();
+
   // scrollspy
   var links = all('.toc a');
   if ('IntersectionObserver' in window && links.length) {
