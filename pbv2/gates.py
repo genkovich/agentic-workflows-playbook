@@ -11,7 +11,9 @@ for p in sorted(root.glob("*.html")):
             code.append(body)
     svg = "\n".join(html.unescape(t) for t in re.findall(r"<text[^>]*>([^<]*)</text>", s))
     m_ = s[s.index('<main'):s.index('<section class="refs"') if '<section class="refs"' in s else s.index('<nav class="pn"')]
-    m_ = re.sub(r"<(script|style|svg|figure)[\s\S]*?</\1>", "\n", m_)
+    m_ = re.sub(r'<figure class="code">[\s\S]*?</figure>', "\n", m_)
+    m_ = re.sub(r"<(script|style|svg)[\s\S]*?</\1>", "\n", m_)
+    m_ = re.sub(r"</(section|header|footer|summary|small|code|b|span|i)>", " \n", m_)
     m_ = re.sub(r"<sup class=\"ref\">.*?</sup>", "", m_)
     m_ = re.sub(r"</(p|li|h1|h2|h3|tr|div|td|th|dt|dd)>", "\n", m_)
     m_ = html.unescape(re.sub(r"<[^>]+>", "", m_))

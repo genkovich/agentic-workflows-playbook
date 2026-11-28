@@ -116,6 +116,7 @@ U = dict(
     harden="https://github.com/step-security/harden-runner",
     speckit="https://github.com/github/spec-kit", kiro="https://kiro.dev/docs/specs/", openspec="https://github.com/Fission-AI/OpenSpec",
     sdd="https://github.com/genkovich/sdd",
+    mp="https://github.com/mattpocock/skills",
     agentsmd="https://agents.md/",
     owasp_llm="https://genai.owasp.org/llm-top-10/", owasp_agentic="https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/",
     mcp_sec="https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices",

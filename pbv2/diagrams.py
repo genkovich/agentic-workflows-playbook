@@ -1,5 +1,6 @@
 """Inline SVG: sequence-діаграми і блок-схеми. Діаграма і таблиця кроків будуються з однієї структури."""
 import html
+import re
 
 from lib import esc, inl, table
 
@@ -20,7 +21,7 @@ def _badge(x, y, n, cls=""):
             f'<text x="{x:.1f}" y="{y + 3.6:.1f}" class="bdg-t" text-anchor="middle">{n}</text>')
 
 
-def seq(spec):
+def seq(spec, table=True):
     """spec: id, title, lanes[(key,label,sub,kind)], steps[dict], frames[dict]
     step: frm, to (to відсутній або == frm: дія на своїй лінії), msg, note, style(''|'ret'|'err'),
           gate('human'|'auto'|''), who, what, inp, out, gate_txt
@@ -51,7 +52,7 @@ def seq(spec):
                 y += 12
     H = y + 6
     o = []
-    aid = spec["id"]
+    aid = spec.get("fig_id", spec["id"])
     o.append(f'<svg class="dg seq" id="{aid}-svg" viewBox="0 0 {W} {H:.0f}" width="{W}" height="{H:.0f}" role="img" aria-labelledby="{aid}-ttl" xmlns="http://www.w3.org/2000/svg">')
     o.append(f'<title id="{aid}-ttl">{esc(spec["title"])}</title>')
     o.append('<defs><marker id="{0}-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ah"/></marker>'
@@ -140,10 +141,19 @@ def seq(spec):
                 o.append(_t(cx, y + 15, note, "nt"))
     o.append("</svg>")
     svg = "\n".join(o)
-    # таблиця тих самих кроків
-    lab = {k: l for k, l, *_r in lanes}
+    legend = ('<div class="dg-key"><span><i class="k-h"></i>гейт людини</span><span><i class="k-a"></i>автоматичний гейт</span>'
+              '<span><i class="k-r"></i>відповідь / результат</span><span><i class="k-e"></i>збій або відкат</span></div>')
+    fid = spec.get("fig_id", aid)
+    fig = (f'<figure class="dgf" id="{fid}"><figcaption><b>{esc(spec["title"])}</b>{legend}</figcaption>'
+           f'<div class="dg-scroll" tabindex="0">{svg}</div></figure>')
+    return fig + (steps_table(spec) if table else "")
+
+
+def steps_table(spec):
+    """Таблиця тих самих кроків, що на діаграмі: номер = позиція в spec["steps"]."""
+    lab = {k: l for k, l, *_r in spec["lanes"]}
     rows = []
-    for n, s in enumerate(steps, 1):
+    for n, s in enumerate(spec["steps"], 1):
         g = s.get("gate", "")
         gt = s.get("gate_txt", "")
         if g == "human":
@@ -154,12 +164,91 @@ def seq(spec):
             gcell = inl(gt) if gt else ""
         rows.append(f'<tr><td class="n">{n}</td><td>{esc(s.get("who", lab[s["frm"]]))}</td><td>{inl(s["what"])}</td>'
                     f'<td>{inl(s.get("inp", ""))}</td><td>{inl(s.get("out", ""))}</td><td>{gcell}</td></tr>')
-    tbl = ('<div class="tw"><table class="steps"><thead><tr><th>#</th><th>Хто</th><th>Що робить</th><th>Вхід</th><th>Вихід</th><th>Гейт</th></tr></thead>'
-           f'<tbody>{"".join(rows)}</tbody></table></div>')
-    legend = ('<div class="dg-key"><span><i class="k-h"></i>гейт людини</span><span><i class="k-a"></i>автоматичний гейт</span>'
-              '<span><i class="k-r"></i>відповідь / результат</span><span><i class="k-e"></i>збій або відкат</span></div>')
-    return (f'<figure class="dgf" id="{aid}"><figcaption><b>{esc(spec["title"])}</b>{legend}</figcaption>'
-            f'<div class="dg-scroll" tabindex="0">{svg}</div></figure>{tbl}')
+    return ('<div class="tw"><table class="steps"><thead><tr><th>#</th><th>Хто</th><th>Що робить</th><th>Вхід</th><th>Вихід</th><th>Гейт</th></tr></thead>'
+            f'<tbody>{"".join(rows)}</tbody></table></div>')
+
+
+PL_TOKEN_MAX = 19   # найдовший нерозривний шматок, який влазить у картку етапу на 1440
+KIND_LABEL = {"human": "людина", "agent": "агент", "sys": "система"}
+
+
+def pipeline(spec):
+    """Горизонтальний pipeline з тих самих spec["steps"]: stages[t, kind, steps[idx], out[], loop, cond], backs[frm, to, label, style].
+    Гейт, який стоїть останнім кроком етапу, стає «виходом» етапу; інші гейти лишаються рядком у картці."""
+    steps = spec["steps"]
+    stages = spec["stages"]
+    aid = spec["id"]
+    seen = [i for st in stages for i in st["steps"]]
+    assert seen == list(range(len(steps))), (aid, "кожен крок має входити рівно в один етап, по порядку", seen)
+
+    def chk(text, where):
+        for tok in text.split():
+            for piece in re.split(r"[/:]", tok):
+                if len(piece) > PL_TOKEN_MAX:
+                    print("OVERFLOW", aid, where, repr(piece), len(piece), PL_TOKEN_MAX)
+
+    def toks(text):
+        """Слова не рвемо посередині: коротке слово nowrap, довге може перенестись після / або :"""
+        out = []
+        for tok in text.split():
+            if len(tok) <= PL_TOKEN_MAX:
+                out.append(f'<span class="nw">{esc(tok)}</span>')
+            else:
+                out.append(re.sub(r"([/:])", r"\1<wbr>", esc(tok)))
+        return " ".join(out)
+
+    def gate_html(i, cls):
+        s = steps[i]
+        g = s["gate"]
+        chk(s["msg"], f"gate {i + 1}")
+        note = f'<small>{esc(s["note"])}</small>' if s.get("note") else ""
+        return (f'<div class="{cls} gt-{g}"><i class="num">{i + 1}</i>'
+                f'<span class="gm"><span class="gk">{"людина" if g == "human" else "auto"}</span> {toks(s["msg"])}{note}</span></div>')
+
+    o = [f'<div class="pl" style="--n:{len(stages)}">']
+    for k, st in enumerate(stages):
+        idx = list(st["steps"])
+        exit_gate = idx[-1] if steps[idx[-1]].get("gate") and k < len(stages) - 1 else None
+        chk(st["t"], f"stage {k + 1}")
+        o.append(f'<section class="st st-{st["kind"]}" style="grid-column:{2 * k + 1}">')
+        o.append(f'<header><span class="st-n">{k + 1:02d}</span><b>{esc(st["t"])}</b><span class="st-k">{KIND_LABEL[st["kind"]]}</span></header>')
+        if st.get("cond"):
+            o.append(f'<div class="st-cond">{esc(st["cond"])}</div>')
+        o.append("<ol>")
+        for i in idx:
+            if i == exit_gate:
+                continue
+            s = steps[i]
+            if s.get("gate"):
+                o.append("<li>" + gate_html(i, "gt") + "</li>")
+                continue
+            chk(s["msg"], f"step {i + 1}")
+            note = f'<small>{esc(s["note"])}</small>' if s.get("note") else ""
+            cls = ' class="err"' if s.get("style") == "err" else ""
+            o.append(f'<li{cls}><i class="num">{i + 1}</i><span><code>{toks(s["msg"])}</code>{note}</span></li>')
+        o.append("</ol>")
+        if st.get("loop"):
+            o.append(f'<div class="st-loop">{esc(st["loop"])}</div>')
+        if st.get("out"):
+            for f_ in st["out"]:
+                chk(f_, f"out {k + 1}")
+            o.append('<footer><span class="lbl">вихід</span>' + "".join(f"<code>{toks(f_)}</code>" for f_ in st["out"]) + "</footer>")
+        if exit_gate is not None:
+            o.append(gate_html(exit_gate, "st-exit"))
+        o.append("</section>")
+        if k < len(stages) - 1:
+            o.append(f'<div class="cn" style="grid-column:{2 * k + 2}" aria-hidden="true"></div>')
+    for r, bk in enumerate(spec.get("backs", [])):
+        a, b_ = bk["to"], bk["frm"]
+        cls = "bk" + (" bk-err" if bk.get("style") == "err" else "")
+        o.append(f'<div class="{cls}" style="grid-column:{2 * a + 1} / {2 * b_ + 2};grid-row:{r + 2}">'
+                 f'<span>{esc(bk["label"])}</span></div>')
+    o.append("</div>")
+    legend = ('<div class="dg-key"><span><i class="k-ag"></i>агент</span><span><i class="k-hu"></i>людина</span>'
+              '<span><i class="k-h"></i>гейт людини</span><span><i class="k-a"></i>автоматичний гейт</span>'
+              '<span><i class="k-e"></i>назад при збої</span></div>')
+    return (f'<figure class="dgf plf" id="{aid}"><figcaption><b>{esc(spec["title"])}</b>{legend}</figcaption>'
+            f'<div class="pl-scroll" tabindex="0">{"".join(o)}</div></figure>')
 
 
 def block(spec):

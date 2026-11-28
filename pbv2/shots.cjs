@@ -16,6 +16,11 @@ const PAGES = ['index', 'workflows', 'steps', '30-days', 'buy', 'templates', 'th
     for (const pg of PAGES) {
       await p.goto(BASE + pg + '.html', { waitUntil: 'networkidle' });
       await p.screenshot({ path: path.join(OUT, `${pg}-${tag}.png`), fullPage: true });
+      const ov = await p.evaluate(() => Array.from(document.querySelectorAll('.pl section, .pl section *')).filter(e => e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline').map(e => e.className + ':' + e.textContent.slice(0, 30)));
+      if (ov.length) log.push('PL-OVERFLOW ' + pg + '-' + tag + ' ' + ov.join(' | '));
+      const plw = await p.evaluate(() => Array.from(document.querySelectorAll('.pl-scroll')).filter(e => e.scrollWidth > e.clientWidth + 1).length);
+      if (plw) log.push('PL-SCROLLS ' + pg + '-' + tag + ' ' + plw);
+      await p.evaluate(() => document.querySelectorAll('details').forEach(d => d.open = true));
       const m = await p.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth, h: document.documentElement.scrollHeight }));
       log.push(`${pg}-${tag} sw=${m.sw} cw=${m.cw} h=${m.h}${m.sw > m.cw ? ' OVERFLOW' : ''}`);
       const ids = await p.evaluate(() => Array.from(document.querySelectorAll('figure.dgf')).map(f => f.id));
@@ -33,6 +38,7 @@ const PAGES = ['index', 'workflows', 'steps', '30-days', 'buy', 'templates', 'th
   const p2 = await ctx2.newPage();
   for (const pg of ['workflows', 'steps']) {
     await p2.goto(BASE + pg + '.html', { waitUntil: 'networkidle' });
+    await p2.evaluate(() => document.querySelectorAll('details').forEach(d => d.open = true));
     const ids = await p2.evaluate(() => Array.from(document.querySelectorAll('figure.dgf')).map(f => f.id));
     for (const id of ids) await p2.locator('#' + id).screenshot({ path: path.join(OUT, `diagram-${id.replace('dg-', '')}-2x.png`) });
   }
@@ -58,6 +64,6 @@ const PAGES = ['index', 'workflows', 'steps', '30-days', 'buy', 'templates', 'th
   await p4.screenshot({ path: path.join(OUT, 'dark-steps.png') });
   await ctx4.close();
   fs.writeFileSync(path.join(OUT, 'shots.log'), log.join('\n') + '\n');
-  console.log(log.join('\n'));
+  console.log(log.filter(l => /OVERFLOW|ERROR|PL-/.test(l)).join('\n') || 'no overflow, no console errors');
   await b.close();
 })();

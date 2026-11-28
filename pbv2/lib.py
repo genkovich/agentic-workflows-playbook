@@ -259,6 +259,10 @@ def sect(i, body):
     return f'<section class="grp" id="{i}-grp">{body}</section>'
 
 
+def details(summary, body, cls=""):
+    return f'<details class="dt {cls}"><summary>{inl(summary)}</summary><div class="dt-b">{body}</div></details>'
+
+
 def meta(pairs):
     return '<dl class="meta">' + "".join(f"<div><dt>{esc(k)}</dt><dd>{inl(v)}</dd></div>" for k, v in pairs) + "</dl>"
 

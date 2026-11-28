@@ -53,6 +53,11 @@ const BASE = 'http://localhost:8765/';
   assert.strictEqual(await p.locator('input[data-field="g-cfr-t"]').inputValue(), '15%');
   out.push('reset: clears current page only');
   // 5. anchors resolve + toc highlight
+  await p.goto(BASE + 'workflows.html', { waitUntil: 'networkidle' });
+  const dn = await p.locator('details').count(); const dclosed = await p.locator('details:not([open])').count();
+  await p.emulateMedia({ media: 'print' }); await p.waitForTimeout(100);
+  const dprint = await p.locator('details:not([open])').count(); await p.emulateMedia({ media: 'screen' });
+  out.push(`details on workflows: ${dn}, closed on screen: ${dclosed}, closed in print: ${dprint}`); assert.strictEqual(dprint, 0);
   await p.goto(BASE + 'steps.html#s3-mutation', { waitUntil: 'networkidle' });
   const top = await p.locator('#s3-mutation').evaluate(e => e.getBoundingClientRect().top);
   assert.ok(top >= 40 && top < 200, 'anchor top ' + top);
@@ -63,7 +68,7 @@ const BASE = 'http://localhost:8765/';
     side: getComputedStyle(document.querySelector('.side')).display,
     copy: getComputedStyle(document.querySelector('.copy')).display,
     preWrap: getComputedStyle(document.querySelector('.code pre')).whiteSpace,
-    details: document.querySelectorAll('details').length,
+    details: document.querySelectorAll('details').length, detailsClosed: document.querySelectorAll('details:not([open])').length,
     svgs: Array.from(document.querySelectorAll('svg.dg')).map(s => Math.round(s.getBoundingClientRect().width) + '/' + Math.round(s.closest('.dg-scroll').getBoundingClientRect().width)),
   }));
   out.push('print: ' + JSON.stringify(pr));
